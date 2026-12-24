@@ -1,5 +1,5 @@
 {
- "about": "20 made-up cases. No real patient. Expected answers were written before the app was run on them.",
+ "about": "24 made-up cases. No real patient. Each expected answer was written and pushed before the app was run on that case.",
  "plan_rules": {
   "1": "danger sign: stop, no rule shown",
   "2": "please get this checked",
@@ -1164,6 +1164,254 @@
      "not_sure:possible_pregnancy"
     ]
    }
+  },
+  {
+   "id": 21,
+   "title": "Typed lab report, only blood results",
+   "kind": "paper",
+   "note": "Added after cases 1 to 20 were run, to test other layouts. The normal range 12.0 - 15.0 is printed beside her Hb.",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 40
+     },
+     "reason": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "symptoms": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 8.9
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "4"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/21.jpg"
+  },
+  {
+   "id": 22,
+   "title": "Messy prescription with short forms",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 38
+     },
+     "reason": {
+      "words_all": [
+       [
+        "cervicitis"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "white_discharge",
+       "pain"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "treatments": [
+       {
+        "words": [
+         "doxy"
+        ],
+        "result": "failed"
+       },
+       {
+        "words": [
+         "metro"
+        ],
+        "result": "failed"
+       }
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 10.6
+     },
+     "danger_signs": [],
+     "seen_discharge": true
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "2",
+     "3a",
+     "5"
+    ],
+    "get_checked": [
+     "white_discharge"
+    ]
+   },
+   "paper": "papers/22.jpg"
+  },
+  {
+   "id": 23,
+   "title": "Typed scan report with many sizes",
+   "kind": "paper",
+   "note": "The size must be the fibroid's 4.2 cm, not the womb's 10.2 cm, because the ICMR rule depends on it.",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 46
+     },
+     "reason": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "symptoms": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "value": 4.2
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "4"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/23.jpg"
+  },
+  {
+   "id": 24,
+   "title": "Torn slip, advice first, age last, half the details missing",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 33
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "heavy_bleeding"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3a",
+     "7"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/24.jpg"
   }
  ]
 }
