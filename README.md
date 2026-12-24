@@ -128,6 +128,8 @@ All 5 cases with a danger sign reached the right urgent level, one of them on th
 
 The three photo mistakes above did not happen in this run, but two new ones appeared. The app gave the right reason with a different Hindi spelling, which our strict check counts as wrong, and it noted "no treatment so far" when the paper didn't say so. For the Hb of "95" it now says "unclear" instead of 9.5. That is safe, but we expected it to flag the number as odd, so we don't count it as right. [Details of the later runs](samples/cases/LATER_RUN.md).
 
+We then fixed the "no treatment" mistake and read five of the papers once more. All five were right in every detail. That is a small check, not a score. Readings can also change from one try to the next: the reason on one Marathi paper was "unclear" in the 18-paper run and right in this check.
+
 The papers were computer-made images, not real handwriting. We also tried six real Marathi recordings from Google FLEURS: four had no real word errors and two had small ones. Those were general sentences, not medical stories.
 
 **Advice step:** We tested this step separately with real Gemini, on made-up cases we wrote ourselves.
@@ -146,7 +148,7 @@ We also ran the fixed advice rules on the 24 cases above. We sorted the reasons 
 | The correct details for each case | 22 of 24 |
 | What the app really read in the first run | 21 of 24 |
 
-The first try matched 18 of 24. It showed that we said nothing about a second opinion when her age was unclear, so we added that ICMR line and ran the cases again. All 5 danger cases were right both times. In the two that always differ, the app was more careful than we expected: it said "not sure" for a small fibroid with heavy bleeding, and "the reason is not clear" for a paper with two reasons. In the third, it couldn't read the reason clearly. The fixed rules have their own automatic tests, which use no AI.
+The first try matched 18 of 24. It showed that we said nothing about a second opinion when her age was unclear, so we added that ICMR line and ran the cases again. The numbers stayed the same after the latest change to the rules. This test assumes that she confirms every detail. All 5 danger cases were right both times. In the two that always differ, the app was more careful than we expected: it said "not sure" for a small fibroid with heavy bleeding, and "the reason is not clear" for a paper with two reasons. In the third, it couldn't read the reason clearly. The fixed rules have their own automatic tests, which use no AI.
 
 ## Limits
 
