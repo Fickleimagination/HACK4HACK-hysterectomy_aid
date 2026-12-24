@@ -247,3 +247,28 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# Each result is kept, so calling it again spends no credit.
+_SAY = {"mr/pressure": "\u0915\u094b\u0923\u0940 \u0924\u0941\u092e\u091a\u094d\u092f\u093e\u0935\u0930 \u091c\u092c\u0930\u0926\u0938\u094d\u0924\u0940 \u0915\u0930\u0924 \u0906\u0939\u0947 \u0915\u093e? \u0939\u093e \u0928\u093f\u0930\u094d\u0923\u092f \u0924\u0941\u092e\u091a\u093e \u0906\u0939\u0947. \u0924\u0941\u092e\u094d\u0939\u0940 \u0935\u0947\u0933 \u092e\u093e\u0917\u0942 \u0936\u0915\u0924\u093e.", "mr/photo_title": "\u0924\u0941\u092e\u091a\u094d\u092f\u093e \u0915\u093e\u0917\u0926\u093e\u091a\u093e \u092b\u094b\u091f\u094b \u0918\u094d\u092f\u093e.", "mr/photo_tip": "\u092b\u094b\u0928 \u091c\u0935\u0933 \u0906\u0923\u093e. \u092a\u0942\u0930\u094d\u0923 \u0915\u093e\u0917\u0926 \u092b\u094b\u091f\u094b\u0924 \u0906\u0932\u093e \u092a\u093e\u0939\u093f\u091c\u0947.", "mr/can_read_q": "\u0915\u093e\u0917\u0926 \u0938\u0930\u0933 \u0906\u0939\u0947 \u0915\u093e, \u0906\u0923\u093f \u0927\u0942\u0938\u0930 \u0928\u093e\u0939\u0940 \u0928\u093e?", "mr/try_again": "\u0906\u0924\u094d\u0924\u093e \u091d\u093e\u0932\u0902 \u0928\u093e\u0939\u0940. \u092a\u0941\u0928\u094d\u0939\u093e \u092a\u094d\u0930\u092f\u0924\u094d\u0928 \u0915\u0930\u093e.", "mr/new_photo_q": "\u0915\u093e\u0939\u0940 \u0917\u094b\u0937\u094d\u091f\u0940 \u0928\u0940\u091f \u0935\u093e\u091a\u0924\u093e \u0906\u0932\u094d\u092f\u093e \u0928\u093e\u0939\u0940\u0924. \u0928\u0935\u0940\u0928 \u092b\u094b\u091f\u094b \u0918\u094d\u092f\u093e\u0932 \u0915\u093e?", "mr/health_worker": "\u0915\u0943\u092a\u092f\u093e \u0906\u0936\u093e\u0924\u093e\u0908 \u0915\u093f\u0902\u0935\u093e \u0928\u0930\u094d\u0938\u0915\u0921\u0942\u0928 \u0924\u0941\u092e\u091a\u093e \u0915\u093e\u0917\u0926 \u0935\u093e\u091a\u0942\u0928 \u0918\u094d\u092f\u093e.", "mr/is_right": "\u0939\u0947 \u092c\u0930\u094b\u092c\u0930 \u0906\u0939\u0947 \u0915\u093e?", "mr/age": "\u0935\u092f.", "mr/reason": "\u0911\u092a\u0930\u0947\u0936\u0928\u091a\u0902 \u0915\u093e\u0930\u0923.", "mr/symptoms": "\u0924\u094d\u0930\u093e\u0938.", "mr/treatments_tried": "\u0906\u0924\u093e\u092a\u0930\u094d\u092f\u0902\u0924\u091a\u0947 \u0909\u092a\u091a\u093e\u0930.", "mr/open_again": "\u0924\u0941\u092e\u094d\u0939\u0940 \u090f\u0915\u091f\u094d\u092f\u093e \u0905\u0938\u093e\u0932 \u0924\u0947\u0935\u094d\u0939\u093e \u0939\u0947 \u092a\u0941\u0928\u094d\u0939\u093e \u0909\u0918\u0921\u0942 \u0936\u0915\u0924\u093e.", "mr/paper_wait": "\u0925\u093e\u0902\u092c\u093e. \u0924\u0941\u092e\u091a\u093e \u0915\u093e\u0917\u0926 \u0935\u093e\u091a\u0924 \u0906\u0939\u094b\u0924."}
+_made = {}
+
+
+@router.get("/api/voice/say")
+def say(part: int):
+    from concurrent.futures import ThreadPoolExecutor
+    ids = list(_SAY)[part * 15:part * 15 + 15] if part >= 0 else []
+
+    def make(id):
+        try:
+            if id not in _made:
+                _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+                    "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+                }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
+                               "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 20)["audios"][0]
+            return _made[id]
+        except CallFailed:
+            return None
+    with ThreadPoolExecutor(5) as pool:
+        return dict(zip(ids, pool.map(make, ids)))
