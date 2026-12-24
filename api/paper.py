@@ -196,6 +196,14 @@ def _key(words):
     return re.sub(r"[\W_]", "", _plain(words))
 
 
+def _garbled(words):
+    """True if any letter or combining mark is not Latin or Devanagari (a misread can bring in Hebrew,
+    Arabic and so on). Digits, punctuation, spaces and the zero-width joiner are fine. Never cleaned."""
+    return any(unicodedata.category(ch)[0] in "LM"
+               and not unicodedata.name(ch, "").startswith(("LATIN ", "DEVANAGARI "))
+               for ch in str(words))
+
+
 def _clean(words):
     return words.strip(" .,।")
 
@@ -275,6 +283,8 @@ def compare(one, two):
     status, value = _decide(
         one["reason"], two["reason"],
         lambda part: part["status"] == "read" and bool(_key(part["words"])), _same_reason)
+    if _garbled(one["reason"]["words"]) or _garbled(two["reason"]["words"]):
+        status, value = "unclear", None
     paper["reason"] = _field(value, status)
 
     status, items = _decide(
@@ -287,6 +297,8 @@ def compare(one, two):
         _treatments(one), _treatments(two),
         lambda part: part["status"] == "read",
         _same_list(lambda item: (_key(item["words"]), item["result"])))
+    if any(_garbled(item["words"]) for read in (one, two) for item in read["treatments_tried"]["items"]):
+        status, items = "unclear", None
     paper["treatments_tried"] = _field(
         [{"name": _clean(item["words"]), "result": item["result"]} for item in items]
         if status == "read" else None, status)
