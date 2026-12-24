@@ -1,7 +1,9 @@
 import { LABELS } from '../content/listen.js';
+import { readBackIds } from '../content/screen-audio.js';
+import { hearButton } from '../safety/speak.js';
 import { button, el, langOf, show, text } from './ui.js';
 import { checkDanger } from './urgent.js';
-import { record, send } from './recorder.js';
+import { record, say, send } from './recorder.js';
 import { fakeAnswer, isFake } from './fake-answer.js';
 
 const FIELDS = ['age', 'reason', 'symptoms', 'treatments_tried'];
@@ -14,6 +16,7 @@ export function start(caseFile, done) {
   const lang = langOf(caseFile);
   const fake = isFake();
   let tries = 0;
+  let pass = null; // lets the server say her own words, for a few minutes after her clip
   caseFile.voice = { danger_signs: [] };
   FIELDS.forEach(name => { caseFile.voice[name] = field(null, 'missing'); });
   ask('voice_ask');
@@ -32,7 +35,9 @@ export function start(caseFile, done) {
   }
 
   function ask(id) {
+    const privacy = fake ? 'sample' : 'voice_privacy';
     screen('🎤', id, [
+      hearButton(lang, text(id, lang) + ' ' + text(privacy, lang), [id, privacy]),
       button('🎤 ' + text('speak', lang), '', listen),
       button(text(id === 'voice_ask' ? 'skip' : 'go_on', lang), 'plain', () => done(caseFile))
     ]);
@@ -67,6 +72,7 @@ export function start(caseFile, done) {
   // A second try keeps what she already confirmed, and never drops a danger sign.
   function hear(heard) {
     tries += 1;
+    pass = heard.pass || null;
     const voice = caseFile.voice;
     FIELDS.forEach(name => { if (!voice[name].confirmed) voice[name] = heard[name]; });
     heard.danger_signs.forEach(code => {
@@ -90,6 +96,8 @@ export function start(caseFile, done) {
       el('p', text(name, lang)),
       el('h1', words(name, heard.value)),
       el('p', text('is_right', lang)),
+      hearButton(lang, spoken(name, heard.value), readBackIds(name, heard.value),
+        pass && (() => say({ lang, name, value: heard.value, words: spoken(name, heard.value), pass }))),
       button('✅ ' + text('yes', lang), '', () => { heard.confirmed = true; confirm(i + 1); }),
       button('❌ ' + text('no', lang), '', () => { caseFile.voice[name] = field(null, 'unclear'); confirm(i + 1); })
     ]);
@@ -103,6 +111,11 @@ export function start(caseFile, done) {
     done(caseFile);
   }
 
+  // api/voice.py puts the same sentence together and only speaks it if the two match.
+  function spoken(name, value) {
+    return text(name, lang) + '. ' + words(name, value) + '. ' + text('is_right', lang);
+  }
+
   function words(name, value) {
     const label = code => {
       const known = LABELS[String(code).toLowerCase().replace(/ /g, '_')];
@@ -111,6 +124,9 @@ export function start(caseFile, done) {
     if (name === 'age') return value + ' ' + text('years', lang);
     if (name === 'reason') return label(value);
     if (!value.length) return text('none', lang);
-    return value.map(item => label(item.name || item)).join(', ');
+    if (name === 'treatments_tried') {
+      return value.map(item => label(item.name) + ' (' + text(item.result, lang) + ')').join(', ');
+    }
+    return value.map(label).join(', ');
   }
 }

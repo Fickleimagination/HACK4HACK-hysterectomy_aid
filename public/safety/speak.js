@@ -60,7 +60,11 @@ if (typeof document !== 'undefined') {
   }, true);
   // A new screen stops it too.
   const app = document.getElementById('app');
-  if (app) new MutationObserver(stop).observe(app, { childList: true });
+  if (app) new MutationObserver(() => {
+    stop();
+    madeUrls.forEach(url => URL.revokeObjectURL(url));
+    madeUrls = [];
+  }).observe(app, { childList: true });
 }
 
 // Gets the recordings ready before the tap, one at a time so 2G is not crowded.
@@ -107,17 +111,53 @@ function recordings(paths, node, otherwise) {
   };
 }
 
+let madeUrls = []; // freed when the screen changes, so nothing she said stays in memory
+const SILENCE = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+
+// For words that can't be recorded ahead. make() returns the sound; it is asked for on the first
+// tap only, so nothing is downloaded before she wants it. If it fails, otherwise() is called.
+function made(make, node, otherwise) {
+  const audio = new Audio();
+  let asked = null;
+  let url = null;
+  const begin = () => {
+    if (playing !== audio || !node.isConnected) return;
+    audio.src = url;
+    audio.play().catch(() => {});
+  };
+  return () => {
+    stop();
+    playing = audio;
+    if (url) return begin();
+    audio.src = SILENCE; // iPhones let a player start later only if a tap has started it once
+    audio.play().catch(() => {});
+    if (asked) return;
+    node.style.opacity = '.55'; // it is on its way
+    asked = make().then(sound => {
+      if (!node.isConnected) return;
+      url = URL.createObjectURL(sound);
+      madeUrls.push(url);
+      begin();
+    }).catch(() => {
+      const still = playing === audio && node.isConnected;
+      if (still) playing = null;
+      otherwise(still);
+    }).finally(() => { node.style.opacity = ''; });
+  };
+}
+
 // words: the text to read, or a function that returns it. ids: the recordings that say the same
-// words, or null. The button hides if there is no recording and the phone has no voice for her
+// words, or null. make: gets the sound for the same words when there are no recordings. The button hides if there is no recording and the phone has no voice for her
 // language, and shows again if voices load late.
-export function hearButton(lang, words, ids) {
+export function hearButton(lang, words, ids, make) {
   const paths = screenClips(ids, lang);
-  let broken = false; // a recording could not be loaded
+  let broken = false; // our own sound could not be loaded
   const speak = () => { if (have) say(lang, typeof words === 'function' ? words() : words); };
   const node = button('🔊 ' + t('tap_to_hear', lang), 'plain', () => play());
-  const play = paths ? recordings(paths, node, () => { broken = true; update(); speak(); }) : speak;
+  const failed = still => { broken = true; update(); play = speak; if (still !== false) speak(); };
+  let play = paths ? recordings(paths, node, failed) : make ? made(make, node, failed) : speak;
   node.dataset.hear = '1';
-  const update = () => { node.style.display = (paths && !broken) || (have && voiceFor(lang) !== null) ? '' : 'none'; };
+  const update = () => { node.style.display = ((paths || make) && !broken) || (have && voiceFor(lang) !== null) ? '' : 'none'; };
   update();
   if (have) {
     const watch = () => {

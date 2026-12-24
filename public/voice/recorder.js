@@ -47,3 +47,18 @@ export async function send(clip, lang) {
     clearTimeout(timer);
   }
 }
+
+// Asks for one detail she said, in our voice. Returns the sound, or throws. Sent in the body, never in the link.
+export async function say(detail) {
+  const giveUp = new AbortController();
+  const timer = setTimeout(() => giveUp.abort(), 15000);
+  try {
+    const response = await fetch('/api/voice/say', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(detail), signal: giveUp.signal
+    });
+    if (!response.ok) throw new Error('say ' + response.status);
+    return await response.blob();
+  } finally {
+    clearTimeout(timer);
+  }
+}

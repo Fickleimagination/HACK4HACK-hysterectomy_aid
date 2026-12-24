@@ -1,0 +1,89 @@
+{
+ "en": {
+  "labels": {
+   "soaking_pads": "very heavy bleeding",
+   "hb_below_7": "low blood: Hb below 7",
+   "severe_pain": "very strong pain",
+   "cannot_pass_urine": "cannot pass urine",
+   "bleeding_after_menopause": "bleeding after periods stopped",
+   "bleeding_after_sex": "bleeding after sex",
+   "possible_cancer": "cancer or a cancer test was mentioned",
+   "heavy_bleeding": "heavy bleeding",
+   "irregular_bleeding": "bleeding at odd times",
+   "white_discharge": "white discharge",
+   "pain": "pain",
+   "other": "another problem",
+   "tablets": "tablets"
+  },
+  "text": {
+   "age": "Age",
+   "reason": "Reason for the operation",
+   "symptoms": "Problems",
+   "treatments_tried": "Treatment so far",
+   "years": "years",
+   "none": "none",
+   "is_right": "Is this right?",
+   "failed": "did not help",
+   "helped": "helped",
+   "unknown": "result not known"
+  }
+ },
+ "hi": {
+  "labels": {
+   "soaking_pads": "बहुत ज़्यादा खून बहना",
+   "hb_below_7": "खून की कमी: Hb 7 से कम",
+   "severe_pain": "बहुत तेज़ दर्द",
+   "cannot_pass_urine": "पेशाब न हो पाना",
+   "bleeding_after_menopause": "माहवारी बंद होने के बाद खून",
+   "bleeding_after_sex": "शारीरिक संबंध के बाद खून",
+   "possible_cancer": "कैंसर की जाँच की बात",
+   "heavy_bleeding": "ज़्यादा खून आना",
+   "irregular_bleeding": "बिना समय के खून आना",
+   "white_discharge": "सफेद पानी",
+   "pain": "दर्द",
+   "other": "दूसरी तकलीफ़",
+   "tablets": "गोलियाँ"
+  },
+  "text": {
+   "age": "उम्र",
+   "reason": "ऑपरेशन की वजह",
+   "symptoms": "तकलीफ़",
+   "treatments_tried": "अब तक का इलाज",
+   "years": "साल",
+   "none": "कुछ नहीं",
+   "is_right": "क्या यह सही है?",
+   "failed": "फ़ायदा नहीं हुआ",
+   "helped": "फ़ायदा हुआ",
+   "unknown": "नतीजा पता नहीं"
+  }
+ },
+ "mr": {
+  "labels": {
+   "soaking_pads": "खूप जास्त रक्तस्राव",
+   "hb_below_7": "रक्त कमी: Hb 7 पेक्षा कमी",
+   "severe_pain": "खूप तीव्र वेदना",
+   "cannot_pass_urine": "लघवी न होणे",
+   "bleeding_after_menopause": "पाळी बंद झाल्यानंतर रक्त",
+   "bleeding_after_sex": "शारीरिक संबंधानंतर रक्त",
+   "possible_cancer": "कर्करोगाच्या तपासणीची बाब",
+   "heavy_bleeding": "जास्त रक्त जाणे",
+   "irregular_bleeding": "अनियमित रक्त जाणे",
+   "white_discharge": "पांढरं पाणी",
+   "pain": "दुखणे",
+   "other": "इतर त्रास",
+   "tablets": "गोळ्या"
+  },
+  "text": {
+   "age": "वय",
+   "reason": "ऑपरेशनचं कारण",
+   "symptoms": "त्रास",
+   "treatments_tried": "आतापर्यंतचे उपचार",
+   "years": "वर्षे",
+   "none": "काहीही नाही",
+   "is_right": "हे बरोबर आहे का?",
+   "failed": "फायदा झाला नाही",
+   "helped": "फायदा झाला",
+   "unknown": "निकाल माहीत नाही"
+  }
+ }
+}

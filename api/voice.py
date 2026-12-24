@@ -4,6 +4,8 @@ Sarvam writes down what she said. Gemini sorts it, quoting her words. Fixed code
 then drops anything Gemini cannot back with words that are really in the text.
 Audio, text and answers are never saved or logged here.
 """
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -12,10 +14,11 @@ import unicodedata
 import urllib.error
 import urllib.request
 import uuid
+from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 router = APIRouter()
 
@@ -94,7 +97,7 @@ class CallFailed(Exception):
     """Its text names the service and status only, so it is safe to send back."""
 
 
-def _post(name, url, headers, body, timeout):
+def _post(name, url, headers, body, timeout, read=json.load):
     """Sends one AI call. Logs its time and status, never what was sent or returned."""
     started = time.monotonic()
     status = "no answer"
@@ -102,7 +105,7 @@ def _post(name, url, headers, body, timeout):
         request = urllib.request.Request(url, data=body, headers=headers)
         with urllib.request.urlopen(request, timeout=timeout) as response:
             status = response.status
-            return json.load(response)
+            return read(response)
     except urllib.error.HTTPError as error:
         status = error.code
         raise CallFailed(f"{name} {status}") from error
@@ -264,6 +267,94 @@ def understand(audio, mime, lang):
         raise CallFailed("gemini unusable answer") from error
 
 
+# --- Saying one detail back in our voice ---
+# Only a detail from a clip this server has just sorted can be spoken: /api/voice signs each one,
+# and /api/voice/say checks the signature. So it is not an open text-to-speech address that a
+# stranger could use up the credit with. Nothing is stored; the signature is all it needs.
+SPEAK_URL = "https://api.sarvam.ai/text-to-speech/stream"
+# Copied from LABELS and TEXT in public/content/listen.js. If they differ, the phone's own voice is used.
+WORDS = json.loads(Path(__file__).with_name("voice_words.json").read_text("utf-8"))
+DETAILS = ("age", "reason", "symptoms", "treatments_tried")
+PASS_SECONDS = 900
+MAX_SAY = 3  # times one detail may be spoken by one running copy of this server
+MAX_WORDS = 300
+_times_said = {}  # signature: [when it ends, times said]. Holds no words.
+
+
+def _sign(until, lang, name, value):
+    text = json.dumps([until, lang, name, value], ensure_ascii=True, sort_keys=True)
+    return hmac.new(os.environ["SARVAM_API_KEY"].encode(), text.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def give_pass(part, lang):
+    until = int(time.time()) + PASS_SECONDS
+    return {"until": until, **{name: _sign(until, lang, name, part[name]["value"])
+                               for name in DETAILS if part[name]["status"] == "read"}}
+
+
+def sentence(lang, name, value):
+    """The same words the screen shows: spoken() in public/voice/voice.js."""
+    text, labels = WORDS[lang]["text"], WORDS[lang]["labels"]
+    label = lambda words: labels.get(words.lower().replace(" ", "_"), words)
+    if name == "age":
+        shown = f"{value} {text['years']}"
+    elif name == "reason":
+        shown = label(value)
+    elif not value:
+        shown = text["none"]
+    elif name == "symptoms":
+        shown = ", ".join(label(code) for code in value)
+    else:
+        shown = ", ".join(f"{label(item['name'])} ({text[item['result']]})" for item in value)
+    return f"{text[name]}. {shown}. {text['is_right']}"
+
+
+def _may_say(signature, until):
+    now = time.time()
+    for old in [key for key, (ends, _) in _times_said.items() if ends < now]:
+        del _times_said[old]
+    said = _times_said.setdefault(signature, [until, 0])
+    said[1] += 1
+    return said[1] <= MAX_SAY
+
+
+def speak(words, lang):
+    return _post("sarvam voice", SPEAK_URL, {
+        "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+    }, json.dumps({
+        "text": words.replace("), ", ". ").replace(" (", ", ").replace(")", ""), "language_code": lang + "-IN",
+        "model": "bulbul:v3", "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 16000,
+        "output_audio_codec": "mp3", "output_audio_bitrate": "32k",
+    }).encode(), 12, lambda response: response.read())
+
+
+@router.post("/api/voice/say")
+async def say(request: Request):
+    """Body: {lang, name, value, words, pass}. Returns the sound of one detail, for "Is this right?"."""
+    if not os.environ.get("SARVAM_API_KEY"):
+        return JSONResponse({"error": "not_set_up"}, 503)
+    try:
+        body = await request.body()
+        asked = json.loads(body) if len(body) < 5000 else {}
+        lang, name, value, until = asked["lang"], asked["name"], asked["value"], int(asked["pass"]["until"])
+        signature = str(asked["pass"][name])
+        genuine = hmac.compare_digest(signature.encode(), _sign(until, lang, name, value).encode())
+        if not genuine or until < time.time():
+            return JSONResponse({"error": "not_allowed"}, 403)
+        words = sentence(lang, name, value)
+        if words != asked["words"] or len(words) > MAX_WORDS:
+            return JSONResponse({"error": "bad_request"}, 400)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return JSONResponse({"error": "bad_request"}, 400)
+    if not _may_say(signature, until):
+        return JSONResponse({"error": "too_many"}, 429)
+    try:
+        sound = await run_in_threadpool(speak, words, lang)
+    except CallFailed as error:
+        return JSONResponse({"error": "try_again", "at": str(error)}, 502)
+    return Response(sound, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+
+
 @router.get("/api/voice/version")
 def version():
     """Which commit is live. public/sw.js uses it to save one whole version, never a mix."""
@@ -290,5 +381,31 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         part, transcript = await run_in_threadpool(understand, audio, mime, lang)
     except CallFailed as error:
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
+    part["pass"] = give_pass(part, lang)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# Each result is kept, so calling it again spends no credit.
+_SAY = {"en/voice_ask": "Press the button and say: your age, why the doctor advised the operation, what problems you have, and what treatment you had.", "en/voice_privacy": "This app is still being tested. Do not say a real patient\u2019s name or details. Your voice goes to outside AI companies.", "en/not_clear": "That was not clear. Can you say it again?", "en/no_mic": "The microphone is not working. Please allow the microphone on your phone."}
+_made = {}
+
+
+@router.get("/api/voice/make")
+def make_recordings(part: int):
+    from concurrent.futures import ThreadPoolExecutor
+    ids = list(_SAY)[part * 15:part * 15 + 15] if part >= 0 else []
+
+    def make(id):
+        try:
+            if id not in _made:
+                _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+                    "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+                }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
+                               "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 20)["audios"][0]
+            return _made[id]
+        except CallFailed:
+            return None
+    with ThreadPoolExecutor(5) as pool:
+        return dict(zip(ids, pool.map(make, ids)))

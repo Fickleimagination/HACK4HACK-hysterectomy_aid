@@ -102,5 +102,8 @@ export const TEXT = {
   symptoms: { en: 'Problems', hi: 'तकलीफ़', mr: 'त्रास' },
   treatments_tried: { en: 'Treatment so far', hi: 'अब तक का इलाज', mr: 'आतापर्यंतचे उपचार' },
   years: { en: 'years', hi: 'साल', mr: 'वर्षे' },
-  none: { en: 'none', hi: 'कुछ नहीं', mr: 'काहीही नाही' }
+  none: { en: 'none', hi: 'कुछ नहीं', mr: 'काहीही नाही' },
+  failed: { en: 'did not help', hi: 'फ़ायदा नहीं हुआ', mr: 'फायदा झाला नाही' },
+  helped: { en: 'helped', hi: 'फ़ायदा हुआ', mr: 'फायदा झाला' },
+  unknown: { en: 'result not known', hi: 'नतीजा पता नहीं', mr: 'निकाल माहीत नाही' }
 };

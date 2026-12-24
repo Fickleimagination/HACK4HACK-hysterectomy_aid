@@ -1,9 +1,9 @@
-// Recordings for the paper and safety screens: content/audio/<language>/screens/<id>.mp3.
+// Recordings for the paper, safety and microphone screens: content/audio/<language>/screens/<id>.mp3.
 // Same voice as the danger questions.
 import { W } from '../safety/wording.js';
-import { LABELS } from './listen.js';
+import { LABELS, TEXT } from './listen.js';
 
-// Whole sentences, with the exact words recorded. If the words in safety/wording.js differ, the
+// Whole sentences, with the exact words recorded. If the words in safety/wording.js or TEXT in listen.js differ, the
 // recording is not used, so she never hears something other than what is on the screen.
 const SENTENCES = {
   en: {
@@ -15,7 +15,11 @@ const SENTENCES = {
     try_again: 'That did not work. Please try again.',
     new_photo_q: 'Some things were not clear. Take a new photo?',
     health_worker: 'Please ask a health worker (ASHA or ANM) to read your paper with you.',
-    is_right: 'Is this right?'
+    is_right: 'Is this right?',
+    voice_ask: 'Press the button and say: your age, why the doctor advised the operation, what problems you have, and what treatment you had.',
+    voice_privacy: 'This app is still being tested. Do not say a real patient’s name or details. Your voice goes to outside AI companies.',
+    not_clear: 'That was not clear. Can you say it again?',
+    no_mic: 'The microphone is not working. Please allow the microphone on your phone.'
   },
   hi: {
     pressure_title: 'क्या कोई आप पर ज़बरदस्ती कर रहा है?',
@@ -55,7 +59,8 @@ const PIECES = { en: VALUES };
 function isRecorded(id, lang) {
   if (PIECES[lang] && PIECES[lang].has(id)) return true;
   const sentences = SENTENCES[lang] || {};
-  const same = name => sentences[name] !== undefined && sentences[name] === W[name][lang];
+  const same = name => sentences[name] !== undefined && sentences[name] === (W[name] || TEXT[name])[lang];
+  if (id !== 'pressure' && !W[id] && !TEXT[id]) return false;
   return id === 'pressure' ? same('pressure_title') && same('pressure_body') : same(id);
 }
 
