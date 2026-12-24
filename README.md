@@ -1,3 +1,190 @@
-# HACK4HACK: hysterectomy aid
+# Sahi Sawaal ("The right questions")
 
 Women sugarcane cutters in Beed struggle to check whether advice to remove their womb follows medical guidelines, which can cost them an operation they may not need, lost wages and debt.
+
+**Try it:** https://sahi-sawaal.vercel.app (English, Hindi or Marathi)
+
+She shows the app her medical paper, or just talks to it. It tells her what her paper says and what India's official medical rule says, then gives her three questions to ask a doctor. **It never tells her whether to have the operation.**
+
+> This is a hackathon prototype. No doctor has reviewed it and no patient has used it. Please test it only with made-up papers and stories.
+
+## The story
+
+Picture a made-up woman, 34, who cuts sugarcane for half the year. She sees a doctor about white discharge and comes home with a slip that says to remove her womb. She can't read the slip. She doesn't know that there is a national rule about this, or what to ask.
+
+The rule exists. The Indian Council of Medical Research (ICMR) says that for a woman under 40, a second opinion from a qualified gynaecologist is **mandatory**. It also lists white discharge among the reasons for which this operation **should not be done** ([ICMR, December 2025](https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedhysterectomyforbenigngynaecologicalconditions.pdf)). But it is one page of medical English, written for doctors.
+
+Sahi Sawaal brings that page to her, in her language and out loud. Her discharge still needs a doctor's attention, so the app says that first.
+
+## Why we chose this problem
+
+**It is happening in Beed, to young women.**
+
+- In a 2019 health department survey, 13,861 of 82,309 women cane cutters in Beed (17%) had had their womb removed. More than 90% of the operations were in private facilities. Heavy or irregular bleeding was the top reason given, followed by abdominal pain, white discharge and fibroids ([BehanBox, 2022](https://behanbox.com/2022/07/19/why-women-sugarcane-cutters-of-maharashtra-seek-needless-hysterectomies/)).
+- In 2025, a Beed health official confirmed that 843 cane cutters had had the operation. Of these women, 477 were reported to be aged 30 to 35 ([Free Press Journal, June 2025](https://www.freepressjournal.in/pune/disturbing-findings-in-beed-uteruses-of-843-women-sugarcane-labourers-removed-1523-worked-pregnant-in-fields)).
+- Across India, 3.3% of women aged 15 to 49 have had it, in a survey of 724,115 women. Of those operations, 69.6% were in private facilities. It was more common among rural women and women with no schooling ([Kumari and Kundu, 2022, NFHS-5 data](https://pmc.ncbi.nlm.nih.gov/articles/PMC9743745/)).
+
+**Women may not be offered another way.** In rural Gujarat, a researcher interviewed 35 women who had had the operation, at an average age of 36. It had become a normal treatment for gynaecological problems, and the health system offered few less drastic options ([Desai, 2016](https://doi.org/10.1016/j.socscimed.2015.12.046)).
+
+**The right questions matter.** When US experts reviewed 497 of these operations, they judged about 70% to have been recommended inappropriately. The two most common problems were too little testing and not trying other treatments first ([Broder and others, 2000](https://pubmed.ncbi.nlm.nih.gov/10674580/)). That is why our questions include "Which test shows that I need this operation?" and "What other treatment can I have?"
+
+**The rules exist, but they are written for doctors and officials.** In 2023 the Supreme Court told every state to adopt the health ministry's [Guidelines to Prevent Unnecessary Hysterectomies](https://www.fogsi.org/wp-content/uploads/announcements/Guidelines-and-Reportings-of-Hysterectomies.pdf) within three months ([judgment, 5 April 2023](https://medicaldialogues.in/pdf_upload/5925201312243332judgement05-apr-2023-208385.pdf)).
+
+**What these studies don't show:** The Beed numbers count operations, not *unnecessary* operations. The 2019 and 2025 counts were made differently, so they don't show a rise or a fall. They also can't be compared directly with the national figure, because the age groups may differ. The US study is old and from another health system. We found no study showing that an app like ours reduces unnecessary surgery, so we don't claim that it does.
+
+## How we give medical information safely
+
+**AI reads and sorts. Fixed code decides. The words are written in advance.** The AI never writes medical advice.
+
+1. **Danger comes first.** Seven yes/no questions come before anything else, with a picture for each. Five are danger signs, such as soaking a pad every hour, and the other two mean "get this checked". They use fixed rules and no AI.
+2. **AI reads her paper twice.** If the two readings of a value disagree, the app says "unclear" and does not guess.
+3. **She checks what it read.** The app reads each value back and asks, "Is this right?" A value she hasn't confirmed can't be used to choose an ICMR rule.
+4. **Danger is checked again** after her voice answer and after her paper. A danger sign from either one counts even if she hasn't confirmed it, and nothing read later can make her case less urgent.
+5. **AI sorts her reason twice** into a known category, such as fibroid or white discharge. Both answers must agree and must quote her own words.
+6. **Fixed code finds the matching ICMR rule** and picks sentences we wrote in advance.
+7. **It ends with three questions for a doctor.** She can show them on her phone or send them by SMS or WhatsApp.
+
+If there is a danger sign, the app stops there. It tells her to go to a hospital now or to see a doctor soon, and shows no ICMR rule at all.
+
+**What it will not say:** "You're fine", "You don't need surgery" or "Your doctor is wrong".
+
+**When it isn't sure, it says so.** For example: "This app is not sure how the ICMR rule fits your case. A doctor needs to explain it."
+
+### Where the medical content comes from
+
+| Part of the app | Source |
+|---|---|
+| Second opinion under 40, and reasons for and against the operation | [ICMR: Hysterectomy for Benign Gynaecological Conditions, December 2025](https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedhysterectomyforbenigngynaecologicalconditions.pdf). The exact lines are in [`content/icmr.json`](content/icmr.json) |
+| Danger: haemoglobin (Hb) below 7, heavy ongoing bleeding | [ICMR: Heavy Menstrual Bleeding](https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382529_updatedheavymenstrualbleeding.pdf) |
+| Danger: a pad soaked every hour for over two hours | [Mayo Clinic](https://www.mayoclinic.org/diseases-conditions/menorrhagia/symptoms-causes/syc-20352829) |
+| Danger: severe pain, unable to pass urine | [ICMR: Uterine Fibroids and Polyps](https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382529_updateduterinefibroidsandpolyps.pdf) |
+| Bleeding after menopause or after sex, unusual discharge | [WHO: Cervical cancer](https://www.who.int/news-room/fact-sheets/detail/Cervical-Cancer) |
+| Any mention of cancer means "see a doctor soon" | Our own safety choice, without a source |
+
+The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is our own plain wording for the most urgent signs.
+
+### Decisions behind the rules
+
+<!-- Manya: replace each "TO FILL" line, then delete this comment. -->
+
+- **Why these rules, and who checked them:** _TO FILL (Manya): how you chose the ICMR rules, and the name of the second person who compared them with the PDF._
+- **When a case falls between two rules:** _TO FILL (Manya): what the app says, and why. Example: a 3.5 cm fibroid with heavy bleeding._
+- **Few or no children, or age unknown:** unless she has confirmed that she is under 40, the app says, "If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must." _TO FILL (Manya): why you worded it this way._
+- **Childbearing completed:** unless there is a danger sign, every woman hears, "ICMR says this operation should be considered only when you have finished having children." _TO FILL (Manya): why everyone hears it._
+- **The score ("3 of 5 points are clear"):** _TO FILL (Manya): why you added it, how you chose the points, and what it must never be used for._
+- **Who checked the Hindi and Marathi advice:** _TO FILL (Manya): who read it and what changed, or "not checked yet"._
+
+## Built for her phone and her situation
+
+- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud.
+- **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
+- **No signal:** after one visit, the danger questions and their recordings work offline. Reading a paper, understanding speech and the ICMR answer need internet.
+- **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
+- **Pressure:** if she is alone, it asks, "Is anyone forcing you?" It can show the numbers for women's help (181), emergencies (112) and free legal aid (15100). Her answer is never saved or sent.
+
+## What happens to her data
+
+**Our app** has no accounts and no database, and it doesn't save her photo, voice or answers. If she chooses to send her questions by SMS or WhatsApp, that message stays on both phones, and the app warns her first.
+
+**The AI companies do receive data:**
+- **Google Gemini** gets the photo and the text. We use the free tier, where Google may use what we send to improve its products and [people may read it](https://ai.google.dev/gemini-api/terms).
+- **Sarvam** gets the voice recording and may keep it for up to one day, the shortest setting its dashboard offers.
+
+**So the app is not ready for real patients.** Google's terms also say its AI service may not be used in clinical practice or to provide medical advice. Before any real use, we would need a private, paid AI service whose terms allow it, and review by doctors.
+
+## What is real and what is mocked
+
+| Part | Status |
+|---|---|
+| Danger questions, urgent screens, privacy and pressure screens | Real, fixed code |
+| Reading a photo of a paper | Real AI |
+| Understanding speech in English, Hindi and Marathi | Real AI |
+| Sorting her reason and matching the ICMR rule | Real AI for sorting, fixed code for the rule |
+| Papers and stories used in testing | **Made up** |
+| Voices in the 24-case test | **Computer-made** |
+| Sample answers, used only for testing screens | **Mocked**, only when `?mock=1` is added to a page's address |
+| Finding a nearby government hospital | **Not built** |
+
+## Test results
+
+We wrote 24 made-up cases and saved the expected answers to GitHub before running them. This is the first run on the live app, and it tests reading and listening, not the final advice:
+
+| Result | Cases |
+|---|---|
+| Everything right | 16 |
+| Said "unclear" where we expected a value | 2 |
+| At least one detail wrong | 6 |
+
+All 5 cases with a danger sign reached the right urgent level, one of them on the second try. None of the other 19 raised a false alarm.
+
+**What it got wrong:** it read a Marathi age of ४५ (45) as 46, read an Hb of "95" as 9.5, and took the size of the womb instead of the fibroid. In three voice cases it noted something she hadn't said, and we changed the code after this run to fix that. [Every case and mistake is listed here](samples/cases/RESULTS.md).
+
+The papers were computer-made images, not real handwriting. We also tried six real Marathi recordings from Google FLEURS: four had no real word errors and two had small ones. Those were general sentences, not medical stories.
+
+**Advice step:** _TO FILL (Manya): your test results after the final rule changes, how many cases, and what it got wrong._
+
+## Limits
+
+- It can only tell what is written on her paper, not whether the diagnosis is true.
+- ICMR's rules don't cover every case, and they are advisory. A doctor may have good reasons that aren't on the paper.
+- No cane cutter has tested it. Rural Marathi, background noise and real handwriting need much more testing.
+- Two AI readings can make the same mistake, and she may not be able to read the paper herself to catch it.
+- It can't protect her from pressure, or make sure that another doctor is nearby.
+- She may only find it if a health worker or an NGO shares it with her.
+
+**What comes next:** _TO FILL (Manya): the next steps for the advice part. Ideas: review by a gynaecologist, nearby government hospitals, more languages._
+
+## How to run it
+
+You need Python 3.
+
+```bash
+git clone https://github.com/Fickleimagination/HACK4HACK-hysterectomy_aid.git
+cd HACK4HACK-hysterectomy_aid
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env.local       # add your two keys to this file
+uvicorn run_local:app --reload --env-file .env.local
+```
+
+Open http://localhost:8000. You need a `GEMINI_API_KEY` from Google AI Studio and a `SARVAM_API_KEY` from Sarvam. Never commit `.env.local`.
+
+**Without keys**, you can still try each part with sample answers:
+- Paper: http://localhost:8000/paper/try.html?mock=1
+- Voice: http://localhost:8000/voice/try.html?mock=1
+- Advice: http://localhost:8000/advice/try.html?mock=1
+
+To see how an answer was reached, step by step, open [`/advice/why.html`](https://sahi-sawaal.vercel.app/advice/why.html).
+
+**Check the fixed rules** (no AI and no keys needed; the second line needs Node.js):
+
+```bash
+python -m unittest content.test_advice
+node --test content/test_plan.mjs
+```
+
+## Tech
+
+| Job | What we use |
+|---|---|
+| Phone app | Plain HTML and JavaScript, with no framework and no build step |
+| Server | Python with FastAPI, hosted on Vercel |
+| Reading papers, and sorting speech and reasons | Google Gemini (`gemini-3.5-flash-lite`, with `gemini-3.1-flash-lite` as backup) |
+| Speech to text | Sarvam `saaras:v4` |
+| Spoken voice | Sarvam `bulbul:v3`, mostly recorded in advance; the phone's own voice where there is no recording |
+| Database | None |
+
+## Team
+
+- **Likhith:** reading papers, privacy and pressure screens, hosting
+- **Bhavyaa:** danger check, voice and recordings
+- **Manya:** ICMR rules, doctor's questions and advice
+
+We built this with help from Claude Code.
+
+## Credits
+
+- Pictures are based on [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License). See [the full credits](public/pictures/CREDITS.md).
+- Marathi speech test clips: [Google FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0).
+- Test voices: Piper. See [the test notes](samples/cases/RESULTS.md) for voice and font licences.
