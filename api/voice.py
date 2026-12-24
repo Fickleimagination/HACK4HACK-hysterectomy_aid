@@ -46,10 +46,11 @@ make out or that contradicts itself, "missing" if she did not mention it.
 - symptoms: problems she has now. "read" with an empty list only if she clearly said she has none.
 - treatments_tried: treatment she already had for this. "words" names the treatment. result is
   "failed", "helped" or "unknown". "read" with an empty list only if she clearly said none.
-- danger_signs: list each one she says she has. Leave out what she says she does not have.
+- danger_signs: list each one she says she has, and one that her words probably mean.
+  Leave out what she says she does not have.
   soaking_pads: soaks a pad or cloth about every hour, or blood is pouring out without stopping
   hb_below_7: says her Hb is below 7
-  severe_pain: very strong or unbearable pain now
+  severe_pain: very strong pain now, such as बहुत तेज़ दर्द or खूप जोरात दुखतंय. She need not say it is unbearable
   cannot_pass_urine: cannot urinate
   bleeding_after_menopause: bleeding after periods had stopped for good
   bleeding_after_sex: bleeding after sex
