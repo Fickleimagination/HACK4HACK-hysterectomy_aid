@@ -1,0 +1,69 @@
+// Recordings for the paper and safety screens: content/audio/<language>/screens/<id>.mp3.
+// Same voice as the danger questions.
+import { W } from '../safety/wording.js';
+import { LABELS } from './listen.js';
+
+// Whole sentences, with the exact words recorded. If the words in safety/wording.js differ, the
+// recording is not used, so she never hears something other than what is on the screen.
+const SENTENCES = {
+  en: {
+    pressure_title: 'Is anyone forcing you?',
+    pressure_body: 'This is your decision. You can ask for time.',
+    photo_title: 'Take a photo of your paper',
+    photo_tip: 'Go close. Fit the whole paper in the photo.',
+    can_read_q: 'Is the paper the right way up, and not blurry?',
+    try_again: 'That did not work. Please try again.',
+    new_photo_q: 'Some things were not clear. Take a new photo?',
+    health_worker: 'Please ask a health worker (ASHA or ANM) to read your paper with you.',
+    is_right: 'Is this right?'
+  }
+};
+
+// Short pieces that read a value back. Change the words in wording.js or LABELS in listen.js, and
+// these must be recorded again, or the language taken out of PIECES.
+const VALUES = new Set([
+  'age', 'reason', 'symptoms', 'treatments_tried', 'size_cm', 'size_weeks', 'hb',
+  'none', 'r_failed', 'r_helped', 'r_unknown', 'u_years', 'u_weeks', 'u_cm', 'u_hb', 'point',
+  ...Object.keys(LABELS).map(code => 'v_' + code)
+]);
+for (let n = 0; n <= 100; n++) VALUES.add('n' + n);
+VALUES.delete('n50'); // Its English recording was not clear. Until it is made again, the phone's own voice reads 50.
+const PIECES = { en: VALUES };
+
+// A language or a clip that is not here uses the phone's own voice.
+function isRecorded(id, lang) {
+  if (PIECES[lang] && PIECES[lang].has(id)) return true;
+  const sentences = SENTENCES[lang] || {};
+  const same = name => sentences[name] !== undefined && sentences[name] === W[name][lang];
+  return id === 'pressure' ? same('pressure_title') && same('pressure_body') : same(id);
+}
+
+export const screenAudioPath = (id, lang) => '/content/audio/' + lang + '/screens/' + id + '.mp3';
+
+// All or nothing: the files for these ids in order, or null if even one has no recording.
+export function screenClips(ids, lang) {
+  return ids && ids.length && ids.every(id => isRecorded(id, lang)) ? ids.map(id => screenAudioPath(id, lang)) : null;
+}
+
+const UNIT = { age: 'u_years', size_weeks: 'u_weeks', size_cm: 'u_cm', hb: 'u_hb' };
+
+// The ids that read back one value from her paper: its name, the value, "Is this right?".
+// Null if any part of the value can't be said exactly, so a part is never left out.
+export function readBackIds(name, value) {
+  const said = valueIds(name, value);
+  return said && [name, ...said, 'is_right'];
+}
+
+function valueIds(name, value) {
+  if (UNIT[name]) {
+    const parts = /^(\d{1,3})(?:\.(\d))?$/.exec(String(value));
+    return parts && ['n' + parts[1], ...(parts[2] ? ['point', 'n' + parts[2]] : []), UNIT[name]];
+  }
+  const label = code => 'v_' + String(code).toLowerCase().replace(/ /g, '_');
+  if (name === 'reason') return [label(value)];
+  if (!Array.isArray(value)) return null;
+  if (!value.length) return ['none'];
+  if (name === 'symptoms') return value.map(label);
+  if (name === 'treatments_tried') return value.flatMap(item => [label(item.name), 'r_' + item.result]);
+  return null;
+}

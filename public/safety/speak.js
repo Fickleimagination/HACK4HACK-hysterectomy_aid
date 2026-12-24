@@ -1,8 +1,10 @@
 import { button } from '../voice/ui.js';
+import { screenClips } from '../content/screen-audio.js';
 import { t } from './wording.js';
 
-// "Tap to hear": the phone's own voice, so nothing is downloaded. It never plays by itself, and it
-// stops when any button is tapped, when the screen changes, or when she exits.
+// "Tap to hear": our recordings when every part of the screen has one, else the phone's own voice
+// for the whole screen. It never plays by itself, and it stops when any button is tapped, when the
+// screen changes, or when she exits.
 const TAGS = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' };
 const have = 'speechSynthesis' in window;
 const norm = tag => String(tag).toLowerCase().replace('_', '-'); // some phones write mr_IN
@@ -19,8 +21,12 @@ function voiceFor(lang) {
 let waiting = null;    // the short wait before a later tap speaks
 let spokenOnce = false; // the first tap must speak at once, because iPhones need that
 
+let playing = null;    // the recording that is playing, or about to
+
 // Stops the sound, and also a sound that is still waiting to start.
 export function stop() {
+  if (playing) playing.pause();
+  playing = null;
   clearTimeout(waiting);
   waiting = null;
   if (have) speechSynthesis.cancel();
@@ -46,7 +52,7 @@ function say(lang, words) {
   spokenOnce = true;
 }
 
-if (have) {
+if (typeof document !== 'undefined') {
   // Any button or call link except a "Tap to hear" button stops the sound, before that button does its work.
   document.addEventListener('click', event => {
     const tapped = event.target.closest && event.target.closest('button, a');
@@ -57,12 +63,61 @@ if (have) {
   if (app) new MutationObserver(stop).observe(app, { childList: true });
 }
 
-// words: the text to read, or a function that returns it. The button hides if the phone has no
-// voice for her language, and shows again if voices load late.
-export function hearButton(lang, words) {
-  const node = button('🔊 ' + t('tap_to_hear', lang), 'plain', () => say(lang, typeof words === 'function' ? words() : words));
+// Gets the recordings ready before the tap, one at a time so 2G is not crowded.
+// play() plays all of them in order. If one can't be loaded, otherwise() is called instead.
+function recordings(paths, node, otherwise) {
+  const audio = new Audio(); // one player: a tap that starts it lets it go on to the next recording
+  const urls = [];
+  const ready = (async () => {
+    for (const path of paths) {
+      if (node.dataset.seen && !node.isConnected) return false;
+      const response = await fetch(path).catch(() => null);
+      if (!response || !response.ok) return false;
+      urls.push(URL.createObjectURL(await response.blob()));
+    }
+    return true;
+  })().catch(() => false);
+  let state = null;
+  ready.then(all => { state = all; });
+
+  const watch = setInterval(() => { // frees the recordings once she has left the screen
+    if (node.isConnected) node.dataset.seen = '1';
+    else if (node.dataset.seen) {
+      clearInterval(watch);
+      ready.then(() => urls.forEach(url => URL.revokeObjectURL(url)));
+    }
+  }, 200);
+
+  function from(i) {
+    if (playing !== audio || !node.isConnected || i === urls.length) return;
+    audio.src = urls[i];
+    audio.onended = () => from(i + 1);
+    audio.play().catch(() => {});
+  }
+  const begin = all => {
+    if (playing !== audio || !node.isConnected) return; // she tapped something else meanwhile
+    if (all) from(0);
+    else { playing = null; otherwise(); }
+  };
+  return () => {
+    stop();
+    playing = audio;
+    if (state === null) ready.then(begin);
+    else begin(state); // at once, because iPhones need the sound to start inside the tap
+  };
+}
+
+// words: the text to read, or a function that returns it. ids: the recordings that say the same
+// words, or null. The button hides if there is no recording and the phone has no voice for her
+// language, and shows again if voices load late.
+export function hearButton(lang, words, ids) {
+  const paths = screenClips(ids, lang);
+  let broken = false; // a recording could not be loaded
+  const speak = () => { if (have) say(lang, typeof words === 'function' ? words() : words); };
+  const node = button('🔊 ' + t('tap_to_hear', lang), 'plain', () => play());
+  const play = paths ? recordings(paths, node, () => { broken = true; update(); speak(); }) : speak;
   node.dataset.hear = '1';
-  const update = () => { node.style.display = have && voiceFor(lang) !== null ? '' : 'none'; };
+  const update = () => { node.style.display = (paths && !broken) || (have && voiceFor(lang) !== null) ? '' : 'none'; };
   update();
   if (have) {
     const watch = () => {

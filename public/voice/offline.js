@@ -1,4 +1,5 @@
 import { AUDIO } from '../content/listen.js';
+import { screenClips } from '../content/screen-audio.js';
 import { audioPath } from './hear.js';
 
 // Asks sw.js to save this version of the app, so the next visit works in airplane mode.
@@ -12,9 +13,10 @@ async function send(message) {
 }
 
 // Recordings are about 250 KB a language, so only the one she picked is saved.
+// The pressure screen works offline too, so its recording is saved with them.
 export function saveSounds(lang) {
   if (!('serviceWorker' in navigator)) return;
-  send({ sounds: (AUDIO[lang] || []).map(id => audioPath(id, lang)) }).catch(() => {});
+  send({ sounds: [...(AUDIO[lang] || []).map(id => audioPath(id, lang)), ...(screenClips(['pressure'], lang) || [])] }).catch(() => {});
 }
 
 if ('serviceWorker' in navigator) {

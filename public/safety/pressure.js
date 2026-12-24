@@ -10,7 +10,7 @@ export function start(caseFile, done) {
     el('div', '🤝', { className: 'icon' }),
     el('h1', t('pressure_title', lang)),
     el('p', t('pressure_body', lang)),
-    hearButton(lang, t('pressure_title', lang) + ' ' + t('pressure_body', lang)),
+    hearButton(lang, t('pressure_title', lang) + ' ' + t('pressure_body', lang), ['pressure']),
     el('a', '📞 ' + t('call_181', lang), { className: 'call', href: 'tel:181' }),
     el('a', '📞 ' + t('call_112', lang), { className: 'call', href: 'tel:112' }),
     el('a', '📞 ' + t('call_15100', lang), { className: 'call', href: 'tel:15100' }),
