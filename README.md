@@ -70,11 +70,11 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 - **Few or no children, or age unknown:** unless she has confirmed that she is under 40, the app says, "If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must." ICMR's rule covers women under 40 "and/or" with few children. The app never asks how many children she has, and her age may be missing or misread. Saying "if" gives her the rule without guessing, and she can tell if it applies to her.
 - **Childbearing completed:** unless there is a danger sign, every woman hears, "ICMR says this operation should be considered only when you have finished having children." ICMR says this about the operation in general, not about one illness, and the app doesn't know if she wants more children. She does.
 - **The score ("3 of 5 points are clear"):** A yes or no would sound like medical advice. The score shows what is still not clear, so she knows what to ask. The points come from the health ministry's guidelines: the reason, whether it fits her problems, treatment so far, her age, and for some conditions the size or degree. The exact lines and pages are in [`content/guideline.json`](content/guideline.json). AI judges some points twice, and fixed code checks both answers and does the counting. It is our own count, not a validated medical score. It must never be used to decide if she needs the operation or how urgent it is, and a full score is not a "go ahead". There is no score if there is a danger sign.
-- **Who checked the Hindi and Marathi advice:** Our team has confirmed the Hindi advice. The Marathi advice is still a draft and is out for checking. The Hindi and Marathi on the hospital page haven't been checked yet, and no doctor has read any of it.
+- **Who checked the Hindi and Marathi advice:** Our team has confirmed the Hindi and Marathi wording of the advice and the hospital page. No doctor has read any of it yet.
 
 ## Built for her phone and her situation
 
-- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens use one recorded voice in all three languages. The advice is recorded in Hindi; in English and Marathi, the phone's own voice reads it.
+- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens use one recorded voice in all three languages. The advice and hospital pages are recorded in Hindi and Marathi; in English, the phone's own voice reads them. Where there is no recording and the phone has no voice for her language, the button is hidden.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
 - **No signal:** after one visit, the danger questions and their recordings work offline. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
@@ -87,7 +87,7 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 
 **The AI companies do receive data:**
 - **Google Gemini** gets the photo and the text. We use the free tier, where Google may use what we send to improve its products and [people may read it](https://ai.google.dev/gemini-api/terms).
-- **Sarvam** gets the voice recording and may keep it for up to one day, the shortest setting its dashboard offers.
+- **Sarvam** gets the voice recording and may keep it for up to one day, the shortest setting its dashboard offers. It can also get details from her paper or her own answers. When she taps to hear one and we have no recording for it, that detail is sent as text, such as her age or the reason for the operation, so that Sarvam can speak it. Nothing is sent for this unless she taps.
 
 **So the app is not ready for real patients.** Google's terms also say its AI service may not be used in clinical practice or to provide medical advice. Before any real use, we would need a private, paid AI service whose terms allow it, and review by doctors.
 
@@ -150,7 +150,7 @@ The first try matched 18 of 24. It showed that we said nothing about a second op
 **What comes next:**
 
 1. A gynaecologist checks the rules, the wording and the "not sure" cases.
-2. A Marathi speaker checks the advice, Hindi and Marathi speakers check the hospital page, and women who cut cane tell us if it makes sense to them.
+2. Women who cut cane listen to the advice in Hindi and Marathi, and tell us if it makes sense to them.
 3. We test the advice on new cases that we did not use to improve it.
 4. We call every hospital on the Beed list, ask which ones have a gynaecologist, and then add more districts.
 5. We move to a private, paid AI service before any real patient uses it.
