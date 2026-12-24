@@ -1,7 +1,7 @@
 # Picture credits
 
 The pictures in this folder are made from Fluent Emoji by Microsoft, https://github.com/microsoft/fluentui-emoji,
-combined and resized by us. The sanitary pad, blanket and light stain were drawn for this app.
+combined and resized by us. The sanitary pad, blanket, light stain, pain glow, arrow and lengthened body were drawn for this app.
 
 Fluent Emoji is under the MIT License:
 
