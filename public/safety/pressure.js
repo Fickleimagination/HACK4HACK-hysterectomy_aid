@@ -2,8 +2,8 @@ import { button, el, langOf, show, text } from '../voice/ui.js';
 import { hearButton } from './speak.js';
 import { t } from './wording.js';
 
-// DRAFT wording: no speaker has checked the Hindi and Marathi yet.
-// If the English changes, make content/audio/en/screens/help.mp3 again.
+// Bhavyaa confirmed the Hindi and Marathi wording on 24 Dec 2026, the Marathi with a speaker.
+// If any words change, make content/audio/<language>/screens/help.mp3 again.
 const HELP = {
   title: { en: 'Who can help you?', hi: 'आपकी मदद कौन कर सकता है?', mr: 'तुम्हाला कोण मदत करू शकेल?' },
   lines: [

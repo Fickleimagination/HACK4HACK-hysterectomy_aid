@@ -45,7 +45,11 @@ const SENTENCES = {
     try_again: 'आत्ता झालं नाही. पुन्हा प्रयत्न करा.',
     new_photo_q: 'काही गोष्टी नीट वाचता आल्या नाहीत. नवीन फोटो घ्याल का?',
     health_worker: 'कृपया आशाताई किंवा नर्सकडून तुमचा कागद वाचून घ्या.',
-    is_right: 'हे बरोबर आहे का?'
+    is_right: 'हे बरोबर आहे का?',
+    voice_ask: 'बटण दाबून बोला: तुमचं वय, डॉक्टरांनी ऑपरेशनचं काय कारण सांगितलं, काय त्रास आहे, आणि काय उपचार झाले.',
+    voice_privacy: 'हे ॲप सध्या चाचणीसाठी आहे. खऱ्या रुग्णाची माहिती किंवा नाव बोलू नका. आवाज बाहेरच्या AI कंपन्यांकडे जातो.',
+    not_clear: 'नीट समजलं नाही. पुन्हा बोलाल का?',
+    no_mic: 'माइक चालत नाही. फोनमध्ये माइकची परवानगी द्या.'
   }
 };
 
@@ -60,7 +64,7 @@ for (let n = 0; n <= 100; n++) VALUES.add('n' + n);
 const PIECES = { en: VALUES };
 
 // The helplines after "Is anyone forcing you?". The words are in safety/pressure.js.
-const HELP = ['en'];
+const HELP = ['en', 'hi'];
 
 // A language or a clip that is not here uses the phone's own voice.
 function isRecorded(id, lang) {
