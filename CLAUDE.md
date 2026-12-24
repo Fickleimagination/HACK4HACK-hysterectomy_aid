@@ -5,14 +5,14 @@ Voice-first web app (Hindi and Marathi) for women sugarcane cutters told to have
 # Stack
 
 - Plain HTML/JS in `public/`. No framework, no build step, no `package.json`.
-- One FastAPI app in `main.py`, on Vercel. Gemini API and Sarvam. No database. Ask before adding a dependency.
-- Vercel serves `public/` itself. Never mount it in `main.py`. `run_local.py` does that for laptop testing only.
+- One FastAPI app in `main.py`, on Render (main link) and Vercel (backup). Gemini API and Sarvam. No database. Ask before adding a dependency.
+- Vercel serves `public/` itself. Never mount it in `main.py`. `run_local.py` does that on Render and on a laptop.
 - `content/` and `samples/` are read only by the server, with paths relative to the main folder. Anything the phone loads goes under `public/`.
 - Free to run. Gemini API free tier, model `gemini-3.5-flash-lite`, with `gemini-3.1-flash-lite` as backup, reads photos (two separate reads), pulls answers out of speech text and sorts the reason. Sarvam does speech to text on its free signup credit.
 - Never link a billing account to the Gemini project, because that moves it to the paid tier.
 - Free-tier limits are shared by the whole project, not per key. If Gemini or Sarvam refuses a call or times out, say "please try again". Never fill in a value. Use `?mock=1` for screen work, to save calls.
 - Log the time and tokens of each AI call.
-- Keys: `GEMINI_API_KEY` and `SARVAM_API_KEY`, set in Vercel and in a local `.env.local`. Read them on the server only.
+- Keys: `GEMINI_API_KEY` and `SARVAM_API_KEY`, set in Render, in Vercel and in a local `.env.local`. Read them on the server only.
 
 # Owners
 
@@ -89,7 +89,7 @@ First page under 50 KB. Photos start at about 40 KB; also test 80 and 120 KB. Vo
 
 # Current status
 
-Live link:
+Live link: https://sahi-sawaal.onrender.com (backup: https://sahi-sawaal.vercel.app). Both deploy from `main`. Vercel's free plan allows 100 deployments a day, so batch pushes.
 Working:
 - Guide, connected as the last step of the app: reason sorting, ICMR rules, three doctor questions, score with next steps, "Show this to my doctor". `/advice/why.html` shows judges how an answer was reached. Details in `public/advice/README.md`; tests in `content/README.md`.
 - Guide on real Gemini, 24 December 2026, made-up cases we wrote ourselves: reasons sorted 28 of 28 right, with no missed danger; score points 28 of 28 right (14 cases), none too high. About 4 seconds each. The AI's instructions were improved using these same cases, so new cases may do worse.
