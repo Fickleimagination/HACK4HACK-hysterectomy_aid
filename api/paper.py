@@ -16,7 +16,8 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 # Shared helpers, imported from voice.py and not copied.
-from api.voice import DANGER, GEMINI_MODELS, GEMINI_URL, SYMPTOMS, CallFailed, _field, _plain, _post, _status_and, _list_of, _WORDS
+from api.voice import (DANGER, GEMINI_MODELS, GEMINI_URL, SYMPTOMS, CallFailed, _field, _plain, _post, _status_and,
+                       _list_of, _WORDS, give_paper_pass)
 
 router = APIRouter()
 
@@ -316,6 +317,7 @@ async def paper(request: Request):
     if not photo.startswith(b"\xff\xd8"):
         return JSONResponse({"error": "bad_request"}, 400)
     try:
-        return await understand(photo)
+        part = await understand(photo)
+        return {**part, "pass": give_paper_pass(part)}
     except CallFailed as error:
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)

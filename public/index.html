@@ -57,6 +57,7 @@
 
       // Up to 3 pages. memory.pages and memory.conflicts hold page results; Exit and Start again clear them.
       const MAX_PAGES = 3;
+      const KEY_VALUES = ['age', 'reason', 'symptoms', 'hb']; // the same four needsHelp looks at
 
       function paperStep() {
         memory.pages = [];
@@ -75,6 +76,9 @@
       function afterPages() {
         readBack(caseFile, () => checkDanger(caseFile, () => {
           if (!needsHelp(caseFile)) return finish();
+          // A value two pages disagreed on can't be settled by a retake, so only offer one if another value could be.
+          const retakeCanHelp = KEY_VALUES.some(name => ['unclear', 'odd'].includes(caseFile.paper[name].status) && !memory.conflicts.includes(name));
+          if (!retakeCanHelp) return suggestHealthWorker(caseFile, finish);
           offerNewPhoto(caseFile, retake, () => suggestHealthWorker(caseFile, finish));
         }));
       }
