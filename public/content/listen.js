@@ -5,9 +5,12 @@
 // Hindi waits until a speaker has checked the wording.
 // Checked by Marathi speakers on 24 Dec 2026: the seven questions and both urgent messages.
 // If the words change, make the recording again.
+// 'buttons' plays after each question: which button means yes, no and not sure. If the colours or
+// signs of those buttons change, it must be recorded again.
 export const AUDIO = {
   en: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
-    'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon'],
+    'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon',
+    'buttons'],
   mr: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
     'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon']
 };
