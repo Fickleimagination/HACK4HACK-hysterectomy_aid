@@ -1,5 +1,6 @@
 import { LABELS } from '../content/listen.js';
 import { button, el, langOf, show } from '../voice/ui.js';
+import { hearButton } from '../safety/speak.js';
 import { t } from '../safety/wording.js';
 import { emptyPaper, fakePaper } from './fake-result.js';
 import { draw, open, shrink } from './shrink.js';
@@ -50,6 +51,7 @@ export function start(caseFile, done, again) {
       el('div', '📷', { className: 'icon' }),
       el('h1', t('photo_title', lang)),
       ...(fake ? [] : [el('p', t('photo_tip', lang))]),
+      hearButton(lang, t('photo_title', lang) + (fake ? '' : ' ' + t('photo_tip', lang))),
       camera,
       button('📷 ' + t(again ? 'new_photo' : 'take_photo', lang), '', () => camera.click()),
       button(t(again ? 'go_on' : 'no_paper', lang), 'plain', skip)
@@ -77,10 +79,11 @@ export function start(caseFile, done, again) {
     const here = show(lang, '', [
       canvas,
       el('p', t('can_read_q', lang)),
+      hearButton(lang, t('can_read_q', lang)),
       camera,
       button('🔄 ' + t('turn', lang), 'plain', () => { turns = (turns + 1) % 4; paint(); }),
       button('✅ ' + t('use_photo', lang), '', () => { const chosen = file; const quarter = turns; release(); read(chosen, quarter); }),
-      button('📷 ' + t('new_photo', lang), 'plain', () => { release(); camera.click(); })
+      button('📷 ' + t('new_photo', lang), 'plain', () => camera.click()) // the old photo stays until a new one is chosen; its screen then goes and frees it
     ]);
     const watch = setInterval(() => { if (!here.isConnected) release(); }, 250);
     try {
@@ -141,6 +144,7 @@ export function start(caseFile, done, again) {
     show(lang, '', [
       el('div', '⚠️', { className: 'icon' }),
       el('h1', t('try_again', lang)),
+      hearButton(lang, t('try_again', lang)),
       camera,
       button('📷 ' + t('new_photo', lang), '', () => camera.click()),
       button(t('go_on', lang), 'plain', skip)
@@ -163,6 +167,7 @@ export function readBack(caseFile, done) {
       el('p', t(name, lang)),
       el('h1', words(name, item.value)),
       el('p', t('is_right', lang)),
+      hearButton(lang, () => t(name, lang) + '. ' + words(name, item.value) + '. ' + t('is_right', lang)),
       button('✅ ' + t('yes', lang), '', () => { item.confirmed = true; next(i + 1); }),
       button('❌ ' + t('no', lang), 'plain', () => {
         caseFile.paper[name] = { value: null, status: 'unclear', confirmed: false };
@@ -198,6 +203,7 @@ export function offerNewPhoto(caseFile, retake, skip) {
   show(lang, '', [
     el('div', '📷', { className: 'icon' }),
     el('h1', t('new_photo_q', lang)),
+    hearButton(lang, t('new_photo_q', lang)),
     button('📷 ' + t('new_photo', lang), '', retake),
     button(t('go_on', lang), 'plain', skip)
   ]);
@@ -208,6 +214,7 @@ export function suggestHealthWorker(caseFile, done) {
   show(lang, '', [
     el('div', '🧑‍⚕️', { className: 'icon' }),
     el('p', t('health_worker', lang)),
+    hearButton(lang, t('health_worker', lang)),
     button(t('go_on', lang), '', () => done(caseFile))
   ]);
 }
