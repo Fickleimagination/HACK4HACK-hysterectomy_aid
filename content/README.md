@@ -8,3 +8,4 @@
 - `guideline.json`: the health ministry guideline line and page behind each point of the score.
 - `scores.json`: 14 made-up cases for the score. `python -m content.try_score` runs them through real Gemini (28 calls, about 2 minutes). "TOO HIGH" is the bad mistake.
 - `node --test content/test_plan.mjs`: checks her next steps and that an odd score is never shown.
+- `node --test content/test_hospitals.mjs`: checks which three government hospitals she is shown for each taluka. The list, its source and the distances are in `public/advice/hospital-list.js`.

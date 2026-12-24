@@ -4,6 +4,7 @@ import { button, el, langOf, show, steps as bar } from '../voice/ui.js';
 import { checkDanger } from '../voice/urgent.js';
 import { hearButton } from '../safety/speak.js';
 import { t } from '../safety/wording.js';
+import { NEAR, showHospitals } from './hospitals.js';
 import { goodScore, makePlan } from './plan.js';
 import { SEND, showSend } from './send.js';
 import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from './sentences.js';
@@ -121,6 +122,7 @@ export function start(caseFile, done) {
       ...(score ? [meter, facts, el('p', WORDS.score_note[lang], { className: 'small' })]
         : [button('🔄 ' + WORDS.retry[lang], 'plain', ask)]),
       button(WORDS.show_doctor[lang], '', () => showDoctor(advice, showPlan)),
+      button(NEAR.open[lang], 'plain', () => showHospitals(lang, () => showPlan(advice))),
       button('← ' + WORDS.back[lang], 'plain', () => answer(advice))
     ]);
   }

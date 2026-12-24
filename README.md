@@ -101,7 +101,7 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 | Papers and stories used in testing | **Made up** |
 | Voices in the 24-case test | **Computer-made** |
 | Sample answers, used only for testing screens | **Mocked**, only when `?mock=1` is added to a page's address |
-| Finding a nearby government hospital | **Not built** |
+| Finding a nearby government hospital | Real list from the [Beed district government](https://beed.gov.in/en/public-utility-category/hospitals/), fixed code. Beed district only. We have not called the numbers, and the list doesn't say which hospitals have a gynaecologist |
 
 ## Test results
 
