@@ -205,13 +205,28 @@ def _item(case, source, name):
     return item if isinstance(item, dict) else {}
 
 
+def _confirmed(case, name, convert):
+    """What each source says, only where it was read and she said yes to it."""
+    items = [_item(case, source, name) for source in ("paper", "voice")]
+    return [convert(item.get("value")) for item in items if item.get("status") == "read" and item.get("confirmed") is True]
+
+
+def _paper_in_doubt(case, name):
+    """The paper says something about this, but it was unclear, odd, or she did not say yes to it."""
+    item = _item(case, "paper", name)
+    return item.get("status") in ("unclear", "odd") or (item.get("status") == "read" and item.get("confirmed") is not True)
+
+
 def _agreed(case, name, convert):
-    """A value she confirmed. If paper and voice disagree, or either is in doubt, None."""
-    values = []
-    for source in ("paper", "voice"):
-        item = _item(case, source, name)
-        if item.get("status") == "read" and item.get("confirmed") is True:
-            values.append(convert(item.get("value")))
+    """A value she confirmed. None if paper and voice disagree.
+
+    For treatments, None also if the paper is in doubt, because it may say something else than she did.
+    pick_category does the same for the reason. Her age and her problems she knows herself, so there
+    her own confirmed answer is enough.
+    """
+    if name == "treatments_tried" and _paper_in_doubt(case, name):
+        return None
+    values = _confirmed(case, name, convert)
     return values[0] if values and all(value == values[0] for value in values) else None
 
 
@@ -262,6 +277,8 @@ def mentions_discharge(case, texts, seen):
 
 def pick_category(case, texts, found):
     """One category, or "missing" or "unclear". Only from reasons she confirmed."""
+    if _paper_in_doubt(case, "reason"):
+        return "unclear"  # what she said may not be what the paper says
     choices = []
     for source in ("paper", "voice"):
         item = _item(case, source, "reason")
@@ -289,7 +306,9 @@ def fibroid_rule(case, treated):
         symptoms is False and weeks is not None and weeks < ICMR["fibroid_no_symptoms_under_weeks"])
     large = weeks is not None and weeks >= ICMR["fibroid_no_symptoms_from_weeks"]
     troubling = symptoms is True and ((failed and treated) or cm is not None)
-    if small and not (large or symptoms or failed):
+    # One source is enough here: a problem or a failed treatment must never be lost to doubt or disagreement.
+    maybe = True in _confirmed(case, "symptoms", _has_symptoms) + _confirmed(case, "treatments_tried", _treatment_failed)
+    if small and not (large or maybe):
         return NOT_TO, "s_rule_fibroid_small"
     if large and not small:
         return LISTED, "s_rule_fibroid_large"
