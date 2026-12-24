@@ -483,6 +483,55 @@
      "at": "gemini-3.1-flash-lite 503"
     }
    }
+  },
+  "paper": {
+   "seconds": 4.5,
+   "answer": {
+    "age": {
+     "value": 36,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.1,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
   }
  },
  "11": {
@@ -750,6 +799,38 @@
      "at": "gemini-3.1-flash-lite no answer"
     }
    }
+  },
+  "voice": {
+   "seconds": 6.1,
+   "answer": {
+    "age": {
+     "value": 40,
+     "status": "read",
+     "confirmed": false
+    },
+    "reason": {
+     "value": "गर्भाशय काढा",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "soaking_pads",
+      "other"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [
+     "soaking_pads"
+    ],
+    "text": "माझं वय 40 वर्षे आहे. कायपासून दर तासाला एक कापड रक्ताने पूर्ण भिजतंय? Doctor म्हणाले, गर्भाशय काढा."
+   }
   }
  },
  "18": {
@@ -858,6 +939,214 @@
     },
     "danger_signs": [],
     "text": "I am 42 years old. The doctor said I have a first degree prolapse, so my womb should be removed."
+   }
+  }
+ },
+ "20": {},
+ "21": {
+  "paper": {
+   "seconds": 3.8,
+   "answer": {
+    "age": {
+     "value": 40,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 8.9,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "22": {
+  "paper": {
+   "seconds": 2.7,
+   "answer": {
+    "age": {
+     "value": 38,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.6,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "cervicitis",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "white_discharge",
+      "pain"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": true
+   }
+  }
+ },
+ "23": {
+  "paper": {
+   "seconds": 3.7,
+   "answer": {
+    "age": {
+     "value": 46,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": 10.2,
+     "status": "read",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "reason": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "24": {
+  "paper": {
+   "seconds": 13.6,
+   "answer": {
+    "age": {
+     "value": 33,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "reason": {
+     "value": "fibroid",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "heavy_bleeding"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
    }
   }
  }
