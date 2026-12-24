@@ -247,3 +247,24 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# Each result is kept, so calling it again spends no credit.
+_SAY = {'en/soaking_pads': 'Has blood been soaking a full pad or cloth every hour, for more than two hours?', 'en/severe_pain': 'Do you have very strong pain in your lower belly that you cannot bear?', 'en/cannot_pass_urine': 'Do you need to pass urine, but it will not come out?', 'en/bleeding_after_menopause': 'Have you bled again after your periods had stopped for good?', 'en/bleeding_after_sex': 'Do you bleed after sex?', 'en/discharge': 'Do you have more white discharge than usual, or does it smell bad?', 'en/possible_pregnancy': 'Could you be pregnant?', 'en/go_now': 'Go to a hospital now. This is a danger sign. Do not delay. Go to the nearest hospital.', 'en/see_doctor_soon': 'See a doctor as soon as you can. A doctor needs to check this. Do not delay.', 'en/buttons': 'Press the yellow button for yes, the green button for no, and the question mark if you are not sure.', 'hi/soaking_pads': 'क्या दो घंटे से ज़्यादा समय से, हर घंटे एक पैड या कपड़ा खून से पूरा भीग रहा है?', 'hi/severe_pain': 'क्या पेट के निचले हिस्से में बहुत तेज़ दर्द है, जो सहा नहीं जा रहा?', 'hi/cannot_pass_urine': 'क्या आपको पेशाब लगता है, लेकिन पेशाब निकल नहीं रहा?', 'hi/bleeding_after_menopause': 'क्या माहवारी हमेशा के लिए बंद होने के बाद फिर से खून आया है?', 'hi/bleeding_after_sex': 'क्या शारीरिक संबंध के बाद खून आता है?', 'hi/discharge': 'क्या माहवारी की जगह से सफेद पानी पहले से ज़्यादा आ रहा है, या उसमें बदबू है?', 'hi/possible_pregnancy': 'क्या आप गर्भवती हो सकती हैं?', 'hi/go_now': 'अभी अस्पताल जाइए। यह खतरे का निशान है। देर न करें। सबसे नज़दीकी अस्पताल जाइए।', 'hi/see_doctor_soon': 'जल्द से जल्द डॉक्टर को दिखाइए। इसकी डॉक्टर से जाँच ज़रूरी है। देर न करें।', 'hi/buttons': 'हाँ के लिए पीला बटन दबाइए। नहीं के लिए हरा बटन दबाइए। पता न हो, तो सवाल के निशान वाला बटन दबाइए।', 'mr/soaking_pads': 'दोन तासांपेक्षा जास्त वेळ, दर तासाला एक पॅड किंवा कापड रक्ताने पूर्ण भिजत आहे का?', 'mr/severe_pain': 'ओटीपोटात खूप जोरात, सहन न होणारं दुखत आहे का?', 'mr/cannot_pass_urine': 'लघवी लागली तरी लघवी होत नाही, असं होत आहे का?', 'mr/bleeding_after_menopause': 'मासिक पाळी कायमची बंद झाल्यानंतर पुन्हा रक्त गेलं आहे का?', 'mr/bleeding_after_sex': 'शारीरिक संबंधानंतर रक्त जातं का?', 'mr/discharge': 'मासिक पाळीच्या जागेतून पांढरं पाणी नेहमीपेक्षा जास्त जातं का, किंवा त्याला घाण वास येतो का?', 'mr/possible_pregnancy': 'तुम्ही गरोदर असण्याची शक्यता आहे का?', 'mr/go_now': 'आत्ता लगेच दवाखान्यात जा. हे धोक्याचं लक्षण आहे. उशीर करू नका. सर्वात जवळच्या दवाखान्यात जा.', 'mr/see_doctor_soon': 'शक्य तितक्या लवकर डॉक्टरांना दाखवा. याची डॉक्टरांकडून तपासणी गरजेची आहे. उशीर करू नका.', 'mr/buttons': 'होय असेल तर पिवळं बटण दाबा. नाही असेल तर हिरवं बटण दाबा. माहीत नसेल तर प्रश्नचिन्ह असलेलं बटण दाबा.'}
+_made = {}
+
+
+@router.get("/api/voice/say")
+def say(id: str):
+    if id not in _SAY:
+        return JSONResponse({"error": "bad_request"}, 400)
+    try:
+        if id not in _made:
+            _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+                "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+            }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
+                           "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
+        return _made[id]
+    except CallFailed as error:
+        return JSONResponse({"error": "try_again", "at": str(error)}, 502)
