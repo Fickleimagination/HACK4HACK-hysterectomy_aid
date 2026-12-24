@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 
 # Shared helpers, imported from voice.py and not copied.
 from api.voice import (DANGER, GEMINI_MODELS, GEMINI_URL, SYMPTOMS, CallFailed, _field, _plain, _post, _status_and,
-                       _list_of, _WORDS, give_paper_pass)
+                       _list_of, _WORDS, _NO, _word_set, give_paper_pass)
 
 router = APIRouter()
 
@@ -49,7 +49,9 @@ address or phone number. Leave those out of every field.
 - symptoms: problems written on the paper. "read" with an empty list only if the paper clearly
   says she has no symptoms. Not mentioned is "missing".
 - treatments_tried: treatment she already had for this. "words" names the treatment. result is
-  "failed", "helped" or "unknown". "read" with an empty list only if the paper clearly says none.
+  "failed", "helped" or "unknown". "read" with an empty list only if the paper clearly says she had
+  no treatment, with "none_words" quoting where it says so. "No complaints" says nothing about
+  treatment. If the paper does not mention treatment, say "missing". Otherwise "none_words" is "".
 - sizes: every size written on the paper, one item each, never merged. "measured" is what the size
   belongs to: "growth" for a fibroid, cyst, mass, lump or polyp, wherever it sits, so a cyst on the
   ovary is a growth; "womb" for the uterus itself; "other" for the whole ovary, the lining of the
@@ -81,7 +83,7 @@ SCHEMA = {
         "age": _status_and(written=_WORDS),
         "reason": _status_and(words=_WORDS),
         "symptoms": _status_and(items=_list_of(code={"type": "string", "enum": SYMPTOMS}, words=_WORDS)),
-        "treatments_tried": _status_and(items=_list_of(
+        "treatments_tried": _status_and(none_words=_WORDS, items=_list_of(
             words=_WORDS, result={"type": "string", "enum": ["failed", "helped", "unknown"]})),
         "sizes": _list_of(
             measured={"type": "string", "enum": ["growth", "womb", "other", "unclear"]},
@@ -198,7 +200,31 @@ def _clean(words):
     return words.strip(" .,।")
 
 
+def _other_letters(words):
+    """True if any letter is not Latin or Devanagari: then that read went wrong."""
+    return any(ch.isalpha() and not unicodedata.name(ch, "").startswith(("LATIN", "DEVANAGARI")) for ch in words)
+
+
+# An empty treatment list needs a quote with one of these and a word for "none".
+_TREATMENT = tuple(_plain(word) for word in (
+    "treat", "untreated", "medic", "tablet", "tab", "drug", "therap", "rx", "इलाज", "उपचार", "दवा", "औषध", "गोली", "गोलि", "गोळी", "गोळ्या"))
+_NONE = _NO | _word_set("nil untreated")
+
+
+def _treatments(read):
+    """The treatments from one read. "None" stays only if its quote says so about treatment."""
+    part = read["treatments_tried"]
+    if part["status"] != "read" or part["items"]:
+        return part
+    words = _word_set(part["none_words"])
+    if words & _NONE and any(word.startswith(_TREATMENT) for word in words):
+        return part
+    return {**part, "status": "missing"}
+
+
 def _same_reason(a, b):
+    if _other_letters(a["words"]) or _other_letters(b["words"]):
+        return None
     ka, kb = _key(a["words"]), _key(b["words"])
     if ka == kb:
         return _clean(a["words"])
@@ -258,7 +284,7 @@ def compare(one, two):
     paper["symptoms"] = _field([item["code"] for item in items] if status == "read" else None, status)
 
     status, items = _decide(
-        one["treatments_tried"], two["treatments_tried"],
+        _treatments(one), _treatments(two),
         lambda part: part["status"] == "read",
         _same_list(lambda item: (_key(item["words"]), item["result"])))
     paper["treatments_tried"] = _field(

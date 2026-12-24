@@ -1,0 +1,938 @@
+{
+ "1": {
+  "paper": {
+   "seconds": 1.8,
+   "answer": {
+    "age": {
+     "value": 34,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 9.5,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "white discharge",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "white_discharge"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": true
+   }
+  }
+ },
+ "2": {
+  "paper": {
+   "seconds": 2.6,
+   "answer": {
+    "age": {
+     "value": 38,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": 3.5,
+     "status": "read",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.2,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "फाइब्रॉएड",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "heavy_bleeding"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "3": {
+  "paper": {
+   "seconds": 3.9,
+   "answer": {
+    "age": {
+     "value": 45,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 11.0,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "other"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "4": {
+  "paper": {
+   "seconds": 4.8,
+   "answer": {
+    "age": {
+     "value": 42,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": 16,
+     "status": "read",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 11.4,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "fibroid",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": [],
+     "status": "read",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "5": {
+  "paper": {
+   "seconds": 3.7,
+   "answer": {
+    "age": {
+     "value": 44,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": 13,
+     "status": "read",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 12.1,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "fibroid",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "6": {
+  "paper": {
+   "seconds": 5.6,
+   "answer": {
+    "age": {
+     "value": 29,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": 4.0,
+     "status": "read",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.8,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "simple cyst",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "pain"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "7": {
+  "paper": {
+   "seconds": 4.3,
+   "answer": {
+    "age": {
+     "value": 41,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 6.2,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "heavy bleeding",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "heavy_bleeding"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [
+     "hb_below_7"
+    ],
+    "seen_discharge": false
+   }
+  }
+ },
+ "8": {
+  "paper": {
+   "seconds": 1.4,
+   "answer": {
+    "age": {
+     "value": 35,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.4,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "suspicious Pap smear",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "irregular_bleeding"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [
+     "possible_cancer"
+    ],
+    "seen_discharge": false
+   }
+  }
+ },
+ "9": {
+  "paper": {
+   "seconds": 1.5,
+   "answer": {
+    "age": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "reason": {
+     "value": "fibroid",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "heavy_bleeding"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "10": {
+  "paper": {
+   "seconds": 1.4,
+   "answer": {
+    "age": {
+     "value": 36,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.1,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "11": {
+  "paper": {
+   "seconds": 2.9,
+   "answer": {
+    "age": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "reason": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "12": {
+  "paper": {
+   "seconds": 1.8,
+   "answer": {
+    "age": {
+     "value": 37,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "reason": {
+     "value": "पेट दर्द",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "pain"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "13": {
+  "paper": {
+   "seconds": 5.1,
+   "answer": {
+    "age": {
+     "value": 43,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": 3,
+     "status": "read",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 11.2,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "fibroid and third degree prolapse",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "19": {
+  "paper": {
+   "seconds": 2.4,
+   "answer": {
+    "age": {
+     "value": 36,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.9,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "first degree prolapse",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "21": {
+  "paper": {
+   "seconds": 2.1,
+   "answer": {
+    "age": {
+     "value": 40,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 8.9,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "22": {
+  "paper": {
+   "seconds": 1.8,
+   "answer": {
+    "age": {
+     "value": 38,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": 10.6,
+     "status": "read",
+     "confirmed": false,
+     "unit": "g/dL"
+    },
+    "reason": {
+     "value": "cervicitis",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "white_discharge",
+      "pain"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "unclear",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": true
+   }
+  }
+ },
+ "23": {
+  "paper": {
+   "seconds": 2.0,
+   "answer": {
+    "age": {
+     "value": 46,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": 4.2,
+     "status": "read",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "reason": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ },
+ "24": {
+  "paper": {
+   "seconds": 3.2,
+   "answer": {
+    "age": {
+     "value": 33,
+     "status": "read",
+     "confirmed": false,
+     "unit": "years"
+    },
+    "size_cm": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "size_weeks": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hb": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "reason": {
+     "value": "fibroid",
+     "status": "read",
+     "confirmed": false
+    },
+    "symptoms": {
+     "value": [
+      "heavy_bleeding"
+     ],
+     "status": "read",
+     "confirmed": false
+    },
+    "treatments_tried": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "hospital": {
+     "value": null,
+     "status": "missing",
+     "confirmed": false
+    },
+    "danger_signs": [],
+    "seen_discharge": false
+   }
+  }
+ }
+}

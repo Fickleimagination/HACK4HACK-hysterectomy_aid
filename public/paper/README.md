@@ -14,8 +14,8 @@ Try it alone: `/paper/try.html`. It opens in English; add `?lang=hi` or `?lang=m
 
 - numbers must be equal, or the value is null and `unclear`
 - only one read found a value: `unclear`
-- reason: ignoring capitals, spaces and punctuation, if one contains the other the shorter is kept, otherwise `unclear`
-- symptoms and treatments: order ignored, different is `unclear`
+- reason: ignoring capitals, spaces and punctuation, if one contains the other the shorter is kept, otherwise `unclear`. Any letter outside Latin and Devanagari in either read: `unclear`
+- symptoms and treatments: order ignored, different is `unclear`. "No treatment" needs a quote from the paper that says so, otherwise `missing`
 - outside a plausible range: `odd` (age 15–100, size 0.5–40 cm, size 4–40 weeks, Hb 2–20)
 - danger signs from either read are kept, and `hb_below_7` is added if either Hb is below 7, even when `hb` is `unclear`
 
