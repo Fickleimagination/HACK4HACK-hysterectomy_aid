@@ -96,8 +96,8 @@ Working:
 - These tests hit the free limit (429) twice. The backup model answered, but don't run them during a demo or a recording.
 
 Not done:
-- Guide's Hindi and Marathi wording is a draft. No speaker or doctor has checked it.
-- Guide has no recordings yet, so the phone's own voice reads it.
+- Bhavyaa confirmed Guide's Hindi wording. Its Marathi is a draft. No doctor has checked either.
+- Guide has recordings in Hindi only. The phone's own voice reads it in English and Marathi.
 - Guide has not been tried on a real phone or on 2G.
 
 Broken:
