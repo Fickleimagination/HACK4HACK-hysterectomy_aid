@@ -292,12 +292,51 @@ def give_pass(part, lang):
                                for name in DETAILS if part[name]["status"] == "read"}}
 
 
+def give_paper_pass(part):
+    """The same for /api/paper, one for each photo it has just read: {**part, "pass": give_paper_pass(part)}.
+    Pages are joined on the phone, so the joined value can't be signed here. Instead the words copied from
+    the paper are signed one by one. Everything else is a number or a word from our own fixed list. Never stops the paper from being read: without a key there is no pass."""
+    if not os.environ.get("SARVAM_API_KEY"):
+        return None
+    until = int(time.time()) + PASS_SECONDS
+    words = [part["reason"]["value"]] if part["reason"]["status"] == "read" else []
+    if part["treatments_tried"]["status"] == "read":
+        words += [item["name"] for item in part["treatments_tried"]["value"]]
+    return {"until": until, "page": _sign(until, "", "page", ""),
+            "words": {word: _sign(until, "", "word", word) for word in words}}
+
+
+def _paper_page(passes, name, value):
+    """The page signature if a photo gave every word in this value, otherwise None."""
+    same = lambda given, *what: hmac.compare_digest(str(given).encode(), _sign(*what).encode())
+    good = [one for one in passes[:6]
+            if int(one["until"]) > time.time() and same(one["page"], int(one["until"]), "", "page", "")]
+    known = {word for one in good for word, given in one["words"].items()
+             if same(given, int(one["until"]), "", "word", word)}
+    if not good:
+        return None
+    if name in ("age", "size_cm", "size_weeks", "hb"):
+        fine = type(value) in (int, float) and 0 < value <= 100
+    elif name == "reason":
+        fine = value in known
+    elif name == "symptoms":
+        fine = set(value) <= set(SYMPTOMS)
+    else:
+        fine = name == "treatments_tried" and {item["name"] for item in value} <= known
+    return good[0]["page"] if fine else None
+
+
 def sentence(lang, name, value):
-    """The same words the screen shows: spoken() in public/voice/voice.js."""
+    """The same words the screen shows: spoken() in public/voice/voice.js, and readBack() in
+    public/paper/paper.js."""
     text, labels = WORDS[lang]["text"], WORDS[lang]["labels"]
     label = lambda words: labels.get(words.lower().replace(" ", "_"), words)
     if name == "age":
         shown = f"{value} {text['years']}"
+    elif name in ("size_cm", "hb"):
+        shown = f"{value} {'cm' if name == 'size_cm' else 'g/dL'}"
+    elif name == "size_weeks":
+        shown = f"{value} {text['weeks']}"
     elif name == "reason":
         shown = label(value)
     elif not value:
@@ -330,15 +369,21 @@ def speak(words, lang):
 
 @router.post("/api/voice/say")
 async def say(request: Request):
-    """Body: {lang, name, value, words, pass}. Returns the sound of one detail, for "Is this right?"."""
+    """Body: {lang, name, value, words} and "pass", or "pages" for her paper. Returns the sound of one detail, for "Is this right?"."""
     if not os.environ.get("SARVAM_API_KEY"):
         return JSONResponse({"error": "not_set_up"}, 503)
     try:
         body = await request.body()
         asked = json.loads(body) if len(body) < 5000 else {}
-        lang, name, value, until = asked["lang"], asked["name"], asked["value"], int(asked["pass"]["until"])
-        signature = str(asked["pass"][name])
-        genuine = hmac.compare_digest(signature.encode(), _sign(until, lang, name, value).encode())
+        lang, name, value = asked["lang"], asked["name"], asked["value"]
+        if "pages" in asked:  # a detail from her paper, with the pass of each photo
+            until = int(time.time()) + PASS_SECONDS
+            page = _paper_page(asked["pages"], name, value)
+            signature, genuine = f"{page}{lang}{name}", page is not None
+        else:
+            until = int(asked["pass"]["until"])
+            signature = str(asked["pass"][name])
+            genuine = hmac.compare_digest(signature.encode(), _sign(until, lang, name, value).encode())
         if not genuine or until < time.time():
             return JSONResponse({"error": "not_allowed"}, 403)
         words = sentence(lang, name, value)

@@ -36,16 +36,21 @@ export function stop() {
 // The words on screen are not changed.
 const spoken = words => words.replace(/[?？؟]/g, ',').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
 
+// words is one text in her language, or a list of [language, text] on the screen where she picks one.
+const linesOf = (lang, words) => Array.isArray(words) ? words : [[lang, words]];
+
 function say(lang, words) {
   stop(); // a quick second tap cancels the first, so only the last tap speaks
   const speak = () => {
     waiting = null;
-    const voice = voiceFor(lang);
-    if (voice === null) return; // never read in the wrong language
-    const line = new SpeechSynthesisUtterance(spoken(words));
-    line.lang = voice ? voice.lang : TAGS[lang];
-    if (voice) line.voice = voice;
-    speechSynthesis.speak(line);
+    linesOf(lang, words).forEach(([each, text]) => {
+      const voice = voiceFor(each);
+      if (voice === null) return; // never read in the wrong language
+      const line = new SpeechSynthesisUtterance(spoken(text));
+      line.lang = voice ? voice.lang : TAGS[each];
+      if (voice) line.voice = voice;
+      speechSynthesis.speak(line);
+    });
   };
   if (spokenOnce) waiting = setTimeout(speak, 200); // later taps: let cancel() finish first
   else speak();
@@ -155,18 +160,18 @@ function made(make, node, otherwise) {
   };
 }
 
-// words: the text to read, or a function that returns it. ids: the recordings that say the same
+// words: the text to read, or a list of [language, text]. ids: the recordings that say the same
 // words, or null. make: gets the sound for the same words when there are no recordings. The button hides if there is no recording and the phone has no voice for her
 // language, and shows again if voices load late.
 export function hearButton(lang, words, ids, make) {
   const paths = screenClips(ids, lang);
   let broken = false; // our own sound could not be loaded
-  const speak = () => { if (have) say(lang, typeof words === 'function' ? words() : words); };
+  const speak = () => { if (have) say(lang, words); };
   const node = button('🔊 ' + t('tap_to_hear', lang), 'plain', () => play());
   const failed = still => { broken = true; update(); play = speak; if (still !== false) speak(); };
   let play = paths ? recordings(paths, node, failed) : make ? made(make, node, failed) : speak;
   node.dataset.hear = '1';
-  const update = () => { node.style.display = ((paths || make) && !broken) || (have && voiceFor(lang) !== null) ? '' : 'none'; };
+  const update = () => { node.style.display = ((paths || make) && !broken) || (have && linesOf(lang, words).some(([each]) => voiceFor(each) !== null)) ? '' : 'none'; };
   update();
   if (have) {
     const watch = () => {

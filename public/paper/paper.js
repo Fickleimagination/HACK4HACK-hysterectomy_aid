@@ -1,5 +1,6 @@
 import { LABELS } from '../content/listen.js';
 import { readBackIds } from '../content/screen-audio.js';
+import { say } from '../voice/recorder.js';
 import { button, el, langOf, show } from '../voice/ui.js';
 import { hearButton } from '../safety/speak.js';
 import { t } from '../safety/wording.js';
@@ -13,6 +14,9 @@ export const lastRun = {};
 
 // The fake result is for ?mock=1 or ?paper=. Only fake mode shows SAMPLE labels.
 export const isFake = () => { const q = new URLSearchParams(location.search); return q.get('mock') === '1' || q.has('paper'); };
+
+// Lets the server speak what it read from each photo, in our voice. Kept apart from the case file, and gone on Exit.
+const passes = new WeakMap();
 
 const FIELDS = ['age', 'reason', 'symptoms', 'treatments_tried', 'size_cm', 'size_weeks', 'hb'];
 const KEY_FIELDS = ['age', 'reason', 'symptoms', 'hb'];
@@ -138,6 +142,8 @@ export function start(caseFile, done, opts = {}) {
     }
     const seen = part.seen_discharge === true;
     delete part.seen_discharge;
+    if (part.pass) passes.set(caseFile, [...(passes.get(caseFile) || []), part.pass]);
+    delete part.pass;
     const checks = caseFile.danger && caseFile.danger.get_checked;
     if (seen && checks && !checks.includes('discharge')) checks.push('discharge');
     take(part);
@@ -185,13 +191,19 @@ export function readBack(caseFile, done) {
       el('p', t(name, lang)),
       el('h1', words(name, item.value)),
       el('p', t('is_right', lang)),
-      hearButton(lang, () => t(name, lang) + '. ' + words(name, item.value) + '. ' + t('is_right', lang), readBackIds(name, item.value)),
+      hearButton(lang, spoken(name, item.value), readBackIds(name, item.value),
+        passes.has(caseFile) && (() => say({ lang, name, value: item.value, words: spoken(name, item.value), pages: passes.get(caseFile) }))),
       button('✅ ' + t('yes', lang), '', () => { item.confirmed = true; next(i + 1); }),
       button('❌ ' + t('no', lang), 'plain', () => {
         caseFile.paper[name] = { value: null, status: 'unclear', confirmed: false };
         next(i + 1);
       })
     ]);
+  }
+
+  // api/voice.py puts the same sentence together and only speaks it if the two match.
+  function spoken(name, value) {
+    return t(name, lang) + '. ' + words(name, value) + '. ' + t('is_right', lang);
   }
 
   function words(name, value) {

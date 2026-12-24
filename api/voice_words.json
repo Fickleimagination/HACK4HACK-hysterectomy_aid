@@ -25,7 +25,11 @@
    "is_right": "Is this right?",
    "failed": "did not help",
    "helped": "helped",
-   "unknown": "result not known"
+   "unknown": "result not known",
+   "size_cm": "Size written on the paper",
+   "size_weeks": "Size written on the paper, in weeks",
+   "hb": "Blood (Hb)",
+   "weeks": "weeks"
   }
  },
  "hi": {
@@ -54,7 +58,11 @@
    "is_right": "क्या यह सही है?",
    "failed": "फ़ायदा नहीं हुआ",
    "helped": "फ़ायदा हुआ",
-   "unknown": "नतीजा पता नहीं"
+   "unknown": "नतीजा पता नहीं",
+   "size_cm": "कागज़ पर लिखा आकार",
+   "size_weeks": "कागज़ पर लिखा आकार, हफ़्तों में",
+   "hb": "खून (Hb)",
+   "weeks": "हफ़्ते"
   }
  },
  "mr": {
@@ -83,7 +91,11 @@
    "is_right": "हे बरोबर आहे का?",
    "failed": "फायदा झाला नाही",
    "helped": "फायदा झाला",
-   "unknown": "निकाल माहीत नाही"
+   "unknown": "निकाल माहीत नाही",
+   "size_cm": "कागदावर लिहिलेला आकार",
+   "size_weeks": "कागदावर लिहिलेला आकार, आठवड्यांत",
+   "hb": "रक्त (Hb)",
+   "weeks": "आठवडे"
   }
  }
 }
