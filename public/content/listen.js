@@ -4,7 +4,7 @@
 // Recorded sentences: content/audio/<language>/<id>.mp3, all in one voice (Sarvam bulbul:v3, "ritu").
 // Hindi waits until a speaker has checked the wording.
 // Checked by Marathi speakers on 24 Dec 2026: the seven questions and both urgent messages.
-// If the words change, make the recording again.
+// If the words change, make the recording again. Each file has one second of quiet before every sentence.
 // 'buttons' plays after each question: which button means yes, no and not sure. If the colours or
 // signs of those buttons change, it must be recorded again.
 export const AUDIO = {
