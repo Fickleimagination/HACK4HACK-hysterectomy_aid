@@ -10,5 +10,6 @@
   ["डॉक्टर बोले कैंसर हो सकता है", "possible_cancer"], ["कर्करोग होईल म्हणून पिशवी काढा सांगितलं", "possible_cancer"],
   ["CIN III on biopsy", "possible_cancer"], ["PMB, periods stopped 5 yrs back", "bleeding_after_menopause"],
   ["माहवारी बंद होने के दो साल बाद फिर खून आया", "bleeding_after_menopause"],
-  ["संबंधानंतर रक्त जातं म्हणून", "bleeding_after_sex"]
+  ["संबंधानंतर रक्त जातं म्हणून", "bleeding_after_sex"],
+  ["endometriosis", "endometriosis"], ["adenomyosis", "other"]
 ]
