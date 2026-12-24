@@ -80,7 +80,7 @@ SCHEMA = {
 
 
 class CallFailed(Exception):
-    pass
+    """Its text names the service and status only, so it is safe to send back."""
 
 
 def _post(name, url, headers, body, timeout):
@@ -94,9 +94,9 @@ def _post(name, url, headers, body, timeout):
             return json.load(response)
     except urllib.error.HTTPError as error:
         status = error.code
-        raise CallFailed from error
+        raise CallFailed(f"{name} {status}") from error
     except (OSError, ValueError) as error:
-        raise CallFailed from error
+        raise CallFailed(f"{name} {status}") from error
     finally:
         print(json.dumps({"ai": name, "status": status, "ms": round((time.monotonic() - started) * 1000)}))
 
@@ -137,7 +137,7 @@ def sort_words(transcript):
         parts = answer["candidates"][0]["content"]["parts"]
         return json.loads("".join(part.get("text", "") for part in parts if not part.get("thought")))
     except (KeyError, IndexError, ValueError) as error:
-        raise CallFailed from error
+        raise CallFailed("gemini unusable answer") from error
 
 
 def _field(value, status):
@@ -201,7 +201,7 @@ def understand(audio, mime, lang):
     try:
         return check(sort_words(transcript), transcript)
     except (KeyError, TypeError, AttributeError) as error:
-        raise CallFailed from error
+        raise CallFailed("gemini unusable answer") from error
 
 
 @router.post("/api/voice")
@@ -221,5 +221,5 @@ async def voice(request: Request, lang: str = "hi"):
         return JSONResponse({"error": "bad_request"}, 400)
     try:
         return await run_in_threadpool(understand, audio, mime, lang)
-    except CallFailed:
-        return JSONResponse({"error": "try_again"}, 502)
+    except CallFailed as error:
+        return JSONResponse({"error": "try_again", "at": str(error)}, 502)
