@@ -3,14 +3,13 @@
 
 // Recorded sentences: content/audio/<language>/<id>.mp3, all in one voice (Sarvam bulbul:v3, "ritu").
 // Hindi waits until a speaker has checked the wording.
-// Checked in Marathi on 24 Dec 2026: the seven questions and both urgent messages. The discharge
-// question was not clear to the speaker ("white water" could be sweat), so it has no recording yet.
+// Checked by Marathi speakers on 24 Dec 2026: the seven questions and both urgent messages.
 // If the words change, make the recording again.
 export const AUDIO = {
   en: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
     'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon'],
   mr: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
-    'bleeding_after_sex', 'possible_pregnancy', 'go_now', 'see_doctor_soon']
+    'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon']
 };
 
 export const LANGS = ['en', 'hi', 'mr'];
