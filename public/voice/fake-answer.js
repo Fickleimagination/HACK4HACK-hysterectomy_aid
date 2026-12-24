@@ -1,8 +1,13 @@
-// FAKE. Stands in for Sarvam and Gemini until /api/voice works, then this file goes.
-// Add ?voice=danger or ?voice=unclear to the link to try the other two answers.
+// FAKE answers for screen work, so tests don't spend AI credit. Used only when the link has
+// ?mock=1, ?voice=danger or ?voice=unclear.
 const field = (value, status) => ({ value, status: status || 'read', confirmed: false });
 
-export function understand() {
+export function isFake() {
+  const link = new URLSearchParams(location.search);
+  return link.get('mock') === '1' || link.has('voice');
+}
+
+export function fakeAnswer() {
   const kind = new URLSearchParams(location.search).get('voice');
   if (kind === 'unclear') {
     return {

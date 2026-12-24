@@ -1,8 +1,11 @@
 # Voice (owner: Listen)
 
-Status: the danger check and urgent screen are real. The voice answer is FAKE: no microphone, no server.
+Status: danger check, urgent screen and voice answer are real. Made-up voices only: clips go to Sarvam, and the text goes to Gemini.
 
-Try it alone: `/voice/try.html`. Add `?lang=mr` for Marathi, `?voice=danger` or `?voice=unclear` for other fake answers.
+Try it alone: `/voice/try.html`. Add `?lang=mr` for Marathi. Add `?mock=1`, `?voice=danger` or `?voice=unclear` for fake answers that use no AI credit.
+
+`POST /api/voice?lang=hi` takes the clip itself as the body, not the case file, to save data on 2G. It returns only the `voice` part.
+`voice.reason.value` and treatment names are her own words, so they can be in Hindi, Marathi or English.
 
 ## Connecting it
 

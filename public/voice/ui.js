@@ -31,7 +31,7 @@ export function button(words, className, onclick) {
   return el('button', words, { type: 'button', className, onclick });
 }
 
-// Replaces whatever is in <main id="app"> with one screen.
+// Replaces whatever is in <main id="app"> with one screen, and returns it.
 export function show(lang, className, nodes) {
   if (!document.getElementById('listen-css')) {
     document.head.append(el('style', CSS, { id: 'listen-css' }));
@@ -40,4 +40,5 @@ export function show(lang, className, nodes) {
   screen.append(...nodes);
   (document.getElementById('app') || document.body).replaceChildren(screen);
   window.scrollTo(0, 0);
+  return screen;
 }
