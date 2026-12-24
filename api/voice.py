@@ -247,3 +247,24 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# Each result is kept, so calling it again spends no credit.
+_SAY = {'mr/buttons': 'होय असेल तर पिवळं बटण दाबा. नाही असेल तर हिरवं बटण दाबा. माहीत नसेल तर प्रश्नचिन्ह असलेलं बटण दाबा.'}
+_made = {}
+
+
+@router.get("/api/voice/say")
+def say(id: str):
+    if id not in _SAY:
+        return JSONResponse({"error": "bad_request"}, 400)
+    try:
+        if id not in _made:
+            _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+                "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+            }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
+                           "speaker": "ritu", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
+        return _made[id]
+    except CallFailed as error:
+        return JSONResponse({"error": "try_again", "at": str(error)}, 502)
