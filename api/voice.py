@@ -249,9 +249,9 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
     return {**part, "text": transcript} if show_text else part
 
 
-# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# TEMPORARY: makes four fixed voice samples for Bhavyaa to choose from, then this is removed.
 # Each result is kept, so calling it again spends no credit.
-_SAY = {'mr/buttons': 'होय असेल तर पिवळं बटण दाबा. नाही असेल तर हिरवं बटण दाबा. माहीत नसेल तर प्रश्नचिन्ह असलेलं बटण दाबा.'}
+_SAY = {'A': ['ishita', 'en-IN', 'Do you have very strong pain in your lower belly that you cannot bear?'], 'B': ['kavitha', 'en-IN', 'Do you have very strong pain in your lower belly that you cannot bear?'], 'C': ['rupali', 'en-IN', 'Do you have very strong pain in your lower belly that you cannot bear?'], 'D': ['ritu', 'hi-IN', 'डू यू हैव वेरी स्ट्रॉन्ग पेन इन योर लोअर बेली, दैट यू कैनॉट बेयर?']}
 _made = {}
 
 
@@ -259,12 +259,13 @@ _made = {}
 def say(id: str):
     if id not in _SAY:
         return JSONResponse({"error": "bad_request"}, 400)
+    speaker, language, words = _SAY[id]
     try:
         if id not in _made:
             _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
                 "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
-            }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
-                           "speaker": "ritu", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
+            }, json.dumps({"text": words, "language_code": language, "model": "bulbul:v3",
+                           "speaker": speaker, "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
         return _made[id]
     except CallFailed as error:
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
