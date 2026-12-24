@@ -16,18 +16,34 @@ function voiceFor(lang) {
   return same.find(voice => norm(voice.lang) === norm(TAGS[lang])) || same[0] || null;
 }
 
+let waiting = null;    // the short wait before a later tap speaks
+let spokenOnce = false; // the first tap must speak at once, because iPhones need that
+
+// Stops the sound, and also a sound that is still waiting to start.
 export function stop() {
+  clearTimeout(waiting);
+  waiting = null;
   if (have) speechSynthesis.cancel();
 }
 
+// What the phone reads: "?" becomes a comma, so there is still a pause, and emoji are dropped.
+// The words on screen are not changed.
+const spoken = words => words.replace(/[?？؟]/g, ',').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
+
 function say(lang, words) {
-  stop();
-  const voice = voiceFor(lang);
-  if (voice === null) return; // never read in the wrong language
-  const line = new SpeechSynthesisUtterance(words);
-  line.lang = voice ? voice.lang : TAGS[lang];
-  if (voice) line.voice = voice;
-  speechSynthesis.speak(line);
+  stop(); // a quick second tap cancels the first, so only the last tap speaks
+  const speak = () => {
+    waiting = null;
+    const voice = voiceFor(lang);
+    if (voice === null) return; // never read in the wrong language
+    const line = new SpeechSynthesisUtterance(spoken(words));
+    line.lang = voice ? voice.lang : TAGS[lang];
+    if (voice) line.voice = voice;
+    speechSynthesis.speak(line);
+  };
+  if (spokenOnce) waiting = setTimeout(speak, 200); // later taps: let cancel() finish first
+  else speak();
+  spokenOnce = true;
 }
 
 if (have) {
