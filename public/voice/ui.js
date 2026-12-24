@@ -6,6 +6,7 @@ import { ICONS, PICTURES } from './pictures.js';
 const CSS = `
 body{background:#0d5257;padding-top:0}
 #exit{top:10px;right:10px;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:#fff;color:#12312f;font:700 17px/1.2 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#again{top:10px;left:10px;min-height:44px;padding:6px 14px;border:2px solid rgba(255,255,255,.75);border-radius:22px;background:rgba(0,0,0,.28);color:#fff;font:700 14px/1.2 system-ui,sans-serif}
 .listen{position:relative;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(120px,1fr);gap:10px;max-width:480px;min-height:100vh;margin:0 auto;padding:0 16px 20px;background:#fff;color:#12312f;font:18px/1.45 system-ui,"Noto Sans Devanagari",sans-serif;text-align:center}
 .listen>*{grid-column:1/-1;margin:0;min-width:0}
 .listen.bare{grid-template-rows:none;align-content:start;padding-top:80px}
@@ -20,7 +21,7 @@ body{background:#0d5257;padding-top:0}
 .listen .steps i.on{background:#0d5257}
 .listen button,.listen a.call{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:60px;padding:10px 14px;border:2px solid #0d5257;border-radius:16px;font:700 21px/1.25 system-ui,"Noto Sans Devanagari",sans-serif;color:#fff;background:#0d5257;text-decoration:none;cursor:pointer}
 .listen button:active,.listen a.call:active{transform:scale(.98)}
-.listen button:focus-visible,.listen a.call:focus-visible,#exit:focus-visible{outline:4px solid #f6a821;outline-offset:2px}
+.listen button:focus-visible,.listen a.call:focus-visible,#exit:focus-visible,#again:focus-visible{outline:4px solid #f6a821;outline-offset:2px}
 .listen button svg,.listen a.call svg{flex:none;width:28px;height:28px}
 .listen button.plain,.listen a.call{background:#fff;color:#0d5257}
 .listen a.call{min-height:54px;font-size:19px}
