@@ -7,7 +7,7 @@ export function targetKb() {
   return kb >= 10 && kb <= 400 ? kb : 80;
 }
 
-async function open(file) {
+export async function open(file) {
   try {
     return await createImageBitmap(file, { imageOrientation: 'from-image' });
   } catch (error) {
@@ -24,20 +24,31 @@ async function open(file) {
   }
 }
 
+// Draws the photo on the canvas, turned clockwise by turns x 90 degrees, with its sides scaled.
+export function draw(image, canvas, turns, scale) {
+  const w = Math.max(1, Math.round((image.width || image.naturalWidth) * scale));
+  const h = Math.max(1, Math.round((image.height || image.naturalHeight) * scale));
+  canvas.width = turns % 2 ? h : w;
+  canvas.height = turns % 2 ? w : h;
+  const ctx = canvas.getContext('2d');
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(turns * Math.PI / 2);
+  ctx.drawImage(image, -w / 2, -h / 2, w, h);
+}
+
 const toJpeg = (canvas, quality) => new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
 
-export async function shrink(file) {
+// turns: how many quarter turns clockwise she chose, applied to the real pixels.
+export async function shrink(file, turns = 0) {
   const image = await open(file);
   const width = image.width || image.naturalWidth;
   const height = image.height || image.naturalHeight;
   const limit = targetKb() * 1024;
-  let scale = Math.min(1, LONGEST / Math.max(width, height));
+  let scale = Math.min(1, LONGEST / Math.max(width, height)); // turning does not change the longest side
   let best;
   for (let round = 0; round < 6; round++) {
     const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(width * scale));
-    canvas.height = Math.max(1, Math.round(height * scale));
-    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    draw(image, canvas, turns % 4, scale);
     // Best quality that still fits, by halving the gap six times.
     let low = 0.3, high = 0.9;
     best = await toJpeg(canvas, low);

@@ -2,7 +2,7 @@ import { LABELS } from '../content/listen.js';
 import { button, el, langOf, show } from '../voice/ui.js';
 import { t } from '../safety/wording.js';
 import { emptyPaper, fakePaper } from './fake-result.js';
-import { shrink } from './shrink.js';
+import { draw, open, shrink } from './shrink.js';
 
 const WAIT_MS = 60000;
 // For the team test page: size of the photo sent and seconds the server took.
@@ -40,7 +40,7 @@ export function start(caseFile, done, again) {
       caseFile.paper = merge(caseFile.paper, fakePaper());
       return done(caseFile, { skipped: false });
     }
-    if (file) read(file);
+    if (file) preview(file);
   };
   ask();
 
@@ -49,6 +49,7 @@ export function start(caseFile, done, again) {
       fake ? sampleNote(lang, 'photo_note') : el('p', t('photo_privacy', lang), { className: 'sample' }),
       el('div', '📷', { className: 'icon' }),
       el('h1', t('photo_title', lang)),
+      ...(fake ? [] : [el('p', t('photo_tip', lang))]),
       camera,
       button('📷 ' + t(again ? 'new_photo' : 'take_photo', lang), '', () => camera.click()),
       button(t(again ? 'go_on' : 'no_paper', lang), 'plain', skip)
@@ -60,14 +61,50 @@ export function start(caseFile, done, again) {
     done(caseFile, { skipped: true });
   }
 
-  async function read(file) {
+  // Real mode: she checks the photo and turns it before anything is sent. The photo lives in
+  // memory only, and is freed when she sends it, takes a new one or leaves the screen.
+  async function preview(file) {
+    let turns = 0;
+    let image;
+    const canvas = el('canvas', '', { style: 'max-width:100%;max-height:max(120px,calc(100vh - 420px));margin:0 auto;display:block' });
+    const release = () => {
+      clearInterval(watch);
+      file = null;
+      if (image && image.close) image.close();
+      image = null;
+      canvas.width = canvas.height = 0;
+    };
+    const here = show(lang, '', [
+      canvas,
+      el('p', t('can_read_q', lang)),
+      camera,
+      button('🔄 ' + t('turn', lang), 'plain', () => { turns = (turns + 1) % 4; paint(); }),
+      button('✅ ' + t('use_photo', lang), '', () => { const chosen = file; const quarter = turns; release(); read(chosen, quarter); }),
+      button('📷 ' + t('new_photo', lang), 'plain', () => { release(); camera.click(); })
+    ]);
+    const watch = setInterval(() => { if (!here.isConnected) release(); }, 250);
+    try {
+      image = await open(file);
+      paint();
+    } catch (error) {
+      release();
+      if (here.isConnected) failed();
+    }
+
+    function paint() {
+      if (image) draw(image, canvas, turns, Math.min(1, 800 / Math.max(image.width || image.naturalWidth, image.height || image.naturalHeight)));
+    }
+  }
+
+  async function read(file, turns) {
     const here = show(lang, '', [el('div', '⏳', { className: 'icon' }), el('h1', t('paper_wait', lang))]);
     const giveUp = new AbortController();
     const timer = setTimeout(() => giveUp.abort(), WAIT_MS);
     // If she exits or leaves the screen, the call is cancelled and the answer is ignored.
     const watch = setInterval(() => { if (!here.isConnected) giveUp.abort(); }, 250);
     try {
-      const photo = await shrink(file);
+      const photo = await shrink(file, turns);
+      file = null; // the original is no longer needed
       if (!here.isConnected) return;
       const started = Date.now();
       const response = await fetch('/api/paper', {
