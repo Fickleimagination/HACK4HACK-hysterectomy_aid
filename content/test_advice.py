@@ -137,6 +137,39 @@ class Rules(unittest.TestCase):
         case = {"paper": {"reason": ok("operation")}}  # the sorter quotes words that are not there
         self.assertEqual(answer(case, sort([("pain", "dard")]), sort([("pain", "dard")]))["category"], "unclear")
 
+    def test_paper_in_doubt(self):
+        """Her voice can't replace an unclear reason or treatment on the paper. Her age and problems it can."""
+        no = {"value": None, "status": "unclear", "confirmed": False}  # also what "No" to a value leaves behind
+        failed, bleeding = [{"name": "tablets", "result": "failed"}], ["heavy_bleeding"]
+        def case(paper, **voice):
+            return {"paper": paper, "voice": {name: ok(value) for name, value in voice.items()}}
+        def got(category, case):
+            texts = reason_texts(case)
+            one = {**sort(*([(category, texts[name])] if texts[name] else [] for name in ("paper", "voice"))),
+                   "treatments": [{"name": "tablets", "kind": "medicine"}]}
+            return answer(case, one, one)
+        for doubt in (no, {"value": None, "status": "odd", "confirmed": False}, {"value": "x", "status": "read", "confirmed": False}):
+            self.assertEqual(got("pain", case({"reason": doubt}, reason="dard"))["category"], "unclear", doubt)
+        missing = {"value": None, "status": "missing", "confirmed": False}
+        self.assertEqual(got("pain", case({"reason": missing}, reason="dard"))["category"], "pain")
+        self.assertEqual(got("pain", case({}, reason="dard"))["category"], "pain")  # she has no paper
+        # Danger and "get this checked" still count.
+        self.assertEqual(got("possible_cancer", case({"reason": no}, reason="cancer"))["stop"], "see_doctor_soon")
+        self.assertEqual(got("white_discharge", case({"reason": no}, reason="safed pani"))["get_checked"], ["white_discharge"])
+        # Treatments: no "failed" from her voice alone, so not on ICMR's list for surgery.
+        paper = {"reason": ok("AUB")}
+        self.assertEqual(got("heavy_bleeding", case(paper, treatments_tried=failed))["rule_ids"], ["ICMR_REASON_LISTED"])
+        unclear = case({**paper, "treatments_tried": no}, treatments_tried=failed)
+        self.assertEqual(got("heavy_bleeding", unclear)["rule_ids"], ["ICMR_NOT_SURE"])
+        self.assertEqual(to_judge(unclear)["treatments"], [])
+        # A small fibroid must stay "not sure" when one source gives a problem or a failed treatment.
+        small = {"reason": ok("fibroid"), "size_cm": ok(4)}
+        for one in (case({**small, "treatments_tried": no}, treatments_tried=failed), case({**small, "symptoms": no}, symptoms=bleeding),
+                    case({**small, "symptoms": ok([])}, symptoms=bleeding), case({**small, "treatments_tried": ok([])}, treatments_tried=failed)):
+            self.assertEqual(got("fibroid", one)["rule_ids"], ["ICMR_NOT_SURE"], one)
+        # Her own age counts.
+        self.assertIn("SECOND_OPINION_UNDER_40", got("pain", case({"reason": ok("dard"), "age": no}, age=35))["rule_ids"])
+
     def test_two_sorts_must_agree(self):
         case = {"paper": {"reason": ok("gaath")}}
         fibroid, cyst = sort([("fibroid", "gaath")]), sort([("ovarian_cyst", "gaath")])
