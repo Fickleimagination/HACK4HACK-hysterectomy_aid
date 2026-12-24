@@ -1,4 +1,5 @@
 import { button, el, show } from '../voice/ui.js';
+import { adviceClips } from '../content/advice-audio.js';
 import { hearButton } from '../safety/speak.js';
 import { QUESTIONS, WORDS } from './sentences.js';
 
@@ -41,7 +42,8 @@ export function showSend(questionIds, lang, back) {
     el('div', '🔒', { className: 'icon' }),
     el('h1', SEND.title[lang]),
     el('p', SEND.body[lang]),
-    hearButton(lang, SEND.title[lang] + '. ' + SEND.body[lang]),
+    hearButton(lang, SEND.title[lang] + '. ' + SEND.body[lang],
+      adviceClips(['send_title', 'send_body'], lang, { send_title: SEND.title[lang], send_body: SEND.body[lang] })),
     el('p', words, { style: 'white-space:pre-line;text-align:left;background:#e3f0ee;border-radius:12px;padding:12px;font-size:16px' }),
     el('a', SEND.sms[lang], { className: 'call', href: smsLink(words, isIphone), style: 'background:#0d5257;color:#fff' }),
     el('a', SEND.whatsapp[lang], { className: 'call', href: whatsappLink(words) }),

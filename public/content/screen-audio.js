@@ -80,7 +80,9 @@ function isRecorded(id, lang) {
 export const screenAudioPath = (id, lang) => '/content/audio/' + lang + (id === 'buttons' ? '/' : '/screens/') + id + '.mp3';
 
 // All or nothing: the files for these ids in order, or null if even one has no recording.
+// Ids that are already files, from advice-audio.js, stay as they are.
 export function screenClips(ids, lang) {
+  if (ids && ids.length && ids.every(id => id.startsWith('/content/'))) return ids;
   return ids && ids.length && ids.every(id => isRecorded(id, lang)) ? ids.map(id => screenAudioPath(id, lang)) : null;
 }
 

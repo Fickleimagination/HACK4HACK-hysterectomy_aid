@@ -68,21 +68,23 @@ if (typeof document !== 'undefined') {
 }
 
 // Gets the recordings ready before the tap, one at a time so 2G is not crowded.
-// play() plays all of them in order. If one can't be loaded, otherwise() is called instead.
+// play() plays all of them in order. It starts as soon as the first is ready, because a long screen
+// can take half a minute to load on 2G. If one can't be loaded, otherwise() reads the whole screen.
 function recordings(paths, node, otherwise) {
   const audio = new Audio(); // one player: a tap that starts it lets it go on to the next recording
   const urls = [];
+  let broken = false;
+  let next = null; // the recording she is waiting for, or null
+  const arrived = () => { if (next !== null) from(next); };
   const ready = (async () => {
     for (const path of paths) {
-      if (node.dataset.seen && !node.isConnected) return false;
+      if (node.dataset.seen && !node.isConnected) return;
       const response = await fetch(path).catch(() => null);
-      if (!response || !response.ok) return false;
+      if (!response || !response.ok) throw new Error('missing');
       urls.push(URL.createObjectURL(await response.blob()));
+      arrived();
     }
-    return true;
-  })().catch(() => false);
-  let state = null;
-  ready.then(all => { state = all; });
+  })().catch(() => { broken = true; arrived(); });
 
   const watch = setInterval(() => { // frees the recordings once she has left the screen
     if (node.isConnected) node.dataset.seen = '1';
@@ -93,21 +95,28 @@ function recordings(paths, node, otherwise) {
   }, 200);
 
   function from(i) {
-    if (playing !== audio || !node.isConnected || i === urls.length) return;
+    next = null;
+    node.style.opacity = '';
+    if (playing !== audio || !node.isConnected || i === paths.length) return; // done, or she tapped something else
+    if (broken) { playing = null; return otherwise(); }
+    if (!urls[i]) { // still on its way
+      next = i;
+      node.style.opacity = '.55';
+      return;
+    }
     audio.src = urls[i];
     audio.onended = () => from(i + 1);
     audio.play().catch(() => {});
   }
-  const begin = all => {
-    if (playing !== audio || !node.isConnected) return; // she tapped something else meanwhile
-    if (all) from(0);
-    else { playing = null; otherwise(); }
-  };
   return () => {
     stop();
     playing = audio;
-    if (state === null) ready.then(begin);
-    else begin(state); // at once, because iPhones need the sound to start inside the tap
+    if (!urls[0] && !broken) { // iPhones let a player start later only if a tap has started it once
+      audio.onended = null;
+      audio.src = SILENCE;
+      audio.play().catch(() => {});
+    }
+    from(0); // at once, because iPhones need the sound to start inside the tap
   };
 }
 

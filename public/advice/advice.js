@@ -1,5 +1,5 @@
-import { AUDIO, LABELS, QUESTIONS as DANGER_QUESTIONS } from '../content/listen.js';
-import { hearButton as recordedButton } from '../voice/hear.js';
+import { LABELS, QUESTIONS as DANGER_QUESTIONS } from '../content/listen.js';
+import { adviceClips } from '../content/advice-audio.js';
 import { button, el, langOf, show, steps as bar } from '../voice/ui.js';
 import { checkDanger } from '../voice/urgent.js';
 import { hearButton } from '../safety/speak.js';
@@ -58,7 +58,7 @@ export function start(caseFile, done) {
     show(lang, '', [
       el('div', '⚠️', { className: 'icon' }),
       el('h1', t('try_again', lang)),
-      hearButton(lang, t('try_again', lang)),
+      hearButton(lang, t('try_again', lang), ['try_again']),
       button(WORDS.retry[lang], '', ask)
     ]);
   }
@@ -154,8 +154,7 @@ export function start(caseFile, done) {
 
   // Uses the recordings once every line has one, otherwise the phone's own voice. Never half of each.
   function hear(clips, lines) {
-    return clips.every(id => (AUDIO[lang] || []).includes(id))
-      ? recordedButton(clips[0], lang, ...clips.slice(1)) : [hearButton(lang, lines.join(' '))];
+    return [hearButton(lang, lines.join(' '), adviceClips(clips, lang))];
   }
 
   // Puts one short clip for each thing to get checked right after the line that introduces them.
