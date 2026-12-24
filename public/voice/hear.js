@@ -8,32 +8,41 @@ export function audioPath(id, lang) {
 let playing = null;
 
 // A list with one "Tap to hear" button, or an empty list if there is no recording yet.
+// Give more ids to play them after the first; any without a recording is left out.
 // Nothing plays until she taps, and the sound stops when she leaves the screen.
-export function hearButton(id, lang) {
-  if (!(AUDIO[lang] || []).includes(id)) return [];
+export function hearButton(id, lang, ...after) {
+  const recorded = AUDIO[lang] || [];
+  if (!recorded.includes(id)) return [];
+  // One player for all the clips: iPhones only play sound started by a tap, but a player
+  // that a tap has started may go on to the next clip by itself.
   const audio = new Audio();
-  // Loaded whole and before the tap: iPhones only play sound started directly by a tap,
-  // and can't play part of a file saved for offline use.
-  const loaded = fetch(audioPath(id, lang))
-    .then(response => { if (!response.ok) throw new Error('no recording'); return response.blob(); })
-    .then(clip => { audio.src = URL.createObjectURL(clip); });
-  loaded.catch(() => {}); // No signal and not saved yet: the words are still on the screen.
+  const urls = [];
+  // Loaded whole and before the tap, because iPhones can't play part of a file saved for offline use.
+  // If a clip can't load, it is skipped: the words are still on the screen.
+  const loaded = [id, ...after.filter(name => recorded.includes(name))].map(async (name, i) => {
+    const response = await fetch(audioPath(name, lang)).catch(() => null);
+    if (response && response.ok) urls[i] = URL.createObjectURL(await response.blob());
+  });
 
   const node = button('🔊 ' + text('hear', lang), 'plain hear', () => {
     if (playing) playing.pause();
     playing = audio;
-    if (audio.src) play();
-    else loaded.then(() => { if (node.isConnected) play(); }).catch(() => {});
+    if (urls[0]) play(0);
+    else loaded[0].then(() => play(0));
   });
 
-  function play() {
-    audio.currentTime = 0;
+  function play(i) {
+    if (!urls[i] || !node.isConnected || playing !== audio) return;
+    audio.src = urls[i];
+    audio.onended = () => { if (loaded[i + 1]) loaded[i + 1].then(() => play(i + 1)); };
     audio.play().catch(() => {});
-    const watch = setInterval(() => {
-      if (node.isConnected && !audio.paused) return;
-      audio.pause();
-      clearInterval(watch);
-    }, 100);
   }
+
+  const watch = setInterval(() => {
+    if (node.isConnected) return;
+    audio.pause();
+    urls.forEach(url => URL.revokeObjectURL(url));
+    clearInterval(watch);
+  }, 100);
   return [node];
 }

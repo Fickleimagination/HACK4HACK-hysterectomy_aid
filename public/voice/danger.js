@@ -20,7 +20,7 @@ export function start(caseFile, done) {
       steps(answers.length + 1, QUESTIONS.length),
       el('div', question.icon, { className: 'icon' }),
       el('h1', question[lang]),
-      ...hearButton(question.code, lang),
+      ...hearButton(question.code, lang, 'buttons'),
       button('✅ ' + text('yes', lang), '', () => answer('yes')),
       button('❌ ' + text('no', lang), '', () => answer('no')),
       button('❓ ' + text('not_sure', lang), 'plain', () => answer('not_sure'))

@@ -75,8 +75,9 @@ async function update(event) {
     }
   }
 
-  // Recordings last and one at a time, so they don't hold up her own use on 2G.
+  // Pictures and recordings last and one at a time, so they don't hold up her own use on 2G.
   const set = await caches.open(name);
+  for (const path of await picturesIn(set)) wanted.add(path);
   for (const path of wanted) {
     if (!await set.match(path)) await set.add(path);
   }
@@ -89,6 +90,17 @@ async function liveVersion() {
   const version = response.ok && (await response.json()).version;
   if (!version) throw new Error('no version'); // On a laptop: always use the network, save nothing.
   return version;
+}
+
+// Picture files named in the saved code by their full path, such as '/pictures/bleeding.webp'.
+async function picturesIn(set) {
+  const found = [];
+  for (const request of await set.keys()) {
+    if (!/(\/|\.html|\.js)$/.test(pathOf(request))) continue;
+    const words = await (await set.match(request)).text();
+    for (const match of words.matchAll(/['"(](\/[\w\/.-]+\.(?:webp|png|jpe?g|svg))['")]/g)) found.push(match[1]);
+  }
+  return found;
 }
 
 // Downloads the pages and every file they import. One missing file throws, so nothing is saved.
