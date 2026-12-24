@@ -5,7 +5,7 @@ import { t } from './wording.js';
 export function chooseLanguage(done) {
   show('en', '', [
     el('div', '🌐', { className: 'icon' }),
-    el('h1', 'Language · भाषा · भाषा'),
+    el('h1', 'Language · भाषा'),
     button('English', '', () => done('en')),
     button('हिन्दी', '', () => done('hi')),
     button('मराठी', '', () => done('mr'))
