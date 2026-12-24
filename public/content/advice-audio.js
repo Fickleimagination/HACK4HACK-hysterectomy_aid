@@ -1,6 +1,7 @@
-// Recordings for the advice and "Send these questions" screens: content/audio/<language>/advice/<id>.mp3.
+// Recordings for the advice, "Send these questions" and hospital screens: content/audio/<language>/advice/<id>.mp3,
+// or /hospitals/<id>.mp3 for the hospital lines (n_), taluka names (t_) and hospital names (h_).
 // Same voice as the danger questions. They are fetched when the screen opens, never saved ahead,
-// because one language is about 1.3 MB.
+// because one language is about 2 MB.
 import { AUDIO, LABELS, QUESTIONS as DANGER_QUESTIONS } from './listen.js';
 import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from '../advice/sentences.js';
 
@@ -23,23 +24,40 @@ const RECORDED = {
     score_2_4: 'u3edb', score_3_4: 'm4utr2', score_4_4: '13we2t5', score_0_5: 'e2vgfw',
     score_1_5: '1ct9u59', score_2_5: '12z9bum', score_3_5: '1bpukgv', score_4_5: '1an82go',
     score_5_5: '5yglsp', score_note: '4xnaal', no_score: 'osk7xg', send_title: 'y2agih',
-    send_body: '1jwdya5'
+    send_body: '1jwdya5', n_pick: 'oz5y1i', n_only: '2mrh6h', n_ask_asha: '1vmofj5',
+    n_call_first: '1vlw1ur', n_call_list: 'v28d7', t_ambajogai: '1hfmn1i', t_ashti: '12e1bpi',
+    t_beed: '388dns', t_dharur: 'zohr3y', t_georai: '8axfdy', t_kaij: '38cgqz',
+    t_majalgaon: 'larpvp', t_parli: 'ziypd9', t_patoda: '1bolxh9', t_shirur: 'clequr',
+    t_wadwani: 'zv8ew7', h_beed: '5kefs5', h_georai: 'wu95id', h_majalgaon: '6kls5e',
+    h_dharur: '5vq8rd', h_kaij: '19idrxk', h_ambajogai: 'sy0qmt', h_parli: 'aa5sxa',
+    h_ashti: '7nv21t', h_patoda: '1g81xh6', h_neknoor: 'vcjwzw', h_talkhed: '1hdwqm2',
+    h_raimoha: 'doko69', h_dhanora: '1g0nwly', h_nandurghat: 'g6punv', h_chinchwan: '1fr22rt',
+    h_lokhandi: '16dd07l'
   },
   mr: {
-    s_get_checked: '1o4auf8', s_rule_age: 'mbtklv', s_rule_age_if: '1h2oob5', s_rule_discharge: 'pzsg3a',
-    s_rule_cervicitis: '9cmjpb', s_rule_pain: '5t91gk', s_rule_prolapse: 'hd75e7', s_rule_fibroid_small: 'h80jjr',
-    s_rule_fibroid_large: 'ozwp17', s_rule_fibroid: 'r7b39y', s_rule_bleeding: 'baqidp', s_rule_endometriosis: '2hwoni',
-    s_rule_cyst: '1kx2lxw', s_reason_missing: 'cpckwy', s_reason_unclear: '19b62k4', s_reason_not_checked: '41z74o',
-    s_not_sure: 'bk0inn', s_ask_doctor: '1wfzwis', q_why: 'zvj11y', q_other_treatment: 'negp0b',
-    q_what_test: 'zdxbra', q_what_size: 'jckuk7', q_what_degree: '14hkj1w', q_second_opinion: '91xxn8',
-    p_check: '1ux0lhl', p_second: '1ezsun8', p_write: '1vnljsu', p_tell: 'cjcbmh',
-    p_questions: '1lgy1fd', f_reason: 'gmpiif', f_age: '1vcu47g', f_fit: 'k0c74u',
-    f_treatments_tried: 'cg1rb1', f_size: 'srx2mk', f_degree: '10konji', c_white_discharge: '10gjluc',
-    c_soaking_pads: 'rvuc5m', c_severe_pain: '19mujed', c_cannot_pass_urine: 'a70af8', c_bleeding_after_sex: 'vm7vy0',
-    score_0_4: '10dflqv', score_1_4: 'hmjppy', score_2_4: 'c72x3p', score_3_4: '1yrw850',
-    score_4_4: 'i61vmb', score_0_5: '17drjpy', score_1_5: '1qg3j3r', score_2_5: '1q1od78',
-    score_3_5: 'u85pkl', score_4_5: '1wufm', score_5_5: '1l3n0fn', score_note: '13wz0vx',
-    no_score: 'qf472c', send_title: '1saotol', send_body: 'stfx5q'
+    s_get_checked: '1o4auf8', s_rule_age: 'mbtklv', s_rule_age_if: '1h2oob5', s_rule_children: 't1t23q',
+    s_rule_discharge: 'pzsg3a', s_rule_cervicitis: '9cmjpb', s_rule_pain: '5t91gk', s_rule_prolapse: 'hd75e7',
+    s_rule_fibroid_small: 'h80jjr', s_rule_fibroid_large: 'ozwp17', s_rule_fibroid: 'r7b39y', s_rule_bleeding: 'baqidp',
+    s_rule_endometriosis: '2hwoni', s_rule_cyst: '1kx2lxw', s_reason_missing: 'cpckwy', s_reason_unclear: '19b62k4',
+    s_reason_not_checked: '41z74o', s_not_sure: 'bk0inn', s_ask_doctor: '1wfzwis', q_why: 'zvj11y',
+    q_other_treatment: 'negp0b', q_what_test: 'zdxbra', q_what_size: 'jckuk7', q_what_degree: '14hkj1w',
+    q_second_opinion: '91xxn8', p_check: '1ux0lhl', p_second: '1ezsun8', p_write: '1vnljsu',
+    p_tell: 'cjcbmh', p_questions: '1lgy1fd', f_reason: 'gmpiif', f_age: '1vcu47g',
+    f_fit: 'k0c74u', f_treatments_tried: 'cg1rb1', f_size: 'srx2mk', f_degree: '10konji',
+    c_white_discharge: '10gjluc', c_soaking_pads: 'rvuc5m', c_severe_pain: '19mujed', c_cannot_pass_urine: 'a70af8',
+    c_bleeding_after_menopause: 'rav05x', c_bleeding_after_sex: 'vm7vy0', score_0_4: '10dflqv', score_1_4: 'hmjppy',
+    score_2_4: 'c72x3p', score_3_4: '1yrw850', score_4_4: 'i61vmb', score_0_5: '17drjpy',
+    score_1_5: '1qg3j3r', score_2_5: '1q1od78', score_3_5: 'u85pkl', score_4_5: '1wufm',
+    score_5_5: '1l3n0fn', score_note: '13wz0vx', no_score: 'qf472c', send_title: '1saotol',
+    send_body: 'stfx5q', n_pick: '14fgno4', n_only: '1aa8nz8', n_ask_asha: '15ow4z7',
+    n_call_first: '1ma175v', n_call_list: 'yk6g0g', t_ambajogai: '1hfmn1i', t_ashti: '12e1bpi',
+    t_beed: '388dns', t_dharur: 'zohr3y', t_georai: '8axfdy', t_kaij: '38cgqz',
+    t_majalgaon: 'fpnikn', t_parli: 'ziypcc', t_patoda: '1bolxh9', t_shirur: 'clequr',
+    t_wadwani: 'zv8ew7', h_beed: 'yhvxlg', h_georai: '9ifsjd', h_majalgaon: '14i6xcp',
+    h_dharur: '4o2rts', h_kaij: 'bwi4vo', h_ambajogai: '26mdg5', h_parli: '11qfdjn',
+    h_ashti: '5bkq3c', h_patoda: 'y99lv', h_neknoor: 'ytblx1', h_talkhed: 'a3zcv7',
+    h_raimoha: 'qaoo0o', h_dhanora: 'c0jhvz', h_nandurghat: 'nzite', h_chinchwan: '6lodqo',
+    h_lokhandi: '1yugkfc'
   }
 };
 
@@ -69,7 +87,7 @@ export function adviceClips(ids, lang, more = {}) {
         ? '/content/audio/' + lang + '/possible_pregnancy.mp3' : null;
     }
     const words = more[id] || wordsOf(id, lang);
-    return words && (RECORDED[lang] || {})[id] === mark(words) ? '/content/audio/' + lang + '/advice/' + id + '.mp3' : null;
+    return words && (RECORDED[lang] || {})[id] === mark(words) ? '/content/audio/' + lang + (/^[nth]_/.test(id) ? '/hospitals/' : '/advice/') + id + '.mp3' : null;
   });
   return ids.length && paths.every(Boolean) ? paths : null;
 }

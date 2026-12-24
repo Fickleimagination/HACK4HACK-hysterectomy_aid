@@ -96,8 +96,8 @@ Working:
 - These tests hit the free limit (429) twice. The backup model answered, but don't run them during a demo or a recording.
 
 Not done:
-- Bhavyaa confirmed Guide's Hindi and Marathi advice wording. The hospital screens' Hindi and Marathi are drafts. No doctor has checked any of it.
-- Guide's advice has recordings in Hindi, and in Marathi for all but two lines. The phone's own voice reads the rest, English advice and the hospital screens.
+- Bhavyaa confirmed Guide's Hindi and Marathi wording, including the hospital screens. No doctor has checked it.
+- Guide has recordings in Hindi and Marathi. The phone's own voice reads it in English. Hospital distances are shown, not read, in the recordings.
 - Guide has not been tried on a real phone or on 2G.
 
 Broken:

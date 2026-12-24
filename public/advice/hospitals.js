@@ -1,4 +1,5 @@
 import { button, el, show } from '../voice/ui.js';
+import { adviceClips } from '../content/advice-audio.js';
 import { hearButton } from '../safety/speak.js';
 import { HOSPITALS, LIST_URL, nearest, NO_KM, TALUKAS } from './hospital-list.js';
 import { STEPS, WORDS } from './sentences.js';
@@ -28,12 +29,26 @@ export const NEAR = {
   source: w('Source: Beed district government, 24 December 2026', 'स्रोत: बीड ज़िला प्रशासन, 24 दिसंबर 2026', 'स्रोत: बीड जिल्हा प्रशासन, 24 डिसेंबर 2026')
 };
 
+// Recordings of lines (n_), taluka names (t_) and hospital names (h_), or null if one is missing.
+// The distances have no recording, so they are only on the screen.
+function clips(ids, lang) {
+  const words = {};
+  ids.forEach(id => {
+    const name = id.slice(2);
+    if (id.startsWith('n_')) words[id] = NEAR[name][lang];
+    if (id.startsWith('t_')) words[id] = TALUKAS[name][lang];
+    if (id.startsWith('h_')) words[id] = HOSPITALS[name].name[lang];
+  });
+  return adviceClips(ids, lang, words);
+}
+
 export function showHospitals(lang, back) {
   show(lang, '', [
     el('div', '🏥', { className: 'icon' }),
     el('h1', NEAR.pick[lang]),
     el('p', NEAR.only[lang]),
-    hearButton(lang, [NEAR.pick[lang], NEAR.only[lang], ...Object.values(TALUKAS).map(name => name[lang])].join('. ')),
+    hearButton(lang, [NEAR.pick[lang], NEAR.only[lang], ...Object.values(TALUKAS).map(name => name[lang])].join('. '),
+      clips(['n_pick', 'n_only', ...Object.keys(TALUKAS).map(id => 't_' + id)], lang)),
     ...Object.keys(TALUKAS).map(id => {
       const one = button(TALUKAS[id][lang], 'plain', () => showList(id, lang, [], back));
       one.style.gridColumn = 'auto';
@@ -49,7 +64,7 @@ function elsewhere(lang, back) {
     el('div', '🧑‍⚕️', { className: 'icon' }),
     el('h1', NEAR.ask_asha[lang]),
     el('p', NEAR.only[lang]),
-    hearButton(lang, NEAR.ask_asha[lang] + ' ' + NEAR.only[lang]),
+    hearButton(lang, NEAR.ask_asha[lang] + ' ' + NEAR.only[lang], clips(['n_ask_asha', 'n_only'], lang)),
     button('← ' + WORDS.back[lang], 'plain', () => showHospitals(lang, back))
   ]);
 }
@@ -81,7 +96,8 @@ function showList(taluka, lang, ruledOut, back) {
   show(lang, '', [
     el('div', '🏥', { className: 'icon' }),
     el('h1', NEAR.call_first[lang]),
-    hearButton(lang, words.join('. ').replace(/([.।])\. /g, '$1 ')),
+    hearButton(lang, words.join('. ').replace(/([.।])\. /g, '$1 '),
+      clips(['n_call_first', ...found.map(one => 'h_' + one.id), 'p_questions', 'n_call_list'], lang)),
     ...cards,
     el('p', STEPS.p_questions[lang]),
     el('p', NEAR.call_list[lang], { className: 'small' }),
