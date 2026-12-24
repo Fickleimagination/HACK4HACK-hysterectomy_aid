@@ -219,6 +219,13 @@ def understand(audio, mime, lang):
         raise CallFailed("gemini unusable answer") from error
 
 
+@router.get("/api/voice/version")
+def version():
+    """Which commit is live. public/sw.js uses it to save one whole version, never a mix."""
+    return JSONResponse({"version": os.environ.get("VERCEL_GIT_COMMIT_SHA", "")},
+                        headers={"Cache-Control": "no-store"})
+
+
 @router.post("/api/voice")
 async def voice(request: Request, lang: str = "en", show_text: bool = False):
     """Body: the audio clip itself, because every byte counts on 2G. Returns only the voice part."""
