@@ -29,7 +29,7 @@ Change only your own folders. Ask the owner before touching theirs.
 | Path | Holds | Owner |
 |---|---|---|
 | `public/paper/`, `api/paper.py` | Camera, read-back, double reading | Person 1 (Read) |
-| `public/voice/`, `api/voice.py` | Privacy, danger questions and check, urgent screen, recording, playback, checked sentences and their audio | Person 2 (Listen) |
+| `public/voice/`, `api/voice.py` | Privacy, danger questions and check, urgent screen, "your decision" screen, recording, playback, checked sentences and their audio | Person 2 (Listen) |
 | `public/advice/`, `api/advice.py` | Answer, questions, hospitals | Person 3 (Guide) |
 | `content/` | `rules.json`, `hospitals.json` (server only) | Person 3 (Guide) |
 | `samples/` | Example cases, made-up papers, clips, messy reasons | All |
@@ -115,6 +115,8 @@ If paper and voice disagree on a value, treat it as `unclear`.
 - AI reads and sorts. Fixed code decides urgency and which ICMR rule applies.
 - When two readings disagree or a value is doubtful, return `unclear`. Never guess.
 - A danger sign always wins. Nothing read later can make a case less urgent.
+- Never cut the "your decision" screen. It is fixed, works offline, and follows the danger questions for everyone not sent for urgent care: "Is anyone forcing you? This is your decision. You can ask for time", with 181, 112 and 15100. It takes no answer and adds nothing to the case file.
+- Say "do not delay" only for danger signs or possible cancer, never for a reason ICMR lists for surgery.
 - Never say "you're fine", "you don't need surgery" or "the doctor is wrong".
 - Every answer ends with "ask a doctor these questions".
 - No sound plays before she answers the privacy question. One tap leaves and clears the case.
