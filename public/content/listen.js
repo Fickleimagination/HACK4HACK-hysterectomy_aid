@@ -87,6 +87,7 @@ export const TEXT = {
   voice_ask: { en: 'Press the button and say: your age, why the doctor advised the operation, what problems you have, and what treatment you had.', hi: 'बटन दबाकर बोलिए: आपकी उम्र, डॉक्टर ने ऑपरेशन की क्या वजह बताई, क्या तकलीफ़ है, और क्या इलाज हुआ।',
                mr: 'बटण दाबून बोला: तुमचं वय, डॉक्टरांनी ऑपरेशनचं काय कारण सांगितलं, काय त्रास आहे, आणि काय उपचार झाले.' },
   speak: { en: 'Speak', hi: 'बोलिए', mr: 'बोला' },
+  record_again: { en: 'Record again', hi: 'फिर से रिकॉर्ड करें', mr: 'पुन्हा रेकॉर्ड करा' },
   stop: { en: 'Done', hi: 'हो गया', mr: 'झालं' },
   listening: { en: 'Listening…', hi: 'सुन रहे हैं…', mr: 'ऐकत आहोत…' },
   voice_privacy: { en: 'This app is still being tested. Do not say a real patient’s name or details. Your voice goes to outside AI companies.', hi: 'यह अभी जाँच के लिए बना ऐप है। असली मरीज़ की बात या नाम न बोलें। आवाज़ बाहर की AI कंपनियों को जाती है।',

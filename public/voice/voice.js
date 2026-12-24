@@ -16,7 +16,8 @@ export function start(caseFile, done) {
   const lang = langOf(caseFile);
   const fake = isFake();
   let tries = 0;
-  let pass = null; // lets the server say her own words, for a few minutes after her clip
+  let again = false; // she chose "Record again" while her details were read back
+  const passes = {}; // each lets the server say one detail, for a few minutes after her clip
   caseFile.voice = { danger_signs: [] };
   FIELDS.forEach(name => { caseFile.voice[name] = field(null, 'missing'); });
   ask('voice_ask');
@@ -39,7 +40,8 @@ export function start(caseFile, done) {
     screen('🎤', id, [
       hearButton(lang, text(id, lang) + ' ' + text(privacy, lang), [id, privacy]),
       button('🎤 ' + text('speak', lang), '', listen),
-      button(text(id === 'voice_ask' ? 'skip' : 'go_on', lang), 'plain', () => done(caseFile))
+      again ? button(text('go_on', lang), 'plain', () => { again = false; confirm(0); }) // keeps her earlier answers
+        : button(text(id === 'voice_ask' ? 'skip' : 'go_on', lang), 'plain', () => done(caseFile))
     ]);
   }
 
@@ -69,12 +71,20 @@ export function start(caseFile, done) {
     }
   }
 
-  // A second try keeps what she already confirmed, and never drops a danger sign.
+  // A second try keeps what she already confirmed. After "Record again", whatever she mentions
+  // replaces the old answer, and the rest is asked again. Neither ever drops a danger sign.
   function hear(heard) {
     tries += 1;
-    pass = heard.pass || null;
     const voice = caseFile.voice;
-    FIELDS.forEach(name => { if (!voice[name].confirmed) voice[name] = heard[name]; });
+    FIELDS.forEach(name => {
+      if (again ? heard[name].status === 'missing' : voice[name].confirmed) {
+        if (again) voice[name].confirmed = false;
+        return;
+      }
+      voice[name] = heard[name];
+      passes[name] = heard.pass;
+    });
+    again = false;
     heard.danger_signs.forEach(code => {
       if (!voice.danger_signs.includes(code)) voice.danger_signs.push(code);
     });
@@ -97,9 +107,10 @@ export function start(caseFile, done) {
       el('h1', words(name, heard.value)),
       el('p', text('is_right', lang)),
       hearButton(lang, spoken(name, heard.value), readBackIds(name, heard.value),
-        pass && (() => say({ lang, name, value: heard.value, words: spoken(name, heard.value), pass }))),
+        passes[name] && (() => say({ lang, name, value: heard.value, words: spoken(name, heard.value), pass: passes[name] }))),
       button('✅ ' + text('yes', lang), '', () => { heard.confirmed = true; confirm(i + 1); }),
-      button('❌ ' + text('no', lang), '', () => { caseFile.voice[name] = field(null, 'unclear'); confirm(i + 1); })
+      button('❌ ' + text('no', lang), '', () => { caseFile.voice[name] = field(null, 'unclear'); confirm(i + 1); }),
+      button('🎤 ' + text('record_again', lang), 'link', () => { again = true; ask('voice_ask'); })
     ]);
   }
 
