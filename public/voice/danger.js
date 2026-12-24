@@ -1,6 +1,6 @@
 import { saveSounds } from './offline.js';
 import { QUESTIONS } from '../content/listen.js';
-import { button, el, langOf, show, text } from './ui.js';
+import { button, el, langOf, show, steps, text } from './ui.js';
 import { hearButton } from './hear.js';
 import { checkDanger } from './urgent.js';
 
@@ -17,7 +17,7 @@ export function start(caseFile, done) {
   function ask() {
     const question = QUESTIONS[answers.length];
     const nodes = [
-      el('p', (answers.length + 1) + ' / ' + QUESTIONS.length, { className: 'small' }),
+      steps(answers.length + 1, QUESTIONS.length),
       el('div', question.icon, { className: 'icon' }),
       el('h1', question[lang]),
       ...hearButton(question.code, lang),
