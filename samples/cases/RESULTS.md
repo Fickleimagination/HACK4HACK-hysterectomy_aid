@@ -50,4 +50,4 @@ A paper took about 6 seconds and a voice clip about 6 seconds (medians), on a fa
 
 `python samples/cases/score.py` scores the saved answers. Delete `results.json` and use `python samples/cases/score.py run https://sahi-sawaal.vercel.app` to ask the app again. It takes about 14 minutes and uses the free AI limits.
 
-Voices made with Piper (`hi_IN-priyamvada` for Hindi and Marathi, `en_US-amy` for English). Fonts: Caveat and Kalam (SIL OFL), Liberation Sans.
+Voices made with Piper (`hi_IN-priyamvada` for Hindi and Marathi, `en_US-amy` for English; the Hindi voice was trained on CC BY-NC-SA 4.0 data, so non-commercial use only). Fonts: Caveat and Kalam (SIL OFL), Liberation Sans.
