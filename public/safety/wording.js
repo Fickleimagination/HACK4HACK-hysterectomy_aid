@@ -36,7 +36,7 @@ export const W = {
     'Your photo is sent to Google to be read. Use made-up papers only. This app does not save it.',
     'आपकी फ़ोटो पढ़ने के लिए Google को भेजी जाती है। सिर्फ़ बनावटी कागज़ इस्तेमाल कीजिए। यह ऐप इसे सेव नहीं करता।',
     'तुमचा फोटो वाचण्यासाठी Google ला पाठवला जातो. फक्त बनावट कागद वापरा. हे अॅप तो साठवत नाही.'),
-  photo_tip: w('Go close. Fit the whole paper in the photo.', 'पास जाइए। पूरा कागज़ फ़ोटो में आना चाहिए।', 'जवळ जा. संपूर्ण कागद फोटोत बसवा.'),
+  photo_tip: w('Hold the phone close. Fit the whole paper in the photo.', 'फ़ोन पास लाइए। पूरा कागज़ फ़ोटो में आना चाहिए।', 'फोन जवळ आणा. पूर्ण कागद फोटोत आला पाहिजे.'),
   can_read_q: w('Is the paper the right way up, and not blurry?', 'क्या कागज़ सीधा है, और धुँधला नहीं है?', 'कागद सरळ आहे का, आणि अस्पष्ट नाही ना?'),
   turn: w('Turn', 'घुमाएँ', 'फिरवा'),
   use_photo: w('Use this photo', 'यह फ़ोटो इस्तेमाल करें', 'हा फोटो वापरा'),
@@ -66,10 +66,7 @@ export const W = {
 
   new_photo_q: w('Some things were not clear. Take a new photo?', 'कुछ बातें साफ़ नहीं पढ़ी गईं। नई फ़ोटो लें?', 'काही गोष्टी नीट वाचता आल्या नाहीत. नवीन फोटो घ्याल का?'),
   new_photo: w('Take a new photo', 'नई फ़ोटो लें', 'नवीन फोटो घ्या'),
-  health_worker: w(
-    'Please ask a health worker (ASHA or ANM) to read your paper with you.',
-    'कृपया किसी स्वास्थ्य कार्यकर्ता (आशा या ANM) से अपना कागज़ साथ में पढ़वाइए।',
-    'कृपया आरोग्य कार्यकर्त्या (आशा किंवा ANM) यांच्याकडून तुमचा कागद सोबत वाचून घ्या.'),
+  health_worker: w('Please ask a health worker (ASHA or ANM) to read your paper with you.', 'कृपया आशा दीदी या नर्स से अपना कागज़ पढ़वाइए।', 'कृपया आशाताई किंवा नर्सकडून तुमचा कागद वाचून घ्या.'),
 
   advice_title: w('Sample advice', 'नमूना सलाह', 'नमुना सल्ला'),
   advice_note: w(
