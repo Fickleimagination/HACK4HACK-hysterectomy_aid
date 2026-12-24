@@ -37,12 +37,12 @@ Sahi Sawaal brings that page to her, in her language and out loud. Her discharge
 **AI reads and sorts. Fixed code decides. The words are written in advance.** The AI never writes medical advice.
 
 1. **Danger comes first.** Seven yes/no questions come before anything else, with a picture for each. Five are danger signs, such as soaking a pad every hour, and the other two mean "get this checked". They use fixed rules and no AI.
-2. **AI reads her paper twice.** If the two readings of a value disagree, the app says "unclear" and does not guess.
+2. **AI reads her paper twice.** If the two readings of a value disagree, the app says "unclear" and does not guess. She can add up to three pages of one report. If two pages disagree, that value is "unclear" too.
 3. **She checks what it read.** The app reads each value back and asks, "Is this right?" A value she hasn't confirmed can't be used to choose an ICMR rule.
 4. **Danger is checked again** after her voice answer and after her paper. A danger sign from either one counts even if she hasn't confirmed it, and nothing read later can make her case less urgent.
 5. **AI sorts her reason twice** into a known category, such as fibroid or white discharge. Both answers must agree and must quote her own words.
 6. **Fixed code finds the matching ICMR rule** and picks sentences we wrote in advance.
-7. **It ends with three questions for a doctor.** She can show them on her phone or send them by SMS or WhatsApp.
+7. **It ends with three questions for a doctor.** She can show them on her phone or send them by SMS or WhatsApp. In Beed district, she can also see three government hospitals to call for a second opinion.
 
 If there is a danger sign, the app stops there. It tells her to go to a hospital now or to see a doctor soon, and shows no ICMR rule at all.
 
@@ -70,19 +70,20 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 - **Few or no children, or age unknown:** unless she has confirmed that she is under 40, the app says, "If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must." ICMR's rule covers women under 40 "and/or" with few children. The app never asks how many children she has, and her age may be missing or misread. Saying "if" gives her the rule without guessing, and she can tell if it applies to her.
 - **Childbearing completed:** unless there is a danger sign, every woman hears, "ICMR says this operation should be considered only when you have finished having children." ICMR says this about the operation in general, not about one illness, and the app doesn't know if she wants more children. She does.
 - **The score ("3 of 5 points are clear"):** A yes or no would sound like medical advice. The score shows what is still not clear, so she knows what to ask. The points come from the health ministry's guidelines: the reason, whether it fits her problems, treatment so far, her age, and for some conditions the size or degree. The exact lines and pages are in [`content/guideline.json`](content/guideline.json). AI judges some points twice, and fixed code checks both answers and does the counting. It is our own count, not a validated medical score. It must never be used to decide if she needs the operation or how urgent it is, and a full score is not a "go ahead". There is no score if there is a danger sign.
-- **Who checked the Hindi and Marathi advice:** Not checked yet. The advice wording is still a draft. It needs a Hindi speaker, a Marathi speaker and a doctor to read it.
+- **Who checked the Hindi and Marathi advice:** Our team has confirmed the Hindi advice. The Marathi advice is still a draft and is out for checking. The Hindi and Marathi on the hospital page haven't been checked yet, and no doctor has read any of it.
 
 ## Built for her phone and her situation
 
-- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud.
+- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens use one recorded voice in all three languages. The advice is recorded in Hindi; in English and Marathi, the phone's own voice reads it.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
 - **No signal:** after one visit, the danger questions and their recordings work offline. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
+- **A second opinion nearby:** she taps her taluka in Beed and sees three government hospitals with phone numbers, and the road distance where we have it. If one of them told her to have the operation, she can swap it for another. The app tells her to call first and ask which day a gynaecologist is there.
 - **Pressure:** if she is alone, it asks, "Is anyone forcing you?" It can show the numbers for women's help (181), emergencies (112) and free legal aid (15100). Her answer is never saved or sent.
 
 ## What happens to her data
 
-**Our app** has no accounts and no database, and it doesn't save her photo, voice or answers. If she chooses to send her questions by SMS or WhatsApp, that message stays on both phones, and the app warns her first.
+**Our app** has no accounts and no database, and it doesn't save her photo, voice or answers. If she chooses to send her questions by SMS or WhatsApp, that message stays on both phones, and the app warns her first. If she calls a hospital or helpline, the call shows in her phone's call list, and the app tells her that too. The taluka she picks is never saved or sent.
 
 **The AI companies do receive data:**
 - **Google Gemini** gets the photo and the text. We use the free tier, where Google may use what we send to improve its products and [people may read it](https://ai.google.dev/gemini-api/terms).
@@ -126,7 +127,16 @@ The papers were computer-made images, not real handwriting. We also tried six re
 | Sorting her reason, in English, Hindi and Marathi | 28 of 28 right, and no danger sign missed |
 | Points of the score | 28 of 28 right, in 14 cases |
 
-**These results look better than they should.** Earlier runs made mistakes: endometriosis was sorted as "other", and a lump in the womb was marked as not fitting her problems. We improved the AI's instructions using these same cases, so new cases may do worse. We have not yet scored the final advice on the 24 cases above. The fixed rules have their own automatic tests, which use no AI.
+**These results look better than they should.** Earlier runs made mistakes: endometriosis was sorted as "other", and a lump in the womb was marked as not fitting her problems. We improved the AI's instructions using these same cases, so new cases may do worse.
+
+We also ran the fixed advice rules on the 24 cases above. We sorted the reasons by hand for this, so **it tests our rules, not the AI**:
+
+| What the rules were given | Advice as expected |
+|---|---|
+| The correct details for each case | 22 of 24 |
+| What the app really read in the first run | 21 of 24 |
+
+The first try matched 18 of 24. It showed that we said nothing about a second opinion when her age was unclear, so we added that ICMR line and ran the cases again. All 5 danger cases were right both times. In the two that always differ, the app was more careful than we expected: it said "not sure" for a small fibroid with heavy bleeding, and "the reason is not clear" for a paper with two reasons. In the third, it couldn't read the reason clearly. The fixed rules have their own automatic tests, which use no AI.
 
 ## Limits
 
@@ -140,9 +150,9 @@ The papers were computer-made images, not real handwriting. We also tried six re
 **What comes next:**
 
 1. A gynaecologist checks the rules, the wording and the "not sure" cases.
-2. Hindi and Marathi speakers check the advice, and women who cut cane tell us if it makes sense to them.
+2. A Marathi speaker checks the advice, Hindi and Marathi speakers check the hospital page, and women who cut cane tell us if it makes sense to them.
 3. We test the advice on new cases that we did not use to improve it.
-4. The app lists nearby government hospitals where she can ask for a second opinion.
+4. We call every hospital on the Beed list, ask which ones have a gynaecologist, and then add more districts.
 5. We move to a private, paid AI service before any real patient uses it.
 
 ## How to run it
@@ -203,5 +213,6 @@ We built this with help from Claude Code.
 ## Credits
 
 - Pictures are based on [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License). See [the full credits](public/pictures/CREDITS.md).
+- Hospital names and numbers: [Beed district government](https://beed.gov.in/en/public-utility-category/hospitals/), read on 24 December 2026. Road distances are approximate, worked out with OSRM from map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - Marathi speech test clips: [Google FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0).
 - Test voices: Piper. See [the test notes](samples/cases/RESULTS.md) for voice and font licences.
