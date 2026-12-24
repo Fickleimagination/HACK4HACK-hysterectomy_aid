@@ -19,10 +19,15 @@ export function hearButton(id, lang, ...after) {
   const urls = [];
   // Loaded whole and before the tap, because iPhones can't play part of a file saved for offline use.
   // If a clip can't load, it is skipped: the words are still on the screen.
-  const loaded = [id, ...after.filter(name => recorded.includes(name))].map(async (name, i) => {
+  // One at a time, so on 2G the first clip is ready soonest.
+  const loaded = [];
+  [id, ...after.filter(name => recorded.includes(name))].forEach((name, i) => { loaded.push(load(name, i)); });
+
+  async function load(name, i) {
+    await loaded[i - 1];
     const response = await fetch(audioPath(name, lang)).catch(() => null);
     if (response && response.ok) urls[i] = URL.createObjectURL(await response.blob());
-  });
+  }
 
   const node = button('🔊 ' + text('hear', lang), 'plain hear', () => {
     if (playing) playing.pause();

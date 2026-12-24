@@ -1,19 +1,14 @@
 // DRAFT wording in English, Hindi and Marathi. Except where noted, no speaker has checked it, and nobody has yet
 // compared it with the medical sources by eye. Edit the words here only; the screens use the IDs.
 
-// Recorded sentences: content/audio/<language>/<id>.mp3, all in one voice (Sarvam bulbul:v3, "ritu").
-// Hindi waits until a speaker has checked the wording.
-// Checked by Marathi speakers on 24 Dec 2026: the seven questions and both urgent messages.
+// Recorded sentences: content/audio/<language>/<id>.mp3, all in one voice (Sarvam bulbul:v3, "kavitha").
+// Speakers checked the Hindi and Marathi wording of these sentences on 24 Dec 2026.
 // If the words change, make the recording again. Each file has one second of quiet before every sentence.
 // 'buttons' plays after each question: which button means yes, no and not sure. If the colours or
 // signs of those buttons change, it must be recorded again.
-export const AUDIO = {
-  en: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
-    'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon',
-    'buttons'],
-  mr: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
-    'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon']
-};
+const RECORDED = ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
+  'bleeding_after_sex', 'discharge', 'possible_pregnancy', 'go_now', 'see_doctor_soon', 'buttons'];
+export const AUDIO = { en: RECORDED, hi: RECORDED, mr: RECORDED };
 
 export const LANGS = ['en', 'hi', 'mr'];
 

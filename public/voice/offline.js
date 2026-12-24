@@ -11,7 +11,7 @@ async function send(message) {
   worker.postMessage({ page: location.pathname, sounds: [], ...message });
 }
 
-// Recordings are about 150 KB a language, so only the one she picked is saved.
+// Recordings are about 250 KB a language, so only the one she picked is saved.
 export function saveSounds(lang) {
   if (!('serviceWorker' in navigator)) return;
   send({ sounds: (AUDIO[lang] || []).map(id => audioPath(id, lang)) }).catch(() => {});
