@@ -10,12 +10,23 @@ const SENTENCES = {
     pressure_title: 'Is anyone forcing you?',
     pressure_body: 'This is your decision. You can ask for time.',
     photo_title: 'Take a photo of your paper',
-    photo_tip: 'Go close. Fit the whole paper in the photo.',
+    photo_tip: 'Hold the phone close. Fit the whole paper in the photo.',
     can_read_q: 'Is the paper the right way up, and not blurry?',
     try_again: 'That did not work. Please try again.',
     new_photo_q: 'Some things were not clear. Take a new photo?',
     health_worker: 'Please ask a health worker (ASHA or ANM) to read your paper with you.',
     is_right: 'Is this right?'
+  },
+  hi: {
+    pressure_title: 'क्या कोई आप पर ज़बरदस्ती कर रहा है?',
+    pressure_body: 'यह फ़ैसला आपका है। आप समय माँग सकती हैं।',
+    photo_title: 'अपने कागज़ की फ़ोटो लीजिए',
+    photo_tip: 'फ़ोन पास लाइए। पूरा कागज़ फ़ोटो में आना चाहिए।',
+    can_read_q: 'क्या कागज़ सीधा है, और धुँधला नहीं है?',
+    try_again: 'अभी नहीं हो पाया। फिर से कोशिश कीजिए।',
+    new_photo_q: 'कुछ बातें साफ़ नहीं पढ़ी गईं। नई फ़ोटो लें?',
+    health_worker: 'कृपया आशा दीदी या नर्स से अपना कागज़ पढ़वाइए।',
+    is_right: 'क्या यह सही है?'
   }
 };
 
@@ -27,7 +38,6 @@ const VALUES = new Set([
   ...Object.keys(LABELS).map(code => 'v_' + code)
 ]);
 for (let n = 0; n <= 100; n++) VALUES.add('n' + n);
-VALUES.delete('n50'); // Its English recording was not clear. Until it is made again, the phone's own voice reads 50.
 const PIECES = { en: VALUES };
 
 // A language or a clip that is not here uses the phone's own voice.
