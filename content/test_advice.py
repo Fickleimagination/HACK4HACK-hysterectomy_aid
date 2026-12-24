@@ -42,7 +42,8 @@ class Rules(unittest.TestCase):
         case = json.loads(Path("samples/case.json").read_text("utf-8"))
         one = sort([("white_discharge", "white discharge")])
         got = answer(case, one, one)
-        self.assertEqual(got, case["advice"])
+        # The shared sample is older than the "finished having children" line, and changes only if all three agree.
+        self.assertEqual({**got, "sentence_ids": [name for name in got["sentence_ids"] if name != "s_rule_children"]}, case["advice"])
 
     def test_not_to(self):
         for name in ("white_discharge", "cervicitis", "pain", "prolapse_minor"):
@@ -104,6 +105,28 @@ class Rules(unittest.TestCase):
         self.rule("REASON_NOT_TO", "pain")  # age missing: she still hears the rule for her reason
         self.assertNotIn("SECOND_OPINION_UNDER_40", run("pain", age=39, voice={"age": ok(45)})["rule_ids"])
 
+    def test_second_opinion_line_for_every_age(self):
+        doubt = {"value": 35, "status": "unclear", "confirmed": False}
+        for got, wanted in ((run("pain", age=39), "s_rule_age"), (run("pain", age=40), "s_rule_age_if"),
+                            (run("pain", age=62), "s_rule_age_if"), (run("pain"), "s_rule_age_if"),
+                            (run("pain", voice={"age": doubt}), "s_rule_age_if"),
+                            (run("pain", age=39, voice={"age": ok(45)}), "s_rule_age_if")):
+            self.assertEqual([name for name in got["sentence_ids"] if name.startswith("s_rule_age")], [wanted])
+        self.assertNotIn("SECOND_OPINION_UNDER_40", run("pain", age=40)["rule_ids"])
+
+    def test_children_line_for_everyone_but_danger(self):
+        for name in (None, "pain", "fibroid", "prolapse_severe", "other", "fibroid pain"):
+            self.assertEqual(run(name, age=50)["sentence_ids"][-2:], ["s_rule_children", "s_ask_doctor"], name)
+        for got in (run("possible_cancer"), run("pain", signs=["soaking_pads"])):
+            self.assertEqual(got["sentence_ids"], [])
+
+    def test_small_fibroid_with_heavy_bleeding_stays_not_sure(self):
+        failed = [{"name": "tablets", "result": "failed"}]
+        for more in ({}, {"treatments_tried": failed}, {"age": 45}, {"age": 38}):
+            got = run("fibroid", size_cm=3.5, symptoms=["heavy_bleeding"], **more)
+            self.assertEqual(got["rule_ids"][-1], "ICMR_NOT_SURE", more)
+            self.assertIn("s_not_sure", got["sentence_ids"])
+
     def test_reason_doubt(self):
         self.assertEqual(run()["category"], "missing")
         self.assertEqual(run("fibroid pain")["category"], "unclear")
@@ -119,7 +142,7 @@ class Rules(unittest.TestCase):
         fibroid, cyst = sort([("fibroid", "gaath")]), sort([("ovarian_cyst", "gaath")])
         self.assertEqual(answer(case, fibroid, fibroid)["category"], "fibroid")
         got = answer(case, fibroid, cyst)
-        self.assertEqual((got["category"], got["sentence_ids"][0]), ("unclear", "s_reason_unclear"))
+        self.assertEqual((got["category"], got["sentence_ids"][:2]), ("unclear", ["s_rule_age_if", "s_reason_unclear"]))
         # One sort is enough to be careful: danger, and "get this checked".
         self.assertEqual(answer(case, fibroid, sort([("possible_cancer", "gaath")]))["stop"], "see_doctor_soon")
         self.assertEqual(answer(case, fibroid, sort([("white_discharge", "gaath")]))["get_checked"], ["white_discharge"])
@@ -131,7 +154,7 @@ class Rules(unittest.TestCase):
             self.assertNotIn(backup(words)["category"], ("unclear", "missing"), words)
         got = backup("fibroid nahi, kuch aur")  # contains a known word, but is not that phrase
         self.assertEqual((got["category"], got["sentence_ids"]),
-                         ("unclear", ["s_rule_age", "s_reason_not_checked", "s_ask_doctor"]))
+                         ("unclear", ["s_rule_age", "s_reason_not_checked", "s_rule_children", "s_ask_doctor"]))
         self.assertEqual(backup("gaath", sort([("fibroid", "gaath")]))["category"], "unclear")  # one sort is not two
         self.assertEqual(backup("gaath", sort([("possible_cancer", "gaath")]))["stop"], "see_doctor_soon")
         for words in ("cancer ho sakta hai", "कैंसर", "कर्करोग", "postmenopausal bleeding"):

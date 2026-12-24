@@ -345,9 +345,10 @@ def decide(case, texts, found, seen=frozenset(), checked=True, sorts=()):
     advice["rule_ids"] = (["SECOND_OPINION_UNDER_40"] if young else []) + [rule]
     advice["sentence_ids"] = [name for name in (
         "s_get_checked" if checks else None,
-        "s_rule_age" if young else None,
+        "s_rule_age" if young else "s_rule_age_if",  # age missing, in doubt, or 40 and above
         sentence,
         "s_not_sure" if rule == NOT_SURE and category not in ("missing", "unclear") else None,
+        "s_rule_children",  # for everyone; danger has already returned above
         "s_ask_doctor") if name]
     first = ["q_why", "q_other_treatment"] if question == "q_why" else ["q_other_treatment", question]
     advice["question_ids"] = first + ["q_second_opinion"]

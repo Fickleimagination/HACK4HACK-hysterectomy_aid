@@ -12,6 +12,14 @@ export const SENTENCES = {
     'You are under 40. ICMR says a second opinion from a qualified gynaecologist is a must.',
     'आपकी उम्र 40 से कम है। ICMR के अनुसार, किसी दूसरे योग्य स्त्री रोग विशेषज्ञ की राय लेना ज़रूरी है।',
     'तुमचं वय 40 पेक्षा कमी आहे. ICMR नुसार, दुसऱ्या पात्र स्त्रीरोगतज्ज्ञांचं मत घेणं बंधनकारक आहे.'),
+  s_rule_age_if: w(
+    'If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must.',
+    'अगर आपकी उम्र 40 से कम है, या आपके बच्चे कम हैं या नहीं हैं, तो ICMR के अनुसार किसी दूसरे योग्य स्त्री रोग विशेषज्ञ की राय लेना ज़रूरी है।',
+    'तुमचं वय 40 पेक्षा कमी असेल, किंवा तुम्हाला मुलं कमी असतील किंवा नसतील, तर ICMR नुसार दुसऱ्या पात्र स्त्रीरोगतज्ज्ञांचं मत घेणं बंधनकारक आहे.'),
+  s_rule_children: w(
+    'ICMR says this operation should be considered only when you have finished having children.',
+    'ICMR के अनुसार, इस ऑपरेशन के बारे में तभी सोचना चाहिए जब आपका परिवार पूरा हो चुका हो, यानी आपको और बच्चे नहीं चाहिए।',
+    'ICMR नुसार, तुमचं कुटुंब पूर्ण झालं असेल, म्हणजे तुम्हाला आणखी मुलं नको असतील, तेव्हाच या ऑपरेशनचा विचार करावा.'),
   s_rule_discharge: w(
     'ICMR lists white discharge among the reasons for which the womb should not be removed. Ask the doctor what else was found.',
     'ICMR की सूची में सफेद पानी उन वजहों में है जिनके लिए बच्चेदानी नहीं निकालनी चाहिए। डॉक्टर से पूछिए कि और क्या मिला है।',
@@ -67,7 +75,7 @@ export const SENTENCES = {
   s_not_sure: w(
     'This app is not sure how the ICMR rule fits your case. A doctor needs to explain it.',
     'ICMR का नियम आपके मामले में कैसे लागू होता है, यह ऐप पक्का नहीं बता सकता। डॉक्टर को यह समझाना होगा।',
-    'ICMR चा नियम तुमच्या बाबतीत कसा लागू होतो, हे अॅप नक्की सांगू शकत नाही. डॉक्टरांनी ते समजावून सांगायला हवं.'),
+    'ICMR चा नियम तुमच्या बाबतीत कसा लागू होतो, हे ॲप नक्की सांगू शकत नाही. डॉक्टरांनी ते समजावून सांगायला हवं.'),
   s_ask_doctor: w(
     'Ask a doctor these questions.',
     'डॉक्टर से ये सवाल पूछिए।',

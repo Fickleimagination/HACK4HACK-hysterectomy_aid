@@ -8,6 +8,8 @@
   "simple_cyst_up_to_cm": 5,
   "quotes": {
     "s_rule_age": "In women aged less than 40 and/or low parity it is mandatory to have a second opinion from a qualified gynaecologist",
+    "s_rule_age_if": "In women aged less than 40 and/or low parity it is mandatory to have a second opinion from a qualified gynaecologist",
+    "s_rule_children": "Hysterectomy to be considered only when child bearing is completed and it will improve quality of life of woman",
     "s_rule_discharge": "Hysterectomy should not be done for: White discharge per vaginum",
     "s_rule_cervicitis": "Hysterectomy should not be done for: Cervicitis",
     "s_rule_pain": "Hysterectomy should not be done for: Non specific abdominal or pelvic pain",
