@@ -2,9 +2,9 @@
 
 Status: danger check, urgent screen and voice answer are real. Made-up voices only: clips go to Sarvam, and the text goes to Gemini.
 
-Try it alone: `/voice/try.html`. Add `?lang=mr` for Marathi. Add `?mock=1`, `?voice=danger` or `?voice=unclear` for fake answers that use no AI credit.
+Try it alone: `/voice/try.html`. It opens in English; add `?lang=hi` or `?lang=mr`. Add `?mock=1`, `?voice=danger` or `?voice=unclear` for fake answers that use no AI credit.
 
-`POST /api/voice?lang=hi` takes the clip itself as the body, not the case file, to save data on 2G. It returns only the `voice` part.
+`POST /api/voice?lang=mr` takes the clip itself as the body, not the case file, to save data on 2G. It returns only the `voice` part.
 `voice.reason.value` and treatment names are her own words, so they can be in Hindi, Marathi or English.
 
 ## Connecting it
@@ -22,6 +22,6 @@ checkDanger(caseFile, next);  // after the paper read-back
 ```
 
 `next(caseFile)` runs only when there is no danger sign. Otherwise the urgent screen shows and the flow ends there.
-Set `caseFile.lang` to `hi` or `mr` first. Import all three when the page opens, so the danger check still works if the signal drops.
+Set `caseFile.lang` to `en`, `hi` or `mr` first. Anything else shows English. Import all three when the page opens, so the danger check still works if the signal drops.
 
 Wording lives in `public/content/listen.js` and is still a draft.

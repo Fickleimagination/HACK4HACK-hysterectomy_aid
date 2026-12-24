@@ -20,7 +20,11 @@ from fastapi.responses import JSONResponse
 router = APIRouter()
 
 SARVAM_URL = "https://api.sarvam.ai/speech-to-text"
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+# Tried in order. gemini-3.8-flash took 36 seconds or timed out on the free tier (24 Dec 2026).
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+# English picks auto-detect, because someone reading English may still speak Hindi or a mix.
+SPOKEN = {"en": "unknown", "hi": "hi-IN", "mr": "mr-IN"}
 MAX_BYTES = 500_000  # about 20 seconds, even from phones that ignore our low bitrate
 
 DANGER = ["soaking_pads", "hb_below_7", "severe_pain", "cannot_pass_urine",
@@ -103,7 +107,7 @@ def _post(name, url, headers, body, timeout):
 
 def transcribe(audio, mime, lang):
     boundary = uuid.uuid4().hex
-    fields = {"model": "saaras:v4", "mode": "codemix", "language_code": lang + "-IN"}
+    fields = {"model": "saaras:v4", "mode": "codemix", "language_code": SPOKEN[lang]}
     body = b"".join(
         f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode()
         for key, value in fields.items())
@@ -118,7 +122,16 @@ def transcribe(audio, mime, lang):
 
 
 def sort_words(transcript):
-    answer = _post("gemini", GEMINI_URL, {
+    for model in GEMINI_MODELS:
+        try:
+            return _sort_with(model, transcript)
+        except CallFailed as error:
+            failed = error
+    raise failed
+
+
+def _sort_with(model, transcript):
+    answer = _post(model, GEMINI_URL.format(model), {
         "x-goog-api-key": os.environ["GEMINI_API_KEY"],
         "Content-Type": "application/json",
     }, json.dumps({
@@ -129,9 +142,9 @@ def sort_words(transcript):
             "responseJsonSchema": SCHEMA,
             "thinkingConfig": {"thinkingLevel": "low"},
         },
-    }).encode(), 40)
+    }).encode(), 15)
     usage = answer.get("usageMetadata", {})
-    print(json.dumps({"ai": "gemini", "tokens_in": usage.get("promptTokenCount"),
+    print(json.dumps({"ai": model, "tokens_in": usage.get("promptTokenCount"),
                       "tokens_total": usage.get("totalTokenCount")}))
     try:
         parts = answer["candidates"][0]["content"]["parts"]
@@ -205,10 +218,10 @@ def understand(audio, mime, lang):
 
 
 @router.post("/api/voice")
-async def voice(request: Request, lang: str = "hi"):
+async def voice(request: Request, lang: str = "en"):
     """Body: the audio clip itself, because every byte counts on 2G. Returns only the voice part."""
     mime = request.headers.get("content-type", "").split(";")[0].strip()
-    if lang not in ("hi", "mr") or mime not in ("audio/webm", "audio/mp4", "audio/ogg", "audio/wav"):
+    if lang not in SPOKEN or mime not in ("audio/webm", "audio/mp4", "audio/ogg", "audio/wav"):
         return JSONResponse({"error": "bad_request"}, 400)
     if not (os.environ.get("SARVAM_API_KEY") and os.environ.get("GEMINI_API_KEY")):
         return JSONResponse({"error": "not_set_up"}, 503)

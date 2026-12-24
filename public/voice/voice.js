@@ -1,5 +1,5 @@
 import { LABELS } from '../content/listen.js';
-import { button, el, show, text } from './ui.js';
+import { button, el, langOf, show, text } from './ui.js';
 import { checkDanger } from './urgent.js';
 import { record, send } from './recorder.js';
 import { fakeAnswer, isFake } from './fake-answer.js';
@@ -11,7 +11,7 @@ const field = (value, status) => ({ value, status, confirmed: false });
 // Writes caseFile.voice, and adds "discharge" to danger.get_checked if she mentions it.
 // A danger sign goes straight to the urgent screen, and done is not called.
 export function start(caseFile, done) {
-  const lang = caseFile.lang;
+  const lang = langOf(caseFile);
   const fake = isFake();
   let tries = 0;
   caseFile.voice = { danger_signs: [] };
@@ -106,7 +106,7 @@ export function start(caseFile, done) {
   function words(name, value) {
     const label = code => {
       const known = LABELS[String(code).toLowerCase().replace(/ /g, '_')];
-      return known ? known[lang] || known.hi : String(code);
+      return known ? known[lang] : String(code);
     };
     if (name === 'age') return value + ' ' + text('years', lang);
     if (name === 'reason') return label(value);

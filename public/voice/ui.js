@@ -1,4 +1,4 @@
-import { TEXT } from '../content/listen.js';
+import { LANGS, TEXT } from '../content/listen.js';
 
 const CSS = `
 .listen{max-width:480px;margin:0 auto;padding:16px;font:20px/1.5 sans-serif;color:#1a1a1a;text-align:center}
@@ -16,8 +16,13 @@ const CSS = `
 .listen.go_now button.link{color:#fff}
 .listen.see_doctor_soon{background:#ffe2b8}`;
 
+// English unless she has picked another language.
+export function langOf(caseFile) {
+  return LANGS.includes(caseFile.lang) ? caseFile.lang : 'en';
+}
+
 export function text(id, lang) {
-  return (TEXT[id][lang] || TEXT[id].hi);
+  return TEXT[id][lang];
 }
 
 // Makes one element. Words always go in as text, never as HTML.

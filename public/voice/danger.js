@@ -1,5 +1,5 @@
 import { QUESTIONS } from '../content/listen.js';
-import { button, el, show, text } from './ui.js';
+import { button, el, langOf, show, text } from './ui.js';
 import { checkDanger } from './urgent.js';
 
 const MILD = ['discharge', 'possible_pregnancy'];
@@ -7,7 +7,7 @@ const MILD = ['discharge', 'possible_pregnancy'];
 // Seven yes / no / not sure questions. Writes only caseFile.danger.
 // A danger sign goes straight to the urgent screen, and done is not called.
 export function start(caseFile, done) {
-  const lang = caseFile.lang;
+  const lang = langOf(caseFile);
   const answers = [];
   ask();
 
@@ -16,7 +16,7 @@ export function start(caseFile, done) {
     const nodes = [
       el('p', (answers.length + 1) + ' / ' + QUESTIONS.length, { className: 'small' }),
       el('div', question.icon, { className: 'icon' }),
-      el('h1', question[lang] || question.hi),
+      el('h1', question[lang]),
       button('✅ ' + text('yes', lang), '', () => answer('yes')),
       button('❌ ' + text('no', lang), '', () => answer('no')),
       button('❓ ' + text('not_sure', lang), 'plain', () => answer('not_sure'))

@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Try Listen</title>
   </head>
   <body>
-    <!-- Team test page: runs Listen alone and shows what it wrote. Add ?lang=mr for Marathi. -->
+    <!-- Team test page: runs Listen alone and shows what it wrote. English, or add ?lang=hi or ?lang=mr. -->
     <main id="app"></main>
     <script type="module">
       import { start as danger } from './danger.js';
       import { start as voice } from './voice.js';
 
-      const lang = new URLSearchParams(location.search).get('lang') === 'mr' ? 'mr' : 'hi';
+      const lang = new URLSearchParams(location.search).get('lang') || 'en';
       danger({ lang }, caseFile => voice(caseFile, finished => {
         const result = document.createElement('pre');
         result.textContent = JSON.stringify(finished, null, 2);
