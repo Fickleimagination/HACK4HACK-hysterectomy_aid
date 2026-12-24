@@ -91,7 +91,7 @@ export const TEXT = {
   stop: { en: 'Done', hi: 'हो गया', mr: 'झालं' },
   listening: { en: 'Listening…', hi: 'सुन रहे हैं…', mr: 'ऐकत आहोत…' },
   voice_privacy: { en: 'This app is still being tested. Do not say a real patient’s name or details. Your voice goes to outside AI companies.', hi: 'यह अभी जाँच के लिए बना ऐप है। असली मरीज़ की बात या नाम न बोलें। आवाज़ बाहर की AI कंपनियों को जाती है।',
-                   mr: 'हे अॅप सध्या चाचणीसाठी आहे. खऱ्या रुग्णाची माहिती किंवा नाव बोलू नका. आवाज बाहेरच्या AI कंपन्यांकडे जातो.' },
+                   mr: 'हे ॲप सध्या चाचणीसाठी आहे. खऱ्या रुग्णाची माहिती किंवा नाव बोलू नका. आवाज बाहेरच्या AI कंपन्यांकडे जातो.' },
   wait: { en: 'Please wait…', hi: 'रुकिए, समझ रहे हैं…', mr: 'थांबा, समजून घेत आहोत…' },
   no_mic: { en: 'The microphone is not working. Please allow the microphone on your phone.', hi: 'माइक नहीं चल रहा। फ़ोन में माइक की अनुमति दीजिए।', mr: 'माइक चालत नाही. फोनमध्ये माइकची परवानगी द्या.' },
   try_again: { en: 'That did not work. Please try again.', hi: 'अभी नहीं हो पाया। फिर से कोशिश कीजिए।', mr: 'आत्ता झालं नाही. पुन्हा प्रयत्न करा.' },
