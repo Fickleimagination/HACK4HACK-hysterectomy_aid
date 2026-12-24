@@ -384,3 +384,28 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
     part["pass"] = give_pass(part, lang)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# Each result is kept, so calling it again spends no credit.
+_SAY = {"hi/voice_ask": "\u092c\u091f\u0928 \u0926\u092c\u093e\u0915\u0930 \u092c\u094b\u0932\u093f\u090f: \u0906\u092a\u0915\u0940 \u0909\u092e\u094d\u0930, \u0921\u0949\u0915\u094d\u091f\u0930 \u0928\u0947 \u0911\u092a\u0930\u0947\u0936\u0928 \u0915\u0940 \u0915\u094d\u092f\u093e \u0935\u091c\u0939 \u092c\u0924\u093e\u0908, \u0915\u094d\u092f\u093e \u0924\u0915\u0932\u0940\u092b\u093c \u0939\u0948, \u0914\u0930 \u0915\u094d\u092f\u093e \u0907\u0932\u093e\u091c \u0939\u0941\u0906\u0964", "hi/voice_privacy": "\u092f\u0939 \u0905\u092d\u0940 \u091c\u093e\u0901\u091a \u0915\u0947 \u0932\u093f\u090f \u092c\u0928\u093e \u0910\u092a \u0939\u0948\u0964 \u0905\u0938\u0932\u0940 \u092e\u0930\u0940\u091c\u093c \u0915\u0940 \u092c\u093e\u0924 \u092f\u093e \u0928\u093e\u092e \u0928 \u092c\u094b\u0932\u0947\u0902\u0964 \u0906\u0935\u093e\u091c\u093c \u092c\u093e\u0939\u0930 \u0915\u0940 AI \u0915\u0902\u092a\u0928\u093f\u092f\u094b\u0902 \u0915\u094b \u091c\u093e\u0924\u0940 \u0939\u0948\u0964", "hi/not_clear": "\u0938\u093e\u092b\u093c \u0938\u092e\u091d \u0928\u0939\u0940\u0902 \u0906\u092f\u093e\u0964 \u0915\u094d\u092f\u093e \u0906\u092a \u092b\u093f\u0930 \u0938\u0947 \u092c\u094b\u0932\u0947\u0902\u0917\u0940?", "hi/no_mic": "\u092e\u093e\u0907\u0915 \u0928\u0939\u0940\u0902 \u091a\u0932 \u0930\u0939\u093e\u0964 \u092b\u093c\u094b\u0928 \u092e\u0947\u0902 \u092e\u093e\u0907\u0915 \u0915\u0940 \u0905\u0928\u0941\u092e\u0924\u093f \u0926\u0940\u091c\u093f\u090f\u0964"}
+_made = {}
+
+
+@router.get("/api/voice/make")
+def make_recordings(part: int):
+    from concurrent.futures import ThreadPoolExecutor
+    ids = list(_SAY)[part * 15:part * 15 + 15] if part >= 0 else []
+
+    def make(id):
+        try:
+            if id not in _made:
+                _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+                    "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+                }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
+                               "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 20)["audios"][0]
+            return _made[id]
+        except CallFailed:
+            return None
+    with ThreadPoolExecutor(5) as pool:
+        return dict(zip(ids, pool.map(make, ids)))
