@@ -1,7 +1,7 @@
 // Recordings for the paper, safety and microphone screens: content/audio/<language>/screens/<id>.mp3.
 // Same voice as the danger questions.
 import { W } from '../safety/wording.js';
-import { LABELS, TEXT } from './listen.js';
+import { AUDIO, LABELS, TEXT } from './listen.js';
 
 // Whole sentences, with the exact words recorded. If the words in safety/wording.js or TEXT in listen.js differ, the
 // recording is not used, so she never hears something other than what is on the screen.
@@ -59,16 +59,21 @@ const VALUES = new Set([
 for (let n = 0; n <= 100; n++) VALUES.add('n' + n);
 const PIECES = { en: VALUES };
 
+// The helplines after "Is anyone forcing you?". The words are in safety/pressure.js.
+const HELP = [];
+
 // A language or a clip that is not here uses the phone's own voice.
 function isRecorded(id, lang) {
   if (PIECES[lang] && PIECES[lang].has(id)) return true;
   const sentences = SENTENCES[lang] || {};
   const same = name => sentences[name] !== undefined && sentences[name] === (W[name] || TEXT[name])[lang];
+  if (id === 'help') return HELP.includes(lang);
+  if (id === 'buttons') return AUDIO[lang].includes(id); // the button guide the danger questions use
   if (id !== 'pressure' && !W[id] && !TEXT[id]) return false;
   return id === 'pressure' ? same('pressure_title') && same('pressure_body') : same(id);
 }
 
-export const screenAudioPath = (id, lang) => '/content/audio/' + lang + '/screens/' + id + '.mp3';
+export const screenAudioPath = (id, lang) => '/content/audio/' + lang + (id === 'buttons' ? '/' : '/screens/') + id + '.mp3';
 
 // All or nothing: the files for these ids in order, or null if even one has no recording.
 export function screenClips(ids, lang) {
