@@ -3,9 +3,64 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>It works</title>
+    <title>Info</title>
+    <style>
+      body{margin:0;padding-top:56px}
+      #exit{position:fixed;top:8px;right:8px;z-index:10;min-height:44px;padding:8px 16px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;color:#1a1a1a;font:bold 18px sans-serif}
+    </style>
   </head>
   <body>
-    <p>It works</p>
+    <button id="exit" type="button">Exit</button>
+    <main id="app"></main>
+    <script type="module">
+      // FAKE flow: no AI calls and no /api. Read's part is made up; the photo is never read.
+      import { start as danger } from './voice/danger.js';
+      import { start as voice } from './voice/voice.js';
+      import { checkDanger } from './voice/urgent.js';
+      import { chooseLanguage, start as privacy } from './safety/privacy.js';
+      import { start as pressure } from './safety/pressure.js';
+      import { leave } from './safety/exit.js';
+      import { start as photo, readBack, needsHelp, offerNewPhoto, suggestHealthWorker } from './paper/paper.js';
+      import { start as advice } from './paper/sample-advice.js';
+      import { t } from './safety/wording.js';
+
+      const caseFile = { lang: 'en' };
+      const memory = {}; // memory.alone: her privacy answer. Never in the case file, never sent.
+      const exitButton = document.getElementById('exit');
+      exitButton.onclick = () => leave(caseFile, memory);
+
+      chooseLanguage(lang => {
+        caseFile.lang = lang;
+        document.documentElement.lang = lang;
+        exitButton.textContent = t('exit', lang);
+        privacy(lang, alone => {
+          memory.alone = alone;
+          danger(caseFile, afterDanger);
+        });
+      });
+
+      // Pressure screen only if she said she is alone.
+      function afterDanger() {
+        if (memory.alone) pressure(caseFile, () => voice(caseFile, paperStep));
+        else voice(caseFile, paperStep);
+      }
+
+      function paperStep() { takePhoto(false); }
+
+      function takePhoto(again) {
+        photo(caseFile, (cf, info) => {
+          if (info.skipped) return again ? suggestHealthWorker(cf, finish) : finish();
+          checkDanger(cf, () => readBack(cf, () => {
+            if (!needsHelp(cf)) return finish();
+            if (again) return suggestHealthWorker(cf, finish);
+            offerNewPhoto(cf, () => takePhoto(true), () => suggestHealthWorker(cf, finish));
+          }));
+        }, again);
+      }
+
+      function finish() {
+        checkDanger(caseFile, () => advice(caseFile));
+      }
+    </script>
   </body>
 </html>

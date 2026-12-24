@@ -8,7 +8,7 @@ Voice-first web app (Hindi and Marathi) for women sugarcane cutters told to have
 - One FastAPI app in `main.py`, on Vercel. Gemini API and Sarvam. No database. Ask before adding a dependency.
 - Vercel serves `public/` itself. Never mount it in `main.py`. `run_local.py` does that for laptop testing only.
 - `content/` and `samples/` are read only by the server, with paths relative to the main folder. Anything the phone loads goes under `public/`.
-- Free to run. Gemini API free tier, model `gemini-3.8-flash`, reads photos (two separate reads), pulls answers out of speech text and sorts the reason. Sarvam does speech to text on its free signup credit.
+- Free to run. Gemini API free tier, model `gemini-3.5-flash-lite`, with `gemini-3.1-flash-lite` as backup, reads photos (two separate reads), pulls answers out of speech text and sorts the reason. Sarvam does speech to text on its free signup credit.
 - Never link a billing account to the Gemini project, because that moves it to the paid tier.
 - Free-tier limits are shared by the whole project, not per key. If Gemini or Sarvam refuses a call or times out, say "please try again". Never fill in a value. Use `?mock=1` for screen work, to save calls.
 - Log the time and tokens of each AI call.
@@ -70,7 +70,7 @@ If paper and voice disagree on a value, treat it as `unclear`.
 - When two readings disagree or a value is doubtful, return `unclear`. Never guess a value.
 - Check danger before the photo and again after read-back. Danger always comes before any ICMR rule, and nothing read later can make a case less urgent.
 - White discharge always gets "please get this checked" first.
-- Never cut the pressure screen in `public/safety`. It is fixed, works offline, and follows the danger questions for everyone not sent for urgent care: "Is anyone forcing you? This is your decision. You can ask for time", with 181, 112 and 15100. Pressure answers never go in the case file or to the server.
+- Never cut the pressure screen in `public/safety`. It is fixed and works offline. It shows for everyone who says "Yes" to "Are you alone?", right after the danger questions, unless the urgent screen has already ended the flow. "No", "Skip" or any other answer skips it, with no message. The words are: "Is anyone forcing you? This is your decision. You can ask for time", with 181, 112 and 15100. No sound plays until she taps "Tap to hear", and it stops on Continue or Exit. Pressure answers never go in the case file or to the server.
 - Say "do not delay" only for danger signs or possible cancer, never for a reason ICMR lists for surgery.
 - Never write new medical text or say "you're fine", "you don't need surgery" or "the doctor is wrong".
 - Every answer ends with "ask a doctor these questions".
