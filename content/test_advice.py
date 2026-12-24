@@ -161,6 +161,24 @@ class Rules(unittest.TestCase):
             self.assertEqual(backup(words)["stop"], "see_doctor_soon", words)
         self.assertFalse(set(PHRASES) & set(DANGER_REASONS))
 
+    def test_backup_danger_words(self):
+        """With Gemini down. The other half are look-alikes that must not send her to the urgent screen."""
+        def backup(words):
+            return answer({"paper": {"reason": ok(words)}})
+        for words in ("bleeding after sex", "Post-coital bleeding", "PCB", "संबंधानंतर रक्त जातं म्हणून", "शारीरिक संबंध के बाद खून आता है",
+                      "sambandh ke baad khoon aata hai"):
+            self.assertEqual((backup(words)["stop"], backup(words)["category"]), ("see_doctor_soon", "bleeding_after_sex"), words)
+        for words in ("PMB, periods stopped 5 yrs back", "bleeding again after her periods had stopped", "रजोनिवृत्तीनंतर रक्तस्राव",
+                      "माहवारी बंद होने के दो साल बाद फिर खून आया", "पाळी बंद झाल्यानंतर पुन्हा रक्त गेलं", "mahwari band hone ke baad khoon aaya"):
+            self.assertEqual((backup(words)["stop"], backup(words)["category"]), ("see_doctor_soon", "bleeding_after_menopause"), words)
+        for words in ("माहवारी बंद ही नहीं होती, फिर फिर खून आता है", "पाळी बंद होत नाही, पुन्हा पुन्हा रक्त जातं", "periods haven't stopped, bleeding again and again",
+                      "mahwari band nahi hoti, phir khoon aata hai", "pain after sex", "heavy bleeding after delivery", "पाळीत खूप रक्त जातं", "fibroid"):
+            self.assertIsNone(backup(words)["stop"], words)
+
+    def test_discharge_words(self):
+        for words in ("safed pani ki wajah se", "अंगावरून पांढरं जातं", "pandhra pani jata"):
+            self.assertEqual(answer({"paper": {"reason": ok(words)}})["get_checked"], ["white_discharge"], words)
+
     def test_danger_first(self):
         for got, stop in ((run("fibroid", size_cm=3, hb=6.9), "go_now"),
                           (run("fibroid", signs=["bleeding_after_sex"]), "see_doctor_soon"),
