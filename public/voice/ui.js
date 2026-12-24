@@ -42,6 +42,8 @@ body{background:#0d5257;padding-top:0}
 .listen.see_doctor_soon{background:#ffd48a}
 .listen.see_doctor_soon .small{color:#12312f}
 .listen.see_doctor_soon button.hear{background:#fff}
+.listen.go_now button.link,.listen.see_doctor_soon button.link{min-height:56px;padding:8px 14px;border:4px solid #f6a821;border-radius:20px}
+.listen.see_doctor_soon button.link{background:#fff}
 .listen .pulse{transform-origin:160px 92px;animation:pulse 1.4s ease-in-out infinite}
 .listen .turning{transform-origin:160px 104px;animation:turning 1.2s steps(8) infinite}
 @keyframes pulse{50%{transform:scale(.72)}}
