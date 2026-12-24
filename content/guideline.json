@@ -1,0 +1,11 @@
+{
+  "source": "Ministry of Health and Family Welfare, Guidelines to Prevent Unnecessary Hysterectomies. Page numbers are PDF pages.",
+  "checks": {
+    "reason": {"page": 15, "quote": "All cases where no indication for doing the procedure is mentioned in the records"},
+    "fit": {"page": 40, "quote": "Is the indication for hysterectomy matching with the signs and symptoms of the actual disease"},
+    "treatments_tried": {"page": 15, "quote": "All cases where no records of treatment prior to hysterectomy (in papers or in history) are available"},
+    "age": {"page": 40, "quote": "Is the patient really eligible for hysterectomy – age group, cause, menstrual symptoms"},
+    "size": {"page": 42, "quote": "Uterine fibroids - depends on site, size and symptom"},
+    "degree": {"page": 31, "quote": "1st and 2nd degree - Pelvic floor exercises"}
+  }
+}

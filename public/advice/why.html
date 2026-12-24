@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Why this answer?</title>
+    <style>
+      body{max-width:760px;margin:0 auto;padding:20px 16px 60px;font:17px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;color:#12312f}
+      h1{font-size:28px;margin:0 0 4px}
+      form,.step{border:1px solid #bcd0ce;border-radius:12px;padding:14px;margin:14px 0}
+      .step h2{font-size:17px;margin:0 0 6px;color:#0d5257}
+      .step p{margin:4px 0}
+      label{display:inline-block;margin:0 12px 10px 0}
+      input,select{font:inherit;padding:8px;border:1px solid #6d8583;border-radius:8px;max-width:100%;box-sizing:border-box}
+      #reason{width:100%}
+      input[type=number]{width:90px}
+      button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid #0d5257;border-radius:10px;background:#0d5257;color:#fff;cursor:pointer}
+      button.example{background:#fff;color:#0d5257;font-weight:400;margin:0 6px 8px 0;border-width:1px}
+      .ai{border-left:6px solid #f6a821}.code{border-left:6px solid #0d5257}.stop{background:#ffd48a}
+      .small{font-size:15px;color:#48605e}
+      blockquote{margin:6px 0;padding-left:12px;border-left:3px solid #bcd0ce}
+    </style>
+  </head>
+  <body>
+    <h1>Why this answer?</h1>
+    <p>Follow one made-up case from her words to the ICMR rule. Yellow steps are AI. Green steps are fixed code.</p>
+    <p class="small">Made-up details only. What you type is sent to Google’s free AI service. This app does not save it.</p>
+    <form id="form">
+      <div id="examples"></div>
+      <label style="display:block">Reason for the operation, in English, Hindi or Marathi<input id="reason" maxlength="300" required></label>
+      <label>Age <input id="age" type="number" min="15" max="100"></label>
+      <label>Size, cm <input id="cm" type="number" min="0.5" max="40" step="0.1"></label>
+      <label>Size, weeks <input id="weeks" type="number" min="4" max="40"></label>
+      <label>Symptoms <select id="symptoms"><option value="">not mentioned</option><option value="none">none</option><option>heavy_bleeding</option><option>pain</option></select></label>
+      <label>Treatment that did not help <input id="treatment" maxlength="80" placeholder="tablets"></label>
+      <div><button>Show the steps</button></div>
+    </form>
+    <div id="steps" aria-live="polite"></div>
+    <script type="module">
+      import { FACTS, QUESTIONS, SENTENCES, STEPS } from './sentences.js';
+      import { makePlan } from './plan.js';
+      const EXAMPLES = [
+        { reason: 'WD++ since 3 months', age: 34 },
+        { reason: 'बच्चेदानी में गांठ है', age: 45, cm: 4 },
+        { reason: 'पाळीत खूप रक्त जातं', age: 42, treatment: 'गोळ्या', symptoms: 'heavy_bleeding' },
+        { reason: 'डॉक्टर बोले कैंसर हो सकता है', age: 38 },
+        { reason: 'डॉक्टर ने कहा निकालना पड़ेगा', age: 36 }
+      ];
+      const $ = id => document.getElementById(id);
+      const add = (parent, tag, words) => { const node = document.createElement(tag); node.textContent = words; parent.append(node); return node; };
+      const read = value => ({ value, status: 'read', confirmed: true });
+      const missing = { value: null, status: 'missing', confirmed: false };
+      const number = id => $(id).value ? read(Number($(id).value)) : missing;
+
+      EXAMPLES.forEach(example => {
+        const node = add($('examples'), 'button', example.reason);
+        node.type = 'button';
+        node.className = 'example';
+        node.onclick = () => ['reason', 'age', 'cm', 'weeks', 'symptoms', 'treatment'].forEach(id => { $(id).value = example[id] || ''; });
+      });
+
+      function step(title, kind, lines) {
+        const box = add($('steps'), 'div', '');
+        box.className = 'step ' + kind;
+        add(box, 'h2', title);
+        lines.forEach(words => add(box, 'p', words));
+        return box;
+      }
+
+      $('form').onsubmit = async event => {
+        event.preventDefault();
+        const go = event.submitter || document.querySelector('form div button:not(.example)');
+        go.disabled = true;
+        $('steps').replaceChildren();
+        add($('steps'), 'p', 'Please wait…');
+        const symptoms = $('symptoms').value;
+        const paper = {
+          reason: read($('reason').value), age: number('age'), size_cm: number('cm'), size_weeks: number('weeks'),
+          symptoms: symptoms ? read(symptoms === 'none' ? [] : [symptoms]) : missing,
+          treatments_tried: $('treatment').value ? read([{ name: $('treatment').value, result: 'failed' }]) : missing, danger_signs: []
+        };
+        try {
+          const response = await fetch('/api/advice?explain=1', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: 'en', paper })
+          });
+          if (!response.ok) throw new Error(response.status);
+          const result = await response.json();
+          $('steps').replaceChildren();
+          draw(paper, result);
+        } catch (error) {
+          $('steps').replaceChildren();
+          add($('steps'), 'p', 'That did not work. Please try again.');
+        } finally {
+          go.disabled = false;
+        }
+      };
+
+      function draw(paper, { explain, score, ...advice }) {
+        step('1. Her words', '', ['“' + paper.reason.value + '”']);
+        explain.sorts.forEach((sort, i) => step('2. AI sort ' + (i + 1) + ' of 2, done separately', 'ai', [
+          sort.paper.length ? sort.paper.map(([category, words]) => category + ', because of “' + words + '”').join('; ') : 'No reason found',
+          sort.model + ' · ' + (sort.ms / 1000).toFixed(1) + ' seconds · ' + sort.tokens + ' tokens'
+        ]));
+        const agreed = explain.agreed.paper.join(', ');
+        step('3. Do both sorts agree, using her own words?', 'code', [explain.two_sorts
+          ? (agreed ? 'Yes: ' + agreed : 'No single answer. The app does not guess.')
+          : 'The AI did not answer twice. ' + (agreed ? 'Her exact words are on our fixed list: ' + agreed : 'Her words are not on our fixed list, so the app does not guess.')]);
+        if (advice.stop) {
+          step('4. Danger sign: stop', 'code stop', [advice.stop + (advice.category ? ', because of ' + advice.category : ''), 'She sees the urgent screen. No ICMR rule and no score is shown.']);
+          return;
+        }
+        const rule = step('4. Which ICMR rule fits?', 'code', [advice.rule_ids.join(', ')]);
+        Object.values(explain.quotes).forEach(quote => add(rule, 'blockquote', quote));
+        const link = add(rule, 'a', explain.source);
+        link.href = advice.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'small';
+        const said = step('5. What she hears', 'code', advice.sentence_ids.map(id =>
+          SENTENCES[id].en + (id === 's_get_checked' ? ' ' + advice.get_checked.join(', ').replace(/_/g, ' ') : '')));
+        const list = add(said, 'ol', '');
+        advice.question_ids.forEach(id => add(list, 'li', QUESTIONS[id].en));
+        explain.sorts.forEach((sort, i) => {
+          const fit = sort.fit || {};
+          step('6. AI judge ' + (i + 1) + ' of 2, in the same call as its sort', 'ai', [
+            'Treatments: ' + ((sort.treatments || []).map(one => one.name + ' = ' + String(one.kind).replace(/_/g, ' ')).join('; ') || 'none given'),
+            'Does the reason fit her problems? ' + (fit.answer || 'no answer') + (fit.words ? ', because of “' + fit.words + '” and ' + String(fit.problem).replace(/_/g, ' ') : '')
+          ]);
+        });
+        const count = step('7. The score, counted by fixed code', 'code', [score
+          ? score.clear + ' of ' + score.total + ' points are clear. It says how clear her case is, never if she needs the operation.'
+          : 'No score, because the AI did not answer twice. The app does not make one up.']);
+        if (score) score.checks.forEach(check => {
+          const line = explain.guideline.checks[check.id];
+          add(count, 'p', (check.clear ? '✅ ' : '❓ ') + FACTS[check.id].en + (score.judged.includes(check.id) ? ' (judged by AI, checked by code)' : ' (fixed code)'));
+          // Cyst size is an ICMR limit; the ministry's guideline does not give one.
+          add(count, 'blockquote', check.id === 'size' && advice.category !== 'fibroid'
+            ? explain.quotes.s_rule_cyst + ' (ICMR)' : line.quote + ' (page ' + line.page + ')');
+        });
+        add(count, 'p', explain.guideline.source).className = 'small';
+        const plan = makePlan(advice, score);
+        const next = step('8. What does she do next?', 'code', ['Fixed rules pick these steps. The score cannot change the urgency or the ICMR rule.']);
+        const todo = add(next, 'ol', '');
+        plan.steps.forEach(one => add(todo, 'li', STEPS[one.id].en + ' ' + (one.id === 'p_check'
+          ? advice.get_checked.join(', ').replace(/_/g, ' ') : (one.facts || []).map(name => FACTS[name].en).join(', '))));
+      }
+    </script>
+  </body>
+</html>
