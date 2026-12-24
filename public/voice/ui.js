@@ -65,9 +65,12 @@ export function el(tag, words, props) {
   const node = Object.assign(document.createElement(tag), props);
   if (!words) return node;
   if (node.className === 'icon' && PICTURES[words]) {
-    // If the picture can't load, the space stays plain and the words below still say everything.
-    const picture = Object.assign(document.createElement('img'), { alt: '', src: PICTURES[words] });
-    picture.onerror = () => picture.remove();
+    // A laptop gets the large file, "-large". Its path is built here, so sw.js doesn't make a phone save it.
+    // If that can't load, use the small one. If that fails too, the words below still say everything.
+    const small = PICTURES[words];
+    const large = small.replace('.webp', '-large.webp');
+    const picture = Object.assign(document.createElement('img'), { alt: '', src: innerWidth < 800 ? small : large });
+    picture.onerror = () => { if (picture.src.endsWith(large)) picture.src = small; else picture.remove(); };
     node.append(picture);
     return node;
   }
