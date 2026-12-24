@@ -7,9 +7,11 @@
     <style>
       body{margin:0;padding-top:56px}
       #exit{position:fixed;top:8px;right:8px;z-index:10;min-height:44px;padding:8px 16px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;color:#1a1a1a;font:bold 18px sans-serif}
+      #again{position:fixed;top:8px;left:8px;z-index:10;box-sizing:border-box;min-height:44px;padding:6px 10px;border:1px solid #777;border-radius:10px;background:#f4f4f4;color:#333;font:14px/1.2 sans-serif}
     </style>
   </head>
   <body>
+    <button id="again" type="button">Start again</button>
     <button id="exit" type="button">Exit</button>
     <main id="app"></main>
     <script type="module">
@@ -19,7 +21,7 @@
       import { checkDanger } from './voice/urgent.js';
       import { chooseLanguage, start as privacy } from './safety/privacy.js';
       import { start as pressure } from './safety/pressure.js';
-      import { leave } from './safety/exit.js';
+      import { leave, restart } from './safety/exit.js';
       import { start as photo, readBack, needsHelp, offerNewPhoto, suggestHealthWorker } from './paper/paper.js';
       import { start as advice } from './paper/sample-advice.js';
       import { t } from './safety/wording.js';
@@ -28,11 +30,19 @@
       const memory = {}; // memory.alone: her privacy answer. Never in the case file, never sent.
       const exitButton = document.getElementById('exit');
       exitButton.onclick = () => leave(caseFile, memory);
+      const againButton = document.getElementById('again');
+      againButton.onclick = () => restart(caseFile, memory);
+      // Start again takes the room Exit leaves, and wraps to two lines rather than overlap it.
+      const fit = () => { againButton.style.maxWidth = Math.max(80, innerWidth - exitButton.offsetWidth - 28) + 'px'; };
+      addEventListener('resize', fit);
+      fit();
 
       chooseLanguage(lang => {
         caseFile.lang = lang;
         document.documentElement.lang = lang;
         exitButton.textContent = t('exit', lang);
+        againButton.textContent = t('start_again', lang);
+        fit();
         privacy(lang, alone => {
           memory.alone = alone;
           danger(caseFile, afterDanger);

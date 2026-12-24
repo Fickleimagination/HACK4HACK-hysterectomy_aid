@@ -3,6 +3,7 @@
 const w = (en, hi, mr) => ({ en, hi, mr });
 
 export const W = {
+  start_again: w('Start again', 'फिर से शुरू करें', 'पुन्हा सुरू करा'),
   exit: w('Exit', 'बाहर निकलें', 'बाहेर पडा'),
   choose_language: w('Choose your language', 'अपनी भाषा चुनिए', 'तुमची भाषा निवडा'),
 
