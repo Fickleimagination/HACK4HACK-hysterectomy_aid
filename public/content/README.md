@@ -1,3 +1,3 @@
-# Public content
+# Public content (owner: Listen)
 
-Placeholder. Owner: Listen. Danger questions, checked sentences and audio that the phone loads.
+`listen.js`: danger questions, sign names and screen words in Hindi and Marathi. DRAFT, not yet checked by a speaker or against the medical sources. Audio comes later.

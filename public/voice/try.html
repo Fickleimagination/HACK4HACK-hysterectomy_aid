@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try Listen</title>
+  </head>
+  <body>
+    <!-- Team test page: runs Listen alone and shows what it wrote. Add ?lang=mr for Marathi. -->
+    <main id="app"></main>
+    <script type="module">
+      import { start as danger } from './danger.js';
+      import { start as voice } from './voice.js';
+
+      const lang = new URLSearchParams(location.search).get('lang') === 'mr' ? 'mr' : 'hi';
+      danger({ lang }, caseFile => voice(caseFile, finished => {
+        const result = document.createElement('pre');
+        result.textContent = JSON.stringify(finished, null, 2);
+        document.getElementById('app').replaceChildren(result);
+      }));
+    </script>
+  </body>
+</html>
