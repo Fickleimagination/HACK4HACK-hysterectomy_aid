@@ -40,7 +40,7 @@ export const QUESTIONS = [
   { code: 'discharge', icon: '💧',
     en: 'Do you have more white discharge than usual, or does it smell bad?',
     hi: 'क्या सफेद पानी पहले से ज़्यादा आ रहा है, या उसमें बदबू है?',
-    mr: 'अंगावरून पांढरं पाणी नेहमीपेक्षा जास्त जातं का, किंवा त्याला घाण वास येतो का?' },
+    mr: 'मासिक पाळीच्या जागेतून पांढरं पाणी नेहमीपेक्षा जास्त जातं का, किंवा त्याला घाण वास येतो का?' },
   { code: 'possible_pregnancy', icon: '🤰',
     en: 'Could you be pregnant?',
     hi: 'क्या आप गर्भवती हो सकती हैं?',

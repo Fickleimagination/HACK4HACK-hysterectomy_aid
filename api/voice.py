@@ -247,3 +247,15 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes one fixed Marathi recording, then this is removed.
+@router.get("/api/voice/say")
+def say():
+    try:
+        return _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+            "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+        }, json.dumps({"text": 'मासिक पाळीच्या जागेतून पांढरं पाणी नेहमीपेक्षा जास्त जातं का, किंवा त्याला घाण वास येतो का?', "language_code": "mr-IN", "model": "bulbul:v3",
+                       "speaker": "ritu", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
+    except CallFailed as error:
+        return JSONResponse({"error": "try_again", "at": str(error)}, 502)
