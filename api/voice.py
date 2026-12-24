@@ -207,18 +207,19 @@ def check(found, transcript):
 
 
 def understand(audio, mime, lang):
+    """Returns the voice part, and the text it came from."""
     transcript = transcribe(audio, mime, lang)
     if not transcript:
         return {**{name: _field(None, "unclear") for name in
-                   ("age", "reason", "symptoms", "treatments_tried")}, "danger_signs": []}
+                   ("age", "reason", "symptoms", "treatments_tried")}, "danger_signs": []}, transcript
     try:
-        return check(sort_words(transcript), transcript)
+        return check(sort_words(transcript), transcript), transcript
     except (KeyError, TypeError, AttributeError) as error:
         raise CallFailed("gemini unusable answer") from error
 
 
 @router.post("/api/voice")
-async def voice(request: Request, lang: str = "en"):
+async def voice(request: Request, lang: str = "en", show_text: bool = False):
     """Body: the audio clip itself, because every byte counts on 2G. Returns only the voice part."""
     mime = request.headers.get("content-type", "").split(";")[0].strip()
     if lang not in SPOKEN or mime not in ("audio/webm", "audio/mp4", "audio/ogg", "audio/wav"):
@@ -233,6 +234,8 @@ async def voice(request: Request, lang: str = "en"):
     if not audio:
         return JSONResponse({"error": "bad_request"}, 400)
     try:
-        return await run_in_threadpool(understand, audio, mime, lang)
+        part, transcript = await run_in_threadpool(understand, audio, mime, lang)
     except CallFailed as error:
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
+    # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
+    return {**part, "text": transcript} if show_text else part
