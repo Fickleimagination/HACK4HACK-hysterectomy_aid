@@ -1,77 +1,36 @@
-# CLAUDE.md
+# Project
 
-A woman told to have her womb removed photographs her medical paper or describes it aloud. In Hindi or Marathi, she hears what it says, what the ICMR rule says, and three questions to ask a doctor. It must work on 2G and a cheap phone.
+Voice-first web app (Hindi and Marathi) for women sugarcane cutters told to have a hysterectomy. It says what her paper says, what the ICMR rule says, and three questions to ask a doctor. It never tells her whether to have surgery. It must work on 2G and a cheap phone.
 
-## Stack
+# Stack
 
-- Plain HTML and JavaScript in `public/`. No framework, no build step, no `package.json`.
-- One FastAPI app, `api.main:app`, for the `/api/...` routes, hosted on Vercel.
-- Vercel serves `public/` itself. Never mount it in FastAPI. `public/paper/x.js` is served at `/paper/x.js`.
-- `content/` and `samples/` are not served to the phone. Only server code can read them, with paths relative to the repo root. Anything the phone loads goes under `public/`: the danger questions, checked sentences and audio live in `public/voice/`.
-- Claude API: reads photos (two separate reads), pulls answers out of speech text, sorts the reason. Start with Claude Opus 5.6 (`claude-opus-5-6`) for photos.
-- Sarvam: speech to text.
-- No database. Nothing about her is saved.
-- Log the time and tokens of each AI call, never her photo, voice or values.
+- Plain HTML/JS in `public/`. No framework, no build step, no `package.json`.
+- One FastAPI app in `main.py`, on Vercel. Claude API and Sarvam. No database. Ask before adding a dependency.
+- Vercel serves `public/` itself. Never mount it in `main.py`. `run_local.py` does that for laptop testing only.
+- `content/` and `samples/` are read only by the server, with paths relative to the main folder. Anything the phone loads goes under `public/`.
+- Start with Claude Opus 5.6 (`claude-opus-5-6`) for photos. Log the time and tokens of each AI call.
+- Keys: `ANTHROPIC_API_KEY` and `SARVAM_API_KEY`, set in Vercel and in a local `.env.local`. Read them on the server only.
 
-## Keys
+# Owners
 
-Two environment variables, set in Vercel and in a local `.env` that is never committed:
-
-- `ANTHROPIC_API_KEY`
-- `SARVAM_API_KEY`
-
-Read them on the server only. Never put a key in code, in `public/`, in a log or in chat.
-
-## Folder owners
-
-Change only your own folders. Ask the owner before touching theirs.
-
-| Path | Holds | Owner |
+| | Person | Folders and files |
 |---|---|---|
-| `public/paper/`, `api/paper.py` | Camera, read-back, double reading | Person 1 (Read) |
-| `public/voice/`, `api/voice.py` | Privacy, danger questions and check, urgent screen, "your decision" screen, recording, playback, checked sentences and their audio | Person 2 (Listen) |
-| `public/advice/`, `api/advice.py` | Answer, questions, hospitals | Person 3 (Guide) |
-| `content/` | `rules.json`, `hospitals.json` (server only) | Person 3 (Guide) |
-| `samples/` | Example cases, made-up papers, clips, messy reasons | All |
-| `public/index.html`, `api/main.py` | Thin shell that joins the features | Built together, then Person 1 |
+| 1 Read | Likhith | `public/paper`, `public/safety` (privacy, exit, pressure), `api/paper.py`, `main.py`, `public/index.html` |
+| 2 Listen | Bhavyaa | `public/voice`, `public/content` (danger questions, sentences, audio), `api/voice.py` |
+| 3 Guide | Manya | `public/advice`, `content` (ICMR rules, hospitals), `api/advice.py`, `README.md` |
 
-## Data format: the case file
+Only edit the folders of the person you are helping.
 
-All three features share one case file. It lives in the phone's memory, travels with each request, and disappears on exit.
+# How parts connect
 
-```json
-{
-  "lang": "hi",
-  "danger": { "done": true, "signs": [], "get_checked": [] },
-  "paper": {
-    "age":              { "value": 34, "unit": "years", "status": "read", "confirmed": true },
-    "reason":           { "value": "white discharge", "status": "read", "confirmed": true },
-    "symptoms":         { "value": ["white_discharge"], "status": "read", "confirmed": true },
-    "treatments_tried": { "value": null, "status": "missing", "confirmed": false },
-    "size_cm":          { "value": null, "status": "unclear", "confirmed": false },
-    "size_weeks":       { "value": null, "status": "missing", "confirmed": false },
-    "hb":               { "value": 9.5, "unit": "g/dL", "status": "read", "confirmed": true },
-    "hospital":         { "value": null, "status": "missing", "confirmed": false },
-    "danger_signs": []
-  },
-  "voice": {
-    "age":              { "value": null, "status": "missing", "confirmed": false },
-    "reason":           { "value": null, "status": "missing", "confirmed": false },
-    "symptoms":         { "value": null, "status": "missing", "confirmed": false },
-    "treatments_tried": { "value": null, "status": "missing", "confirmed": false },
-    "danger_signs": []
-  },
-  "advice": {
-    "stop": null,
-    "get_checked": ["white_discharge"],
-    "category": "white_discharge",
-    "rule_ids": ["SECOND_OPINION_UNDER_40", "ICMR_REASON_NOT_TO"],
-    "sentence_ids": ["s_get_checked", "s_rule_age", "s_rule_discharge", "s_ask_doctor"],
-    "question_ids": ["q_other_treatment", "q_what_test", "q_second_opinion"],
-    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedhysterectomyforbenigngynaecologicalconditions.pdf"
-  }
-}
-```
+- Shared case file format: `samples/case.json`. Read it first. Never change it unless all three have agreed.
+- It lives in the phone's memory, travels with each request, and disappears on exit.
+- Each screen exports `start(caseFile, done)` and calls `done(caseFile)`.
+- Each route (`/api/paper`, `/api/voice`, `/api/advice`) takes the case file and returns only its own part.
+- `?mock=1` loads the sample case.
+- Code passes sentence and question IDs, never new sentences.
+
+# Case file rules
 
 Each feature writes only its own part: Listen writes `danger` and `voice`, Read writes `paper`, Guide writes `advice`.
 
@@ -102,26 +61,27 @@ Read adds `hb_below_7` if EITHER of its two readings is below 7, even when the H
 
 If paper and voice disagree on a value, treat it as `unclear`.
 
-### How the features plug together
-
-- Every screen exports `start(caseFile, done)` and calls `done(caseFile)` when finished.
-- Every route (`/api/paper`, `/api/voice`, `/api/advice`) takes the case file and returns only its own part.
-- `?mock=1` loads a sample case, so each feature runs alone.
-- Pass sentence and question IDs, never free text. Only checked text and audio sit behind an ID.
-- Nobody changes this format alone. All three agree first.
-
-## Safety rules
+# Safety rules
 
 - AI reads and sorts. Fixed code decides urgency and which ICMR rule applies.
-- When two readings disagree or a value is doubtful, return `unclear`. Never guess.
-- A danger sign always wins. Nothing read later can make a case less urgent.
-- Never cut the "your decision" screen. It is fixed, works offline, and follows the danger questions for everyone not sent for urgent care: "Is anyone forcing you? This is your decision. You can ask for time", with 181, 112 and 15100. It takes no answer and adds nothing to the case file.
+- When two readings disagree or a value is doubtful, return `unclear`. Never guess a value.
+- Check danger before the photo and again after read-back. Danger always comes before any ICMR rule, and nothing read later can make a case less urgent.
+- White discharge always gets "please get this checked" first.
+- Never cut the pressure screen in `public/safety`. It is fixed, works offline, and follows the danger questions for everyone not sent for urgent care: "Is anyone forcing you? This is your decision. You can ask for time", with 181, 112 and 15100. Pressure answers never go in the case file or to the server.
 - Say "do not delay" only for danger signs or possible cancer, never for a reason ICMR lists for surgery.
-- Never say "you're fine", "you don't need surgery" or "the doctor is wrong".
+- Never write new medical text or say "you're fine", "you don't need surgery" or "the doctor is wrong".
 - Every answer ends with "ask a doctor these questions".
 - No sound plays before she answers the privacy question. One tap leaves and clears the case.
+- Never store or log photos, audio or answers.
+- Never put API keys in `public/` or in git.
 - Made-up papers only. Never real patient papers, Aadhaar, bank details or OTPs.
 
-## Size limits
+# Size limits
 
 First page under 50 KB. Photos start at about 40 KB; also test 80 and 120 KB. Voice clips under 20 seconds.
+
+# Current status
+
+Live link:
+Working:
+Broken:

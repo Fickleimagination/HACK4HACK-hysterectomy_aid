@@ -1,0 +1,31 @@
+{
+  "lang": "hi",
+  "danger": { "done": true, "signs": [], "get_checked": [] },
+  "paper": {
+    "age":              { "value": 34, "unit": "years", "status": "read", "confirmed": true },
+    "reason":           { "value": "white discharge", "status": "read", "confirmed": true },
+    "symptoms":         { "value": ["white_discharge"], "status": "read", "confirmed": true },
+    "treatments_tried": { "value": null, "status": "missing", "confirmed": false },
+    "size_cm":          { "value": null, "status": "unclear", "confirmed": false },
+    "size_weeks":       { "value": null, "status": "missing", "confirmed": false },
+    "hb":               { "value": 9.5, "unit": "g/dL", "status": "read", "confirmed": true },
+    "hospital":         { "value": null, "status": "missing", "confirmed": false },
+    "danger_signs": []
+  },
+  "voice": {
+    "age":              { "value": null, "status": "missing", "confirmed": false },
+    "reason":           { "value": null, "status": "missing", "confirmed": false },
+    "symptoms":         { "value": null, "status": "missing", "confirmed": false },
+    "treatments_tried": { "value": null, "status": "missing", "confirmed": false },
+    "danger_signs": []
+  },
+  "advice": {
+    "stop": null,
+    "get_checked": ["white_discharge"],
+    "category": "white_discharge",
+    "rule_ids": ["SECOND_OPINION_UNDER_40", "ICMR_REASON_NOT_TO"],
+    "sentence_ids": ["s_get_checked", "s_rule_age", "s_rule_discharge", "s_ask_doctor"],
+    "question_ids": ["q_other_treatment", "q_what_test", "q_second_opinion"],
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedhysterectomyforbenigngynaecologicalconditions.pdf"
+  }
+}
