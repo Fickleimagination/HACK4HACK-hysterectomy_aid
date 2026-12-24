@@ -43,9 +43,14 @@ make out or that contradicts itself, "missing" if she did not mention it.
   Two possible ages, such as "35-36", is "unclear".
 - reason: why the doctor said to operate, as the shortest exact quote that names it.
   A symptom she has is not the reason unless she links it to the doctor's advice.
-- symptoms: problems she has now. "read" with an empty list only if she clearly said she has none.
+  The operation itself, such as "remove the womb", is never the reason. If the doctor gave no
+  reason, or she did not say it, the status is "missing".
+- symptoms: problems she has now.
 - treatments_tried: treatment she already had for this. "words" names the treatment. result is
-  "failed", "helped" or "unknown". "read" with an empty list only if she clearly said none.
+  "failed", "helped" or "unknown".
+- symptoms and treatments_tried, when she has none: "read" with an empty list only if she clearly
+  said none, with "none_words" quoting where she said it. "I have no problems" says nothing about
+  treatment. If she did not talk about it, the status is "missing". Otherwise "none_words" is "".
 - danger_signs: list each one she says she has, and one that her words probably mean.
   Leave out what she says she does not have.
   soaking_pads: soaks a pad or cloth about every hour, or blood is pouring out without stopping
@@ -75,8 +80,9 @@ SCHEMA = {
     "properties": {
         "age": _status_and(years={"type": ["integer", "null"]}, words=_WORDS),
         "reason": _status_and(words=_WORDS),
-        "symptoms": _status_and(items=_list_of(code={"type": "string", "enum": SYMPTOMS}, words=_WORDS)),
-        "treatments_tried": _status_and(items=_list_of(
+        "symptoms": _status_and(none_words=_WORDS, items=_list_of(
+            code={"type": "string", "enum": SYMPTOMS}, words=_WORDS)),
+        "treatments_tried": _status_and(none_words=_WORDS, items=_list_of(
             words=_WORDS, result={"type": "string", "enum": ["failed", "helped", "unknown"]})),
         "danger_signs": {"type": "array", "items": {"type": "string", "enum": DANGER}},
     },
@@ -163,6 +169,34 @@ def _plain(words):
     return " ".join(re.sub(r"[^\w\s\u0900-\u097f]|[\u0964\u0965]", " ", words).split())
 
 
+def _word_set(words):
+    return frozenset(_plain(words).split())
+
+
+# Words that say "none". An empty list needs one of these in her own words.
+_NO = _word_set("no not none nothing never without haven hasn hadn didn don doesn isn aren cannot "
+                "नहीं नही नहिं ना न बिना कभी नाही नाहीत नाहीये नको नव्हता नव्हती नव्हते नव्हतं विना शिवाय nahi nahin nahee naahi")
+# Naming the operation is not a reason for it. These begin a word, so "काढ" also covers "काढा".
+_OPERATION = tuple(_plain(word) for word in (
+    "remov", "operat", "surger", "hysterectom", "take", "taking", "काढ", "निकाल", "हटा", "ऑपरेशन", "आपरेशन",
+    "ऑपरेट", "सर्जरी", "शस्त्रक्रिया"))
+_WOMB = tuple(_plain(word) for word in (
+    "womb", "uterus", "गर्भाशय", "गर्भपिशवी", "बच्चेदानी", "बच्चादानी", "पिशवी"))
+_FILLER = _word_set("a an the my your her it its i you she he of to for in and that this is be do get have has had must "
+                    "should need needs needed will would out done doctor doctors said says told "
+                    "डॉक्टर डॉक्टरांनी डॉक्टरने ने को का की के से है हैं हो होगा होगी था कहा बोले बताया कि करो करना करनी करने "
+                    "करवाना कराना करा लो लें दो पड़ेगा पड़ेगी पड़ेगे चाहिए मेरी मेरा आपकी अपनी "
+                    "म्हणाले म्हणाल्या सांगितलं सांगितले की आहे करावं करावे करायला करायचं लागेल लागणार लागतं पाहिजे टाका "
+                    "टाकायला हवं हवी माझं माझी माझे तुमचं तुमची तुमचे ला")
+
+
+def _only_operation(words):
+    """True for "remove the womb", but not for "the womb is out" or "a lump in the womb"."""
+    words = _plain(words).split()
+    return (any(word.startswith(_OPERATION) for word in words)
+            and all(word in _FILLER or word.startswith(_OPERATION + _WOMB) for word in words))
+
+
 def check(found, transcript):
     """Fixed code: keeps only what her own words support. Doubt becomes "unclear", never a value."""
     text = _plain(transcript)
@@ -178,14 +212,26 @@ def check(found, transcript):
         age = _field(years, "read" if 15 <= years <= 100 else "odd")
 
     reason = found["reason"]
-    if reason["status"] == "read" and said(reason["words"]):
+    if reason["status"] == "read" and said(reason["words"]) and _only_operation(reason["words"]):
+        reason = _field(None, "missing")
+    elif reason["status"] == "read" and said(reason["words"]):
         reason = _field(reason["words"].strip(" .,।"), "read")
     else:
         reason = _field(None, "missing" if reason["status"] == "missing" else "unclear")
 
+    symptoms, treatments = found["symptoms"], found["treatments_tried"]
+
+    def said_none(part, other):
+        """True only if she said "none" about this part, and not about the other one."""
+        words = part["none_words"]
+        same = _plain(words) == _plain(other["none_words"]) and not other["items"]
+        return said(words) and bool(_word_set(words) & _NO) and not same
+
     def listed(part, make):
         if part["status"] != "read":
             return _field(None, part["status"])
+        if not part["items"] and not said_none(part, treatments if part is symptoms else symptoms):
+            return _field(None, "missing")
         if not all(said(item["words"]) for item in part["items"]):
             return _field(None, "unclear")
         values = []
@@ -194,14 +240,13 @@ def check(found, transcript):
                 values.append(make(item))
         return _field(values, "read")
 
-    symptoms = found["symptoms"]
     # Any danger sign counts, even one whose words could not be matched.
     danger = set(found["danger_signs"]) | {item["code"] for item in symptoms["items"]}
     return {
         "age": age,
         "reason": reason,
         "symptoms": listed(symptoms, lambda item: item["code"]),
-        "treatments_tried": listed(found["treatments_tried"], lambda item: {
+        "treatments_tried": listed(treatments, lambda item: {
             "name": item["words"].strip(" .,।"), "result": item["result"]}),
         "danger_signs": [code for code in DANGER if code in danger],
     }
