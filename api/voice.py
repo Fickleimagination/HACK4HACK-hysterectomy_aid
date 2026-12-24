@@ -384,28 +384,3 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
     part["pass"] = give_pass(part, lang)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
-
-
-# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
-# Each result is kept, so calling it again spends no credit.
-_SAY = {"mr/h4a": "\u0906\u0924\u094d\u0924\u093e \u092e\u0926\u0924 \u0928\u0915\u094b. \u092a\u0941\u0922\u0947 \u091c\u093e.", "mr/h4b": "\u0906\u0924\u094d\u0924\u093e \u092e\u0926\u0924 \u0928\u0915\u094b, \u092a\u0941\u0922\u0947 \u091c\u093e!", "mr/h4c": "\u092a\u0941\u0922\u0947 \u091c\u093e."}
-_made = {}
-
-
-@router.get("/api/voice/make")
-def make_recordings(part: int):
-    from concurrent.futures import ThreadPoolExecutor
-    ids = list(_SAY)[part * 15:part * 15 + 15] if part >= 0 else []
-
-    def make(id):
-        try:
-            if id not in _made:
-                _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
-                    "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
-                }, json.dumps({"text": _SAY[id], "language_code": id[:2] + "-IN", "model": "bulbul:v3",
-                               "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 20)["audios"][0]
-            return _made[id]
-        except CallFailed:
-            return None
-    with ThreadPoolExecutor(5) as pool:
-        return dict(zip(ids, pool.map(make, ids)))
