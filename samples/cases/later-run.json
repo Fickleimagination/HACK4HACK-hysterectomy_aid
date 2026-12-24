@@ -1,0 +1,118 @@
+{
+ "15": {
+  "seconds": 3.2,
+  "answer": {
+   "age": {
+    "value": 36,
+    "status": "read",
+    "confirmed": false
+   },
+   "reason": {
+    "value": "गर्भाशयात गाठ आहे",
+    "status": "read",
+    "confirmed": false
+   },
+   "symptoms": {
+    "value": [
+     "heavy_bleeding"
+    ],
+    "status": "read",
+    "confirmed": false
+   },
+   "treatments_tried": {
+    "value": [],
+    "status": "read",
+    "confirmed": false
+   },
+   "danger_signs": [],
+   "text": "माझं वय 36 वर्षे आहे. Doctor म्हणाले, गर्भाशयात गाठ आहे म्हणून पिशवी काढारी लागेल. पाळीत जास्त रक्त जातंय. अजून काही उपचार घेतले नाहीत."
+  }
+ },
+ "17": {
+  "seconds": 6.6,
+  "answer": {
+   "age": {
+    "value": 40,
+    "status": "read",
+    "confirmed": false
+   },
+   "reason": {
+    "value": null,
+    "status": "missing",
+    "confirmed": false
+   },
+   "symptoms": {
+    "value": [
+     "soaking_pads"
+    ],
+    "status": "read",
+    "confirmed": false
+   },
+   "treatments_tried": {
+    "value": null,
+    "status": "missing",
+    "confirmed": false
+   },
+   "danger_signs": [
+    "soaking_pads"
+   ],
+   "text": "माझं वय 40 वर्षे आहे. कायपासून दर तासाला एक कापड रक्ताने पूर्ण भिजतंय? Doctor म्हणाले, गर्भाशय काढा."
+  }
+ },
+ "18": {
+  "seconds": 3.0,
+  "answer": {
+   "age": {
+    "value": 38,
+    "status": "read",
+    "confirmed": false
+   },
+   "reason": {
+    "value": "cancer बन जाएगा",
+    "status": "read",
+    "confirmed": false
+   },
+   "symptoms": {
+    "value": [],
+    "status": "read",
+    "confirmed": false
+   },
+   "treatments_tried": {
+    "value": null,
+    "status": "missing",
+    "confirmed": false
+   },
+   "danger_signs": [
+    "possible_cancer"
+   ],
+   "text": "मेरी उम्र 38 साल है। मुझे कोई तकलीफ़ नहीं है। Doctor ने कहा, अगर बच्चेदानी नहीं निकाली तो cancer बन जाएगा।"
+  }
+ },
+ "19": {
+  "seconds": 2.7,
+  "answer": {
+   "age": {
+    "value": 42,
+    "status": "read",
+    "confirmed": false
+   },
+   "reason": {
+    "value": "first degree prolapse",
+    "status": "read",
+    "confirmed": false
+   },
+   "symptoms": {
+    "value": null,
+    "status": "missing",
+    "confirmed": false
+   },
+   "treatments_tried": {
+    "value": null,
+    "status": "missing",
+    "confirmed": false
+   },
+   "danger_signs": [],
+   "text": "I am 42 years old. The doctor said I have a first degree prolapse, so my womb should be removed."
+  }
+ }
+}

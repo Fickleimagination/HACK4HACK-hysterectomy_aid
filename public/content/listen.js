@@ -62,6 +62,8 @@ export const LABELS = {
   tablets: { en: 'tablets', hi: 'गोलियाँ', mr: 'गोळ्या' }
 };
 
+// api/voice_words.json holds a copy of LABELS and of the words around her answers (age to unknown). If you change
+// one, change both: when they differ, her details are read by the phone's own voice.
 export const TEXT = {
   hear: { en: 'Tap to hear', hi: 'सुनने के लिए दबाइए', mr: 'ऐकण्यासाठी दाबा' },
   yes: { en: 'Yes', hi: 'हाँ', mr: 'होय' },
