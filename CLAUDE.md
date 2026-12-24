@@ -92,6 +92,8 @@ First page under 50 KB. Photos start at about 40 KB; also test 80 and 120 KB. Vo
 Live link:
 Working:
 - Guide, on a laptop only: reason sorting, ICMR rules, three doctor questions, score with next steps, "Show this to my doctor". `/advice/why.html` shows judges how an answer was reached. Details in `public/advice/README.md`; tests in `content/README.md`.
+- Guide on real Gemini, 24 December 2026, made-up cases we wrote ourselves: reasons sorted 28 of 28 right, with no missed danger; score points 28 of 28 right (14 cases), none too high. About 4 seconds each. The AI's instructions were improved using these same cases, so new cases may do worse.
+- These tests hit the free limit (429) twice. The backup model answered, but don't run them during a demo or a recording.
 
 Not done:
 - Guide is not connected. `main.py` needs the router from `api/advice.py`, and `public/index.html` still imports `./paper/sample-advice.js` instead of `./advice/advice.js`.

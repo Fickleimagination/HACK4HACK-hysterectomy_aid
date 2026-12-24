@@ -62,13 +62,13 @@ Return an empty list if the text is empty, too vague, or names no reason.
 - prolapse: womb coming down, second degree or degree not stated, अंग बाहेर येणे
 - fibroid: fibroid, leiomyoma, myoma, or a lump (गांठ, गाठ) in the womb
 - heavy_bleeding: heavy or long periods, menorrhagia, AUB, DUB
-- endometriosis: endometriosis, adenomyosis is "other"
+- endometriosis: endometriosis
 - simple_ovarian_cyst: an ovarian cyst that the text itself calls simple
 - ovarian_cyst: any other cyst, lump or mass on the ovary or beside the womb
 - possible_cancer: cancer, fear of cancer, pre-cancer, CIN, endometrial hyperplasia, suspicious test
 - bleeding_after_menopause: bleeding after periods had stopped for good
 - bleeding_after_sex: bleeding after sex
-- other: a clear medical reason that fits none of these. A lump with no place named is "other".
+- other: a clear medical reason that fits none of these, such as adenomyosis. A lump with no place named is "other".
 
 You also get "treatments", the treatments she has had, and "problems", codes for what troubles her.
 Sort these too. This is only about how complete her record is, not about whether she needs surgery.
@@ -81,8 +81,9 @@ Sort these too. This is only about how complete her record is, not about whether
 - not_treatment: iron, calcium, vitamins, blood, food, home remedies, prayer, tests or scans
 - unclear: anything else
 
-"fit": does one of "problems" commonly come from the reason in the texts? "answer" is yes, no or
-unsure. For yes, "words" is the reason copied exactly from a text and "problem" is the one code
+"fit": does one of "problems" commonly come from the reason in the texts? Judge the reason as the
+category you gave it. A lump (गांठ, गाठ) in the womb is a fibroid, and fibroids can cause pain and
+bleeding. "answer" is yes, no or unsure. For yes, "words" is the reason copied exactly from a text and "problem" is the one code
 copied from "problems". Otherwise leave both empty. If there is no reason or no problem, say unsure."""
 
 _FOUND = _list_of(category={"type": "string", "enum": CATEGORIES}, words=_WORDS)
