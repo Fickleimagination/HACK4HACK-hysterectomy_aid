@@ -1,0 +1,10 @@
+{
+  "white_discharge": ["white discharge", "wd", "leucorrhoea", "leukorrhea", "सफेद पानी", "सफ़ेद पानी", "safed pani", "पांढरं पाणी", "पांढरे पाणी"],
+  "cervicitis": ["cervicitis"],
+  "fibroid": ["fibroid", "fibroids", "uterine fibroid", "fibroid uterus", "leiomyoma", "फाइब्रॉइड", "फायब्रॉइड"],
+  "heavy_bleeding": ["heavy bleeding", "heavy menstrual bleeding", "menorrhagia"],
+  "endometriosis": ["endometriosis"],
+  "simple_ovarian_cyst": ["simple ovarian cyst"],
+  "ovarian_cyst": ["ovarian cyst"],
+  "prolapse": ["prolapse", "uterine prolapse", "uterovaginal prolapse"]
+}

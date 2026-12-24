@@ -1,0 +1,22 @@
+{
+  "source": "ICMR Standard Treatment Workflow: Hysterectomy for Benign Gynaecological Conditions, December 2025",
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedhysterectomyforbenigngynaecologicalconditions.pdf",
+  "second_opinion_under_age": 40,
+  "fibroid_small_under_cm": 5,
+  "fibroid_no_symptoms_under_weeks": 12,
+  "fibroid_no_symptoms_from_weeks": 14,
+  "simple_cyst_up_to_cm": 5,
+  "quotes": {
+    "s_rule_age": "In women aged less than 40 and/or low parity it is mandatory to have a second opinion from a qualified gynaecologist",
+    "s_rule_discharge": "Hysterectomy should not be done for: White discharge per vaginum",
+    "s_rule_cervicitis": "Hysterectomy should not be done for: Cervicitis",
+    "s_rule_pain": "Hysterectomy should not be done for: Non specific abdominal or pelvic pain",
+    "s_rule_prolapse": "Should not be done for: Minor degree of utero vaginal prolapse. Indication: Third or fourth degree utero vaginal prolapse",
+    "s_rule_fibroid_small": "Should not be done for: Fibroids which are small (less than 5 cm) or Asymptomatic (less than 12 weeks size uterus)",
+    "s_rule_fibroid_large": "Indication: Asymptomatic fibroids greater than or equal to 14 weeks uterine size",
+    "s_rule_fibroid": "Indication: Symptomatic fibroids especially if not responding to medical management",
+    "s_rule_bleeding": "Indication, heavy menstrual bleeding: Failed medical treatment",
+    "s_rule_endometriosis": "Indication, endometriosis: Failed medical treatment; causing hydroureteronephrosis; recurrence after medical/conservative surgical management",
+    "s_rule_cyst": "Should not be done for: Simple ovarian cyst less than or equal to 5 cm. Adnexal masses: need for hysterectomy to be individualised and justified"
+  }
+}

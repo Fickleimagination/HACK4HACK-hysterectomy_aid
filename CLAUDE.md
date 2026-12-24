@@ -31,6 +31,7 @@ Only edit the folders of the person you are helping.
 - Each screen exports `start(caseFile, done)` and calls `done(caseFile)`.
 - Each route (`/api/paper`, `/api/voice`, `/api/advice`) takes the case file and returns only its own part.
 - `?mock=1` loads the sample case.
+- `/api/advice?score=1` also returns the score. The screen takes it out again, so it never goes in the case file.
 - Code passes sentence and question IDs, never new sentences.
 
 # Case file rules
@@ -68,6 +69,8 @@ If paper and voice disagree on a value, treat it as `unclear`.
 
 - AI reads and sorts. Fixed code decides urgency and which ICMR rule applies.
 - When two readings disagree or a value is doubtful, return `unclear`. Never guess a value.
+- The score counts how many points in the government guidelines are clear in her case. Gemini judges some points, twice; fixed code checks the answers and counts. It never says how much she needs the operation, a full score is never a "go ahead", and it can't change the urgency, the ICMR rule or the second opinion. No score with a danger sign or without two AI answers.
+- A treatment counts as failed in an ICMR rule only if both AI answers say it was a real treatment. Iron, vitamins or a scan do not count.
 - Check danger before the photo and again after read-back. Danger always comes before any ICMR rule, and nothing read later can make a case less urgent.
 - White discharge always gets "please get this checked" first.
 - Never cut the pressure screen in `public/safety`. It is fixed and works offline. It shows for everyone who says "Yes" to "Are you alone?", right after the danger questions, unless the urgent screen has already ended the flow. "No", "Skip" or any other answer skips it, with no message. The words are: "Is anyone forcing you? This is your decision. You can ask for time", with 181, 112 and 15100. No sound plays until she taps "Tap to hear", and it stops on Continue or Exit. Pressure answers never go in the case file or to the server.
@@ -88,4 +91,12 @@ First page under 50 KB. Photos start at about 40 KB; also test 80 and 120 KB. Vo
 
 Live link:
 Working:
+- Guide, on a laptop only: reason sorting, ICMR rules, three doctor questions, score with next steps, "Show this to my doctor". `/advice/why.html` shows judges how an answer was reached. Details in `public/advice/README.md`; tests in `content/README.md`.
+
+Not done:
+- Guide is not connected. `main.py` needs the router from `api/advice.py`, and `public/index.html` still imports `./paper/sample-advice.js` instead of `./advice/advice.js`.
+- Guide's Hindi and Marathi wording is a draft. No speaker or doctor has checked it.
+- Guide has no recordings yet, so the phone's own voice reads it.
+- Guide has not been tried on a real phone or on 2G.
+
 Broken:

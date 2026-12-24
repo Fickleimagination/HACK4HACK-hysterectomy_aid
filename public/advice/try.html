@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try Guide</title>
+  </head>
+  <body>
+    <!-- Team test page: runs Guide alone on a made-up case. English, or add ?lang=hi or ?lang=mr.
+         ?mock=1 uses no AI call. Without it, ?reason= tries any reason, with &age= &cm= &weeks= &failed=1
+         &symptoms=pain (or none). Made-up details only. -->
+    <main id="app"></main>
+    <script type="module">
+      import { start } from './advice.js';
+      const link = new URLSearchParams(location.search);
+      const read = value => ({ value, status: 'read', confirmed: true });
+      const missing = () => ({ value: null, status: 'missing', confirmed: false });
+      const number = name => link.has(name) ? read(Number(link.get(name))) : missing();
+      const symptoms = link.get('symptoms');
+      start({
+        lang: link.get('lang') || 'en',
+        danger: { done: true, signs: [], get_checked: [] },
+        paper: {
+          age: link.has('age') ? number('age') : read(34),
+          reason: read(link.get('reason') || 'white discharge'),
+          symptoms: symptoms ? read(symptoms === 'none' ? [] : symptoms.split(',')) : missing(),
+          treatments_tried: link.has('failed') ? read([{ name: 'tablets', result: 'failed' }]) : missing(),
+          size_cm: number('cm'), size_weeks: number('weeks'), hb: missing(), hospital: missing(), danger_signs: []
+        }
+      });
+    </script>
+  </body>
+</html>
