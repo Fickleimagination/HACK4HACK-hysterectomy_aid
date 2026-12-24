@@ -24,6 +24,22 @@ const RECORDED = {
     score_1_5: '1ct9u59', score_2_5: '12z9bum', score_3_5: '1bpukgv', score_4_5: '1an82go',
     score_5_5: '5yglsp', score_note: '4xnaal', no_score: 'osk7xg', send_title: 'y2agih',
     send_body: '1jwdya5'
+  },
+  mr: {
+    s_get_checked: '1o4auf8', s_rule_age: 'mbtklv', s_rule_age_if: '1h2oob5', s_rule_discharge: 'pzsg3a',
+    s_rule_cervicitis: '9cmjpb', s_rule_pain: '5t91gk', s_rule_prolapse: 'hd75e7', s_rule_fibroid_small: 'h80jjr',
+    s_rule_fibroid_large: 'ozwp17', s_rule_fibroid: 'r7b39y', s_rule_bleeding: 'baqidp', s_rule_endometriosis: '2hwoni',
+    s_rule_cyst: '1kx2lxw', s_reason_missing: 'cpckwy', s_reason_unclear: '19b62k4', s_reason_not_checked: '41z74o',
+    s_not_sure: 'bk0inn', s_ask_doctor: '1wfzwis', q_why: 'zvj11y', q_other_treatment: 'negp0b',
+    q_what_test: 'zdxbra', q_what_size: 'jckuk7', q_what_degree: '14hkj1w', q_second_opinion: '91xxn8',
+    p_check: '1ux0lhl', p_second: '1ezsun8', p_write: '1vnljsu', p_tell: 'cjcbmh',
+    p_questions: '1lgy1fd', f_reason: 'gmpiif', f_age: '1vcu47g', f_fit: 'k0c74u',
+    f_treatments_tried: 'cg1rb1', f_size: 'srx2mk', f_degree: '10konji', c_white_discharge: '10gjluc',
+    c_soaking_pads: 'rvuc5m', c_severe_pain: '19mujed', c_cannot_pass_urine: 'a70af8', c_bleeding_after_sex: 'vm7vy0',
+    score_0_4: '10dflqv', score_1_4: 'hmjppy', score_2_4: 'c72x3p', score_3_4: '1yrw850',
+    score_4_4: 'i61vmb', score_0_5: '17drjpy', score_1_5: '1qg3j3r', score_2_5: '1q1od78',
+    score_3_5: 'u85pkl', score_4_5: '1wufm', score_5_5: '1l3n0fn', score_note: '13wz0vx',
+    no_score: 'qf472c', send_title: '1saotol', send_body: 'stfx5q'
   }
 };
 

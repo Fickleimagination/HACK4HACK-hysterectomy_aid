@@ -33,4 +33,4 @@ Limits on the AI, all in `score_case` in `api/advice.py`:
 
 ## Recordings
 
-Hindi has recordings for every line here, in `public/content/audio/hi/advice/`, listed in `public/content/advice-audio.js`. English and Marathi are still read by the phone's own voice, for the whole screen at a time. Each recording is tied to its exact words: if you change a Hindi line, the phone's voice reads that screen until the line is recorded again. Bhavyaa confirmed the Hindi wording on 24 December 2026; the Marathi here is still a draft.
+Hindi has recordings for every line here, in `public/content/audio/hi/advice/`, and Marathi for all but two: `s_rule_children` and `c_bleeding_after_menopause`, whose recordings were not clear. They are listed in `public/content/advice-audio.js`. A screen with an unrecorded line, and all of English, is read by the phone's own voice, the whole screen at a time. Each recording is tied to its exact words: if you change a line, the phone's voice reads that screen until the line is recorded again. Bhavyaa confirmed the Hindi and Marathi wording on 24 December 2026.
