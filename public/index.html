@@ -15,7 +15,7 @@
     <button id="exit" type="button">Exit</button>
     <main id="app"></main>
     <script type="module">
-      // FAKE flow: no AI calls and no /api. Read's part is made up; the photo is never read.
+      // Real flow. ?mock=1 uses made-up answers and makes no AI call.
       import { start as danger } from './voice/danger.js';
       import { start as voice } from './voice/voice.js';
       import { checkDanger } from './voice/urgent.js';
@@ -23,7 +23,7 @@
       import { start as pressure } from './safety/pressure.js';
       import { leave, restart } from './safety/exit.js';
       import { start as photo, readBack, needsHelp, offerNewPhoto, suggestHealthWorker } from './paper/paper.js';
-      import { start as advice } from './paper/sample-advice.js';
+      import { start as advice } from './advice/advice.js';
       import { t } from './safety/wording.js';
 
       const caseFile = { lang: 'en' };
