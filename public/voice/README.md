@@ -25,3 +25,5 @@ checkDanger(caseFile, next);  // after the paper read-back
 Set `caseFile.lang` to `en`, `hi` or `mr` first. Anything else shows English. Import all three when the page opens, so the danger check still works if the signal drops.
 
 Wording lives in `public/content/listen.js` and is still a draft.
+
+Offline: importing `danger.js` also turns on `public/sw.js`. After one visit, the page and every file it loaded open in airplane mode. Files loaded later are saved as they load. `/api` is never saved.

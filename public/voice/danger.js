@@ -1,3 +1,4 @@
+import './offline.js';
 import { QUESTIONS } from '../content/listen.js';
 import { button, el, langOf, show, text } from './ui.js';
 import { checkDanger } from './urgent.js';
