@@ -5,11 +5,14 @@ Voice-first web app (Hindi and Marathi) for women sugarcane cutters told to have
 # Stack
 
 - Plain HTML/JS in `public/`. No framework, no build step, no `package.json`.
-- One FastAPI app in `main.py`, on Vercel. Claude API and Sarvam. No database. Ask before adding a dependency.
+- One FastAPI app in `main.py`, on Vercel. Gemini API and Sarvam. No database. Ask before adding a dependency.
 - Vercel serves `public/` itself. Never mount it in `main.py`. `run_local.py` does that for laptop testing only.
 - `content/` and `samples/` are read only by the server, with paths relative to the main folder. Anything the phone loads goes under `public/`.
-- Start with Claude Opus 5.6 (`claude-opus-5-6`) for photos. Log the time and tokens of each AI call.
-- Keys: `ANTHROPIC_API_KEY` and `SARVAM_API_KEY`, set in Vercel and in a local `.env.local`. Read them on the server only.
+- Free to run. Gemini API free tier, model `gemini-3.8-flash`, reads photos (two separate reads), pulls answers out of speech text and sorts the reason. Sarvam does speech to text on its free signup credit.
+- Never link a billing account to the Gemini project, because that moves it to the paid tier.
+- Free-tier limits are shared by the whole project, not per key. If Gemini or Sarvam refuses a call or times out, say "please try again". Never fill in a value. Use `?mock=1` for screen work, to save calls.
+- Log the time and tokens of each AI call.
+- Keys: `GEMINI_API_KEY` and `SARVAM_API_KEY`, set in Vercel and in a local `.env.local`. Read them on the server only.
 
 # Owners
 
@@ -74,7 +77,8 @@ If paper and voice disagree on a value, treat it as `unclear`.
 - No sound plays before she answers the privacy question. One tap leaves and clears the case.
 - Never store or log photos, audio or answers.
 - Never put API keys in `public/` or in git.
-- Made-up papers only. Never real patient papers, Aadhaar, bank details or OTPs.
+- Made-up papers and voices only. Never real patient papers, names, Aadhaar, bank details or OTPs. On the free tier, Google uses what we send to improve its products, and people may read it.
+- The README must say this, and that the app needs a paid, private AI plan before any real patient uses it.
 
 # Size limits
 
