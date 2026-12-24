@@ -403,7 +403,8 @@ async def say(request: Request):
 @router.get("/api/voice/version")
 def version():
     """Which commit is live. public/sw.js uses it to save one whole version, never a mix."""
-    return JSONResponse({"version": os.environ.get("VERCEL_GIT_COMMIT_SHA", "")},
+    commit = os.environ.get("VERCEL_GIT_COMMIT_SHA") or os.environ.get("RENDER_GIT_COMMIT") or ""
+    return JSONResponse({"version": commit},
                         headers={"Cache-Control": "no-store"})
 
 
