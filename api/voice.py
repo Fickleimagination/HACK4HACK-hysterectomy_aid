@@ -247,3 +247,28 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes fixed recordings that Bhavyaa approved, then this is removed.
+# Each result is kept, so calling it again spends no credit.
+_SAY = {"pressure": "Is anyone forcing you? This is your decision. You can ask for time.", "photo_title": "Take a photo of your paper.", "photo_tip": "Go close. Fit the whole paper in the photo.", "can_read_q": "Is the paper the right way up, and not blurry?", "try_again": "That did not work. Please try again.", "new_photo_q": "Some things were not clear. Take a new photo?", "health_worker": "Please ask a health worker (ASHA or ANM) to read your paper with you.", "is_right": "Is this right?", "age": "Age.", "reason": "Reason for the operation.", "symptoms": "Problems.", "treatments_tried": "Treatment so far.", "size_cm": "Size written on the paper.", "size_weeks": "Size written on the paper, in weeks.", "hb": "Blood, H B.", "none": "none.", "r_failed": "did not help.", "r_helped": "helped.", "r_unknown": "result not known.", "v_soaking_pads": "very heavy bleeding.", "v_hb_below_7": "low blood: H B below 7.", "v_severe_pain": "very strong pain.", "v_cannot_pass_urine": "cannot pass urine.", "v_bleeding_after_menopause": "bleeding after periods stopped.", "v_bleeding_after_sex": "bleeding after sex.", "v_possible_cancer": "cancer or a cancer test was mentioned.", "v_heavy_bleeding": "heavy bleeding.", "v_irregular_bleeding": "bleeding at odd times.", "v_white_discharge": "white discharge.", "v_pain": "pain.", "v_other": "another problem.", "v_tablets": "tablets.", "u_years": "years.", "u_weeks": "weeks.", "u_cm": "centimetres.", "u_hb": "grams per decilitre.", "point": "point.", "n0": "0.", "n1": "1.", "n2": "2.", "n3": "3.", "n4": "4.", "n5": "5.", "n6": "6.", "n7": "7.", "n8": "8.", "n9": "9.", "n10": "10.", "n11": "11.", "n12": "12.", "n13": "13.", "n14": "14.", "n15": "15.", "n16": "16.", "n17": "17.", "n18": "18.", "n19": "19.", "n20": "20.", "n21": "21.", "n22": "22.", "n23": "23.", "n24": "24.", "n25": "25.", "n26": "26.", "n27": "27.", "n28": "28.", "n29": "29.", "n30": "30.", "n31": "31.", "n32": "32.", "n33": "33.", "n34": "34.", "n35": "35.", "n36": "36.", "n37": "37.", "n38": "38.", "n39": "39.", "n40": "40.", "n41": "41.", "n42": "42.", "n43": "43.", "n44": "44.", "n45": "45.", "n46": "46.", "n47": "47.", "n48": "48.", "n49": "49.", "n50": "50.", "n51": "51.", "n52": "52.", "n53": "53.", "n54": "54.", "n55": "55.", "n56": "56.", "n57": "57.", "n58": "58.", "n59": "59.", "n60": "60.", "n61": "61.", "n62": "62.", "n63": "63.", "n64": "64.", "n65": "65.", "n66": "66.", "n67": "67.", "n68": "68.", "n69": "69.", "n70": "70.", "n71": "71.", "n72": "72.", "n73": "73.", "n74": "74.", "n75": "75.", "n76": "76.", "n77": "77.", "n78": "78.", "n79": "79.", "n80": "80.", "n81": "81.", "n82": "82.", "n83": "83.", "n84": "84.", "n85": "85.", "n86": "86.", "n87": "87.", "n88": "88.", "n89": "89.", "n90": "90.", "n91": "91.", "n92": "92.", "n93": "93.", "n94": "94.", "n95": "95.", "n96": "96.", "n97": "97.", "n98": "98.", "n99": "99.", "n100": "100."}
+_made = {}
+
+
+@router.get("/api/voice/say")
+def say(part: int):
+    from concurrent.futures import ThreadPoolExecutor
+    ids = list(_SAY)[part * 15:part * 15 + 15] if part >= 0 else []
+
+    def make(id):
+        try:
+            if id not in _made:
+                _made[id] = _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+                    "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+                }, json.dumps({"text": _SAY[id], "language_code": "en-IN", "model": "bulbul:v3",
+                               "speaker": "kavitha", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 20)["audios"][0]
+            return _made[id]
+        except CallFailed:
+            return None
+    with ThreadPoolExecutor(5) as pool:
+        return dict(zip(ids, pool.map(make, ids)))
