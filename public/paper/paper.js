@@ -229,7 +229,7 @@ export function askAnotherPage(caseFile, yes, no) {
   show(lang, '', [
     el('div', '📷', { className: 'icon' }),
     el('h1', t('another_page_q', lang)),
-    hearButton(lang, t('another_page_q', lang)),
+    hearButton(lang, t('another_page_q', lang), ['another_page_q']),
     button('✅ ' + t('yes', lang), '', yes),
     button('❌ ' + t('no', lang), 'plain', no)
   ]);

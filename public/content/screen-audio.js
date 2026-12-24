@@ -13,6 +13,7 @@ const SENTENCES = {
     photo_tip: 'Hold the phone close. Fit the whole paper in the photo.',
     can_read_q: 'Is the paper the right way up, and not blurry?',
     try_again: 'That did not work. Please try again.',
+    another_page_q: 'Do you have another page?',
     new_photo_q: 'Some things were not clear. Take a new photo?',
     health_worker: 'Please ask a health worker (ASHA or ANM) to read your paper with you.',
     is_right: 'Is this right?',
