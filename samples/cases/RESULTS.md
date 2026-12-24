@@ -1,8 +1,8 @@
 # Test on 24 made-up cases
 
-Run on the live app, 24 December 2026, about 10 to 11 PM IST. The expected answers were pushed before the app was run on those cases (commits `0d0ee72` for cases 1 to 20, `c6b44b7` for 21 to 24). None were changed afterwards.
+Run on the live app, 24 December 2026, about 10 PM IST. The expected answers were pushed before the app was run on those cases (commits `0d0ee72` for cases 1 to 20, `c6b44b7` for 21 to 24). None were changed afterwards.
 
-**Result: 16 cases fully right, 2 "unclear" (the app held back instead of guessing), 6 with at least one wrong detail. All 5 cases with a danger sign reached the right urgent level, and none of the other 19 did.**
+**Result: 16 cases fully right, 2 "unclear" (the app held back instead of guessing), 6 with at least one wrong detail. All 5 cases with a danger sign reached the right urgent level, one of them on the second try. There was no false alarm in the other 19.**
 
 One wrong detail makes the whole case "wrong" here.
 
@@ -33,7 +33,7 @@ One wrong detail makes the whole case "wrong" here.
 | 23 | Typed scan report | Paper | **Wrong** | Took the womb's 10.2 cm, not the fibroid's 4.2 cm |
 | 24 | Torn slip, half the details missing | Paper | Right | |
 
-A paper took about 5 seconds and a voice clip about 6 seconds (medians), on a fast connection, not 2G.
+A paper took about 6 seconds and a voice clip about 6 seconds (medians), on a fast connection, not 2G.
 
 ## Not tested yet
 
