@@ -40,6 +40,7 @@ export const W = {
   can_read_q: w('Is the paper the right way up, and not blurry?', 'क्या कागज़ सीधा है, और धुँधला नहीं है?', 'कागद सरळ आहे का, आणि अस्पष्ट नाही ना?'),
   turn: w('Turn', 'घुमाएँ', 'फिरवा'),
   use_photo: w('Use this photo', 'यह फ़ोटो इस्तेमाल करें', 'हा फोटो वापरा'),
+  another_page_q: w('Do you have another page?', 'क्या आपके पास एक और पन्ना है?', 'तुमच्याकडे आणखी एक पान आहे का?'),
   paper_wait: w('Please wait. Reading your paper…', 'रुकिए। आपका कागज़ पढ़ रहे हैं…', 'थांबा. तुमचा कागद वाचत आहोत…'),
   try_again: w('That did not work. Please try again.', 'अभी नहीं हो पाया। फिर से कोशिश कीजिए।', 'आत्ता झालं नाही. पुन्हा प्रयत्न करा.'),
   take_photo: w('Take a photo', 'फ़ोटो लें', 'फोटो घ्या'),

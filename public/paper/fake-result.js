@@ -1,5 +1,6 @@
 // FAKE paper results for screen work. Nothing is read from a photo. Every "confirmed" is false.
 // Default: the paper part of samples/case.json. ?paper=unclear and ?paper=danger change it.
+// ?paper=conflict: page 1 has Hb 9.5 and later pages have Hb 11.
 const item = (value, status, unit) => {
   const out = { value, status, confirmed: false };
   if (unit) out.unit = unit;
@@ -14,7 +15,7 @@ export function emptyPaper() {
   };
 }
 
-export function fakePaper() {
+export function fakePaper(page = 0) {
   const kind = new URLSearchParams(location.search).get('paper');
   const paper = {
     age: item(34, 'read', 'years'),
@@ -31,6 +32,7 @@ export function fakePaper() {
     paper.hb = item(null, 'unclear');
     paper.size_cm = item(4.2, 'read', 'cm');
   }
+  if (kind === 'conflict' && page > 0) paper.hb = item(11, 'read', 'g/dL');
   if (kind === 'danger') {
     paper.hb = item(6.5, 'read', 'g/dL');
     paper.danger_signs = ['hb_below_7'];

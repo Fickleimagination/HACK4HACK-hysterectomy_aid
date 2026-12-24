@@ -22,7 +22,7 @@
       import { chooseLanguage, start as privacy } from './safety/privacy.js';
       import { start as pressure } from './safety/pressure.js';
       import { leave, restart } from './safety/exit.js';
-      import { start as photo, readBack, needsHelp, offerNewPhoto, suggestHealthWorker } from './paper/paper.js';
+      import { start as photo, readBack, needsHelp, offerNewPhoto, suggestHealthWorker, askAnotherPage } from './paper/paper.js';
       import { start as advice } from './advice/advice.js';
       import { t } from './safety/wording.js';
 
@@ -55,17 +55,35 @@
         else voice(caseFile, paperStep);
       }
 
-      function paperStep() { takePhoto(false); }
+      // Up to 3 pages. memory.pages and memory.conflicts hold page results; Exit and Start again clear them.
+      const MAX_PAGES = 3;
 
-      function takePhoto(again) {
+      function paperStep() {
+        memory.pages = [];
+        memory.conflicts = [];
+        nextPage();
+      }
+
+      function nextPage() {
         photo(caseFile, (cf, info) => {
-          if (info.skipped) return again ? suggestHealthWorker(cf, finish) : finish();
-          checkDanger(cf, () => readBack(cf, () => {
-            if (!needsHelp(cf)) return finish();
-            if (again) return suggestHealthWorker(cf, finish);
-            offerNewPhoto(cf, () => takePhoto(true), () => suggestHealthWorker(cf, finish));
-          }));
-        }, again);
+          if (info.skipped) return memory.pages.length ? afterPages() : finish();
+          checkDanger(cf, () => memory.pages.length < MAX_PAGES ? askAnotherPage(cf, nextPage, afterPages) : afterPages());
+        }, { memory });
+      }
+
+      // After the last page: read the values back once, check danger, and offer one retake if something is doubtful.
+      function afterPages() {
+        readBack(caseFile, () => checkDanger(caseFile, () => {
+          if (!needsHelp(caseFile)) return finish();
+          offerNewPhoto(caseFile, retake, () => suggestHealthWorker(caseFile, finish));
+        }));
+      }
+
+      function retake() {
+        photo(caseFile, (cf, info) => {
+          if (info.skipped) return suggestHealthWorker(cf, finish);
+          checkDanger(cf, () => readBack(cf, () => needsHelp(cf) ? suggestHealthWorker(cf, finish) : finish()));
+        }, { memory, retake: true });
       }
 
       function finish() {

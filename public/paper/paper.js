@@ -4,6 +4,7 @@ import { button, el, langOf, show } from '../voice/ui.js';
 import { hearButton } from '../safety/speak.js';
 import { t } from '../safety/wording.js';
 import { emptyPaper, fakePaper } from './fake-result.js';
+import { combine, fillGaps } from './pages.js';
 import { draw, open, shrink } from './shrink.js';
 
 const WAIT_MS = 60000;
@@ -30,18 +31,20 @@ function merge(old, fresh) {
 // Opens the camera. Fake mode: any photo gives the FAKE result and is never read.
 // Real mode: the photo is shrunk, sent to /api/paper and forgotten.
 // Calls done(caseFile, { skipped }). skipped is true when she has no paper, or the read failed and she went on.
-export function start(caseFile, done, again) {
+// opts.memory (with memory.pages): one page of up to three, joined with the earlier pages by pages.js.
+// opts.retake: only fills values that are unclear, odd or missing. No opts: one photo at a time (try.html).
+export function start(caseFile, done, opts = {}) {
   const lang = langOf(caseFile);
   const fake = isFake();
+  const memory = opts.memory;
+  const retake = !!opts.retake;
+  const later = retake || (memory && memory.pages.length > 0);
   const camera = el('input', '', { type: 'file', accept: 'image/*', hidden: true });
   camera.setAttribute('capture', 'environment');
   camera.onchange = () => {
     const file = camera.files[0];
     camera.value = '';
-    if (fake) {
-      caseFile.paper = merge(caseFile.paper, fakePaper());
-      return done(caseFile, { skipped: false });
-    }
+    if (fake) return take(fakePaper(retake || !memory ? 0 : memory.pages.length));
     if (file) preview(file);
   };
   ask();
@@ -54,8 +57,8 @@ export function start(caseFile, done, again) {
       ...(fake ? [] : [el('p', t('photo_tip', lang))]),
       hearButton(lang, t('photo_title', lang) + (fake ? '' : ' ' + t('photo_tip', lang)), fake ? ['photo_title'] : ['photo_title', 'photo_tip']),
       camera,
-      button('📷 ' + t(again ? 'new_photo' : 'take_photo', lang), '', () => camera.click()),
-      button(t(again ? 'go_on' : 'no_paper', lang), 'plain', skip)
+      button('📷 ' + t(retake ? 'new_photo' : 'take_photo', lang), '', () => camera.click()),
+      button(t(later ? 'go_on' : 'no_paper', lang), 'plain', skip)
     ]);
   }
 
@@ -135,9 +138,23 @@ export function start(caseFile, done, again) {
     }
     const seen = part.seen_discharge === true;
     delete part.seen_discharge;
-    caseFile.paper = merge(caseFile.paper, part);
     const checks = caseFile.danger && caseFile.danger.get_checked;
     if (seen && checks && !checks.includes('discharge')) checks.push('discharge');
+    take(part);
+  }
+
+  // Puts one page's result in the case file. A failed page never reaches here, so earlier pages stay.
+  function take(part) {
+    if (retake) {
+      caseFile.paper = fillGaps(caseFile.paper || emptyPaper(), part, memory.conflicts || []);
+    } else if (memory) {
+      memory.pages.push(part);
+      const joined = combine(memory.pages);
+      caseFile.paper = joined.paper;
+      memory.conflicts = joined.conflicts;
+    } else {
+      caseFile.paper = merge(caseFile.paper, part);
+    }
     done(caseFile, { skipped: false });
   }
 
@@ -192,6 +209,18 @@ export function readBack(caseFile, done) {
     if (name === 'size_weeks') return value + ' ' + t('weeks', lang);
     return value + ' g/dL';
   }
+}
+
+// "Do you have another page?" yes goes to the next photo, no goes on to the read-back.
+export function askAnotherPage(caseFile, yes, no) {
+  const lang = langOf(caseFile);
+  show(lang, '', [
+    el('div', '📷', { className: 'icon' }),
+    el('h1', t('another_page_q', lang)),
+    hearButton(lang, t('another_page_q', lang)),
+    button('✅ ' + t('yes', lang), '', yes),
+    button('❌ ' + t('no', lang), 'plain', no)
+  ]);
 }
 
 export function needsHelp(caseFile) {
