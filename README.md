@@ -136,7 +136,18 @@ The papers were computer-made images, not real handwriting. We also tried six re
 
 ## How to run it
 
-You need Python 3.
+**To try the app, you don't need to install anything.** Open https://sahi-sawaal.vercel.app on a phone or laptop.
+
+To see one part at a time with sample answers, which use no AI:
+- [Paper](https://sahi-sawaal.vercel.app/paper/try.html?mock=1)
+- [Voice](https://sahi-sawaal.vercel.app/voice/try.html?mock=1)
+- [Advice](https://sahi-sawaal.vercel.app/advice/try.html?mock=1)
+
+To see how an answer was reached, step by step, open [the "why this answer" page](https://sahi-sawaal.vercel.app/advice/why.html).
+
+### Run your own copy (for developers)
+
+These steps are only for running the code on your own computer. You need Python 3.
 
 ```bash
 git clone https://github.com/Fickleimagination/HACK4HACK-hysterectomy_aid.git
@@ -148,14 +159,9 @@ cp .env.example .env.local       # add your two keys to this file
 uvicorn run_local:app --reload --env-file .env.local
 ```
 
-Open http://localhost:8000. You need a `GEMINI_API_KEY` from Google AI Studio and a `SARVAM_API_KEY` from Sarvam. Never commit `.env.local`.
+Then open http://localhost:8000 on the same computer. "localhost" means your own computer, so this link works only while the last command is running.
 
-**Without keys**, you can still try each part with sample answers:
-- Paper: http://localhost:8000/paper/try.html?mock=1
-- Voice: http://localhost:8000/voice/try.html?mock=1
-- Advice: http://localhost:8000/advice/try.html?mock=1
-
-To see how an answer was reached, step by step, open [`/advice/why.html`](https://sahi-sawaal.vercel.app/advice/why.html).
+You need a `GEMINI_API_KEY` from Google AI Studio and a `SARVAM_API_KEY` from Sarvam. Never commit `.env.local`. Without keys, the sample-answer pages still work: add `/paper/try.html?mock=1`, `/voice/try.html?mock=1` or `/advice/try.html?mock=1` to the localhost address.
 
 **Check the fixed rules** (no AI and no keys needed; the second line needs Node.js):
 
