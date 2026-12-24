@@ -2,7 +2,7 @@
 
 Women sugarcane cutters in Beed struggle to check whether advice to remove their womb follows medical guidelines, which can cost them an operation they may not need, lost wages and debt.
 
-**Try it:** https://sahi-sawaal.vercel.app (English, Hindi or Marathi)
+**Try it:** https://sahi-sawaal.onrender.com (English, Hindi or Marathi)
 
 She shows the app her medical paper, or just talks to it. It tells her what her paper says and what India's official medical rule says, then gives her three questions to ask a doctor. **It never tells her whether to have the operation.**
 
@@ -118,6 +118,16 @@ All 5 cases with a danger sign reached the right urgent level, one of them on th
 
 **What it got wrong:** it read a Marathi age of ४५ (45) as 46, read an Hb of "95" as 9.5, and took the size of the womb instead of the fibroid. In three voice cases it noted something she hadn't said, and we changed the code after this run to fix that. [Every case and mistake is listed here](samples/cases/RESULTS.md).
 
+**Later run, after fixes:** we fixed the photo reading, then ran the 18 cases that include a paper again. This is not fresh evidence, because we made the fixes after seeing the first results.
+
+| The 18 papers | First run | After the fixes |
+|---|---|---|
+| Everything right | 13 | 13 |
+| "Unclear" | 2 | 3 |
+| At least one detail wrong | 3 | 2 |
+
+The three photo mistakes above did not happen in this run, but two new ones appeared. The app gave the right reason with a different Hindi spelling, which our strict check counts as wrong, and it noted "no treatment so far" when the paper didn't say so. For the Hb of "95" it now says "unclear" instead of 9.5. That is safe, but we expected it to flag the number as odd, so we don't count it as right. [Details of the later runs](samples/cases/LATER_RUN.md).
+
 The papers were computer-made images, not real handwriting. We also tried six real Marathi recordings from Google FLEURS: four had no real word errors and two had small ones. Those were general sentences, not medical stories.
 
 **Advice step:** We tested this step separately with real Gemini, on made-up cases we wrote ourselves.
@@ -142,6 +152,7 @@ The first try matched 18 of 24. It showed that we said nothing about a second op
 
 - It can only tell what is written on her paper, not whether the diagnosis is true.
 - ICMR's rules don't cover every case, and they are advisory. A doctor may have good reasons that aren't on the paper.
+- We have tried the live app only in a desktop browser at phone size, not on a real phone.
 - No cane cutter has tested it. Rural Marathi, background noise and real handwriting need much more testing.
 - Two AI readings can make the same mistake, and she may not be able to read the paper herself to catch it.
 - It can't protect her from pressure, or make sure that another doctor is nearby.
@@ -157,14 +168,14 @@ The first try matched 18 of 24. It showed that we said nothing about a second op
 
 ## How to run it
 
-**To try the app, you don't need to install anything.** Open https://sahi-sawaal.vercel.app on a phone or laptop.
+**To try the app, you don't need to install anything.** Open https://sahi-sawaal.onrender.com on a phone or laptop.
 
 To see one part at a time with sample answers, which use no AI:
-- [Paper](https://sahi-sawaal.vercel.app/paper/try.html?mock=1)
-- [Voice](https://sahi-sawaal.vercel.app/voice/try.html?mock=1)
-- [Advice](https://sahi-sawaal.vercel.app/advice/try.html?mock=1)
+- [Paper](https://sahi-sawaal.onrender.com/paper/try.html?mock=1)
+- [Voice](https://sahi-sawaal.onrender.com/voice/try.html?mock=1)
+- [Advice](https://sahi-sawaal.onrender.com/advice/try.html?mock=1)
 
-To see how an answer was reached, step by step, open [the "why this answer" page](https://sahi-sawaal.vercel.app/advice/why.html).
+To see how an answer was reached, step by step, open [the "why this answer" page](https://sahi-sawaal.onrender.com/advice/why.html).
 
 ### Run your own copy (for developers)
 
@@ -196,7 +207,7 @@ node --test content/test_plan.mjs
 | Job | What we use |
 |---|---|
 | Phone app | Plain HTML and JavaScript, with no framework and no build step |
-| Server | Python with FastAPI, hosted on Vercel |
+| Server | Python with FastAPI, hosted on Render's free plan. An older version on [Vercel](https://sahi-sawaal.vercel.app) is our backup |
 | Reading papers, and sorting speech and reasons | Google Gemini (`gemini-3.5-flash-lite`, with `gemini-3.1-flash-lite` as backup) |
 | Speech to text | Sarvam `saaras:v4` |
 | Spoken voice | Sarvam `bulbul:v3`, mostly recorded in advance; the phone's own voice where there is no recording |
