@@ -8,12 +8,53 @@
       body{margin:0;padding-top:56px}
       #exit{position:fixed;top:8px;right:8px;z-index:10;min-height:44px;padding:8px 16px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;color:#1a1a1a;font:bold 18px sans-serif}
       #again{position:fixed;top:8px;left:8px;z-index:10;box-sizing:border-box;min-height:44px;padding:6px 10px;border:1px solid #777;border-radius:10px;background:#f4f4f4;color:#333;font:14px/1.2 sans-serif}
+      #opening{padding:80px 16px 16px;text-align:center;font:22px/1.6 sans-serif;color:#1a1a1a}
+      #opening i{display:block;width:44px;height:44px;margin:0 auto;border:6px solid #d3e2e0;border-top-color:#0d5257;border-radius:50%;animation:turn 1s linear infinite}
+      #opening button{min-height:64px;margin-top:16px;padding:12px 32px;border:0;border-radius:16px;background:#0d5257;color:#fff;font:bold 24px sans-serif}
+      #opening.stuck i,#opening:not(.stuck) div{display:none}
+      @keyframes turn{to{transform:rotate(1turn)}}
     </style>
   </head>
   <body>
     <button id="again" type="button">Start again</button>
     <button id="exit" type="button">Exit</button>
-    <main id="app"></main>
+    <main id="app"><div id="opening"><i></i><div role="alert">The page has not opened.<br><span lang="hi">पेज नहीं खुला।</span><br><span lang="mr">पेज उघडलं नाही.</span><br><button type="button">↻ Reload</button></div></div></main>
+    <script>
+      // Weak internet: if any app file fails, the script below never runs. This one needs no other file.
+      // It reloads up to twice by itself, then shows a reload button. The first screen replaces #opening.
+      // Only a reload fetches a failed file again: the browser may remember a failed import.
+      (function () {
+        var box = document.getElementById('opening');
+        var leaving = false;
+        function waiting() { return !leaving && document.getElementById('opening') === box; }
+        function stuck() { if (waiting()) box.className = 'stuck'; }
+
+        // Ask for the page first: reloading with no signal would swap this page for the browser's error page.
+        function reload() {
+          if (!waiting()) return;
+          box.className = '';
+          var timer = setTimeout(stuck, 15000);
+          fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(function (response) {
+            if (!response.ok) throw response.status;
+            if (waiting()) location.reload();
+          }).catch(function () { clearTimeout(timer); stuck(); });
+        }
+
+        box.querySelector('button').onclick = reload;
+        // Until the app starts and sets its own, these two must work as well. Same address as safety/exit.js.
+        document.getElementById('exit').onclick = function () { leaving = true; location.replace('https://www.google.com/search?q=weather'); };
+        document.getElementById('again').onclick = reload;
+
+        setTimeout(stuck, 45000); // A file that hangs. If it still arrives, the app opens as usual.
+        addEventListener('load', function () {
+          var tries = history.state && history.state.tries || 0;
+          if (!waiting()) { if (!leaving) history.replaceState(null, ''); return; }
+          if (tries >= 2) return stuck();
+          history.replaceState({ tries: tries + 1 }, '');
+          setTimeout(reload, 1500 * (tries + 1));
+        });
+      })();
+    </script>
     <script type="module">
       // Real flow. ?mock=1 uses made-up answers and makes no AI call.
       import { start as danger } from './voice/danger.js';
