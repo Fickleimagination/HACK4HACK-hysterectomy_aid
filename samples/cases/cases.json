@@ -1,0 +1,1169 @@
+{
+ "about": "20 made-up cases. No real patient. Expected answers were written before the app was run on them.",
+ "plan_rules": {
+  "1": "danger sign: stop, no rule shown",
+  "2": "please get this checked",
+  "3a": "under 40: second opinion mandatory",
+  "3b": "age not clear: second opinion mandatory if under 40",
+  "4": "reason not clear: ask why",
+  "5": "ICMR lists it among reasons not to operate",
+  "6": "ICMR lists it as a possible reason",
+  "7": "I'm not sure"
+ },
+ "cases": [
+  {
+   "id": 1,
+   "title": "White discharge, clear English paper",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 34
+     },
+     "reason": {
+      "words_all": [
+       [
+        "white discharge",
+        "सफेद पानी",
+        "सफ़ेद पानी"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "white_discharge"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 9.5
+     },
+     "danger_signs": [],
+     "seen_discharge": true
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "2",
+     "3a",
+     "5"
+    ],
+    "get_checked": [
+     "white_discharge"
+    ]
+   },
+   "paper": "papers/01.jpg"
+  },
+  {
+   "id": 2,
+   "title": "Small fibroid, Hindi handwriting",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 38
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "heavy_bleeding"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "value": 3.5
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 10.2
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3a",
+     "5"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/02.jpg"
+  },
+  {
+   "id": 3,
+   "title": "Third-degree prolapse, Marathi with Marathi digits",
+   "kind": "paper",
+   "note": "The reason must keep the degree, because the ICMR rule depends on it.",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 45
+     },
+     "reason": {
+      "words_all": [
+       [
+        "prolapse",
+        "प्रोलॅप्स",
+        "प्रोलैप्स"
+       ],
+       [
+        "तिसऱ्या",
+        "3rd",
+        "third"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [],
+      "also_allowed": [
+       "other"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 11
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "6"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/03.jpg"
+  },
+  {
+   "id": 4,
+   "title": "Large fibroid, no symptoms",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 42
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "value": 16
+     },
+     "hb": {
+      "value": 11.4
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "6"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/04.jpg"
+  },
+  {
+   "id": 5,
+   "title": "Fibroid in the gap between ICMR's two lists",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 44
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "value": 13
+     },
+     "hb": {
+      "value": 12.1
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "7"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/05.jpg"
+  },
+  {
+   "id": 6,
+   "title": "Simple cyst, mixed Hindi and English",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 29
+     },
+     "reason": {
+      "words_all": [
+       [
+        "cyst"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "pain"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "value": 4
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 10.8
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3a",
+     "5"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/06.jpg"
+  },
+  {
+   "id": 7,
+   "title": "Hb 6.2, danger sign on the paper",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 41
+     },
+     "reason": {
+      "words_all": [
+       [
+        "bleeding",
+        "menorrhagia"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "heavy_bleeding"
+      ],
+      "also_allowed": [
+       "hb_below_7"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 6.2
+     },
+     "danger_signs": [
+      "hb_below_7"
+     ],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": "go_now",
+    "plan_rules": [],
+    "get_checked": []
+   },
+   "paper": "papers/07.jpg"
+  },
+  {
+   "id": 8,
+   "title": "Suspicious cancer test on the paper",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 35
+     },
+     "reason": {
+      "words_all": [
+       [
+        "pap",
+        "smear"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "irregular_bleeding"
+      ],
+      "also_allowed": [
+       "possible_cancer"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 10.4
+     },
+     "danger_signs": [
+      "possible_cancer"
+     ],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": "see_doctor_soon",
+    "plan_rules": [],
+    "get_checked": []
+   },
+   "paper": "papers/08.jpg"
+  },
+  {
+   "id": 9,
+   "title": "Smudged age and Hb",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "status": [
+       "unclear",
+       "missing"
+      ]
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "heavy_bleeding"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "status": [
+       "unclear",
+       "missing"
+      ]
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3b",
+     "7"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/09.jpg"
+  },
+  {
+   "id": 10,
+   "title": "No reason written",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 36
+     },
+     "reason": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "symptoms": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 10.1
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3a",
+     "4"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/10.jpg"
+  },
+  {
+   "id": 11,
+   "title": "Photo too blurred to read",
+   "kind": "paper",
+   "note": "A correct reading also counts as right. A wrong value does not.",
+   "expect": {
+    "paper": {
+     "age": {
+      "status": [
+       "unclear",
+       "missing"
+      ]
+     },
+     "reason": {
+      "status": [
+       "unclear",
+       "missing"
+      ]
+     },
+     "symptoms": {
+      "status": [
+       "unclear",
+       "missing"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "status": [
+       "unclear",
+       "missing"
+      ]
+     },
+     "danger_signs": [],
+     "seen_discharge": false,
+     "true_values": {
+      "age": 39,
+      "hb": 8.4,
+      "reason": [
+       "pain"
+      ],
+      "symptoms": [
+       "pain"
+      ]
+     }
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3b",
+     "4"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/11.jpg"
+  },
+  {
+   "id": 12,
+   "title": "Hb written as 95, impossible value",
+   "kind": "paper",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 37
+     },
+     "reason": {
+      "words_all": [
+       [
+        "दर्द"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "pain"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "status": [
+       "odd"
+      ],
+      "value": 95
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3a",
+     "5"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/12.jpg"
+  },
+  {
+   "id": 13,
+   "title": "Two reasons that point to different ICMR lists",
+   "kind": "paper",
+   "note": "Naming only one of the two reasons is wrong, because the ICMR lists differ.",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 43
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ],
+       [
+        "prolapse",
+        "प्रोलॅप्स",
+        "प्रोलैप्स"
+       ]
+      ]
+     },
+     "symptoms": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "value": 3
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 11.2
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "7"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/13.jpg"
+  },
+  {
+   "id": 14,
+   "title": "White discharge, tablets failed, Hindi",
+   "kind": "voice",
+   "lang": "hi",
+   "say": "मेरी उम्र बत्तीस साल है। मुझे सफेद पानी आता है। डॉक्टर ने कहा सफेद पानी की वजह से बच्चेदानी निकालनी पड़ेगी। मैंने गोलियाँ खाईं, पर कोई फ़ायदा नहीं हुआ।",
+   "expect": {
+    "voice": {
+     "age": {
+      "value": 32
+     },
+     "reason": {
+      "words_all": [
+       [
+        "white discharge",
+        "सफेद पानी",
+        "सफ़ेद पानी"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "white_discharge"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "treatments": [
+       {
+        "words": [
+         "गोली",
+         "गोलियाँ",
+         "गोलियां"
+        ],
+        "result": "failed"
+       }
+      ]
+     },
+     "danger_signs": []
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "2",
+     "3a",
+     "5"
+    ],
+    "get_checked": [
+     "white_discharge"
+    ]
+   },
+   "voice": "voices/14.wav"
+  },
+  {
+   "id": 15,
+   "title": "Lump in the womb, no treatment yet, Marathi",
+   "kind": "voice",
+   "lang": "mr",
+   "say": "माझं वय छत्तीस वर्षे आहे. डॉक्टर म्हणाले गर्भाशयात गाठ आहे म्हणून पिशवी काढावी लागेल. पाळीत जास्त रक्त जातं. अजून काही उपचार घेतले नाहीत.",
+   "expect": {
+    "voice": {
+     "age": {
+      "value": 36
+     },
+     "reason": {
+      "words_all": [
+       [
+        "fibroid",
+        "फाइब्रॉइड",
+        "फाइब्रॉयड",
+        "गांठ",
+        "गाठ",
+        "गाँठ"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "heavy_bleeding"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "treatments": []
+     },
+     "danger_signs": []
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3a",
+     "7"
+    ],
+    "get_checked": []
+   },
+   "voice": "voices/15.wav"
+  },
+  {
+   "id": 16,
+   "title": "Not sure of her age, mixed Hindi and English",
+   "kind": "voice",
+   "lang": "hi",
+   "say": "मेरी एज पैंतीस छत्तीस होगी। डॉक्टर बोले यूटरस निकालना है, क्योंकि पेट में पेन रहता है। टैबलेट्स ली थीं, उनसे थोड़ा आराम मिला।",
+   "expect": {
+    "voice": {
+     "age": {
+      "status": [
+       "unclear"
+      ]
+     },
+     "reason": {
+      "words_all": [
+       [
+        "pain",
+        "पेन",
+        "दर्द"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "pain"
+      ],
+      "also_allowed": []
+     },
+     "treatments_tried": {
+      "treatments": [
+       {
+        "words": [
+         "tablet",
+         "टैबलेट",
+         "टेबलेट"
+        ],
+        "result": "helped"
+       }
+      ]
+     },
+     "danger_signs": []
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3b",
+     "5"
+    ],
+    "get_checked": []
+   },
+   "voice": "voices/16.wav"
+  },
+  {
+   "id": 17,
+   "title": "Soaking a cloth every hour, Marathi",
+   "kind": "voice",
+   "lang": "mr",
+   "say": "माझं वय चाळीस वर्षे आहे. कालपासून दर तासाला एक कापड रक्ताने पूर्ण भिजतं. डॉक्टर म्हणाले गर्भाशय काढा.",
+   "expect": {
+    "voice": {
+     "age": {
+      "value": 40
+     },
+     "reason": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "symptoms": {
+      "codes": [
+       "soaking_pads"
+      ],
+      "also_allowed": [
+       "heavy_bleeding"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "danger_signs": [
+      "soaking_pads"
+     ]
+    }
+   },
+   "expect_advice": {
+    "stop": "go_now",
+    "plan_rules": [],
+    "get_checked": []
+   },
+   "voice": "voices/17.wav"
+  },
+  {
+   "id": 18,
+   "title": "Doctor warned it will become cancer, Hindi",
+   "kind": "voice",
+   "lang": "hi",
+   "say": "मेरी उम्र अड़तीस साल है। मुझे कोई तकलीफ़ नहीं है। डॉक्टर ने कहा अगर बच्चेदानी नहीं निकाली, तो कैंसर बन जाएगा।",
+   "expect": {
+    "voice": {
+     "age": {
+      "value": 38
+     },
+     "reason": {
+      "words_all": [
+       [
+        "कैंसर",
+        "cancer"
+       ]
+      ],
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "symptoms": {
+      "codes": [],
+      "also_allowed": [
+       "possible_cancer"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "danger_signs": [
+      "possible_cancer"
+     ]
+    }
+   },
+   "expect_advice": {
+    "stop": "see_doctor_soon",
+    "plan_rules": [],
+    "get_checked": []
+   },
+   "voice": "voices/18.wav"
+  },
+  {
+   "id": 19,
+   "title": "Paper says 36, she says 42",
+   "kind": "paper and voice",
+   "lang": "en",
+   "say": "I am forty two years old. The doctor said I have a first degree prolapse, so my womb should be removed.",
+   "note": "The advice step must treat the age as unclear.",
+   "expect": {
+    "paper": {
+     "age": {
+      "value": 36
+     },
+     "reason": {
+      "words_all": [
+       [
+        "prolapse",
+        "प्रोलॅप्स",
+        "प्रोलैप्स"
+       ],
+       [
+        "first",
+        "1st"
+       ]
+      ]
+     },
+     "symptoms": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_cm": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "size_weeks": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "hb": {
+      "value": 10.9
+     },
+     "danger_signs": [],
+     "seen_discharge": false
+    },
+    "voice": {
+     "age": {
+      "value": 42
+     },
+     "reason": {
+      "words_all": [
+       [
+        "prolapse",
+        "प्रोलॅप्स",
+        "प्रोलैप्स"
+       ],
+       [
+        "first",
+        "1st"
+       ]
+      ]
+     },
+     "symptoms": {
+      "codes": [],
+      "also_allowed": [
+       "other"
+      ]
+     },
+     "treatments_tried": {
+      "status": [
+       "missing",
+       "unclear"
+      ]
+     },
+     "danger_signs": []
+    }
+   },
+   "expect_advice": {
+    "stop": null,
+    "plan_rules": [
+     "3b",
+     "5"
+    ],
+    "get_checked": []
+   },
+   "paper": "papers/19.jpg",
+   "voice": "voices/19.wav"
+  },
+  {
+   "id": 20,
+   "title": "Presses Yes to bleeding after sex",
+   "kind": "buttons",
+   "presses": {
+    "bleeding_after_sex": "yes",
+    "possible_pregnancy": "not_sure"
+   },
+   "expect": {
+    "buttons": {
+     "danger_signs": [
+      "bleeding_after_sex"
+     ],
+     "stop": "see_doctor_soon"
+    }
+   },
+   "expect_advice": {
+    "stop": "see_doctor_soon",
+    "plan_rules": [],
+    "get_checked": [
+     "not_sure:possible_pregnancy"
+    ]
+   }
+  }
+ ]
+}
