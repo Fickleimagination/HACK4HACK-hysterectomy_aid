@@ -5,6 +5,7 @@ import { checkDanger } from '../voice/urgent.js';
 import { hearButton } from '../safety/speak.js';
 import { t } from '../safety/wording.js';
 import { goodScore, makePlan } from './plan.js';
+import { SEND, showSend } from './send.js';
 import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from './sentences.js';
 
 const WAIT_MS = 45000;
@@ -132,6 +133,7 @@ export function start(caseFile, done) {
       el('h1', WORDS.doctor_title[lang]),
       ...(lang === 'en' ? [] : [el('p', WORDS.doctor_title.en, { lang: 'en' })]),
       questionList(advice, id => lang === 'en' ? [QUESTIONS[id].en] : [QUESTIONS[id][lang], QUESTIONS[id].en]),
+      button(SEND.open[lang], '', () => showSend(advice.question_ids, lang, () => showDoctor(advice, back))),
       button('← ' + WORDS.back[lang], 'plain', () => back(advice))
     ]);
   }
