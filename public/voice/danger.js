@@ -1,6 +1,7 @@
 import './offline.js';
 import { QUESTIONS } from '../content/listen.js';
 import { button, el, langOf, show, text } from './ui.js';
+import { hearButton } from './hear.js';
 import { checkDanger } from './urgent.js';
 
 const MILD = ['discharge', 'possible_pregnancy'];
@@ -18,6 +19,7 @@ export function start(caseFile, done) {
       el('p', (answers.length + 1) + ' / ' + QUESTIONS.length, { className: 'small' }),
       el('div', question.icon, { className: 'icon' }),
       el('h1', question[lang]),
+      ...hearButton(question.code, lang),
       button('✅ ' + text('yes', lang), '', () => answer('yes')),
       button('❌ ' + text('no', lang), '', () => answer('no')),
       button('❓ ' + text('not_sure', lang), 'plain', () => answer('not_sure'))

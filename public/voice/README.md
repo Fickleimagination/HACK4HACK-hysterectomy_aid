@@ -27,3 +27,5 @@ Set `caseFile.lang` to `en`, `hi` or `mr` first. Anything else shows English. Im
 Wording lives in `public/content/listen.js` and is still a draft.
 
 Offline: importing `danger.js` also turns on `public/sw.js`. After one visit, the page and every file it loaded open in airplane mode. Files loaded later are saved as they load. `/api` is never saved.
+
+Sound: `...hearButton(id, lang)` adds a "Tap to hear" button, or nothing if that sentence has no recording yet. Nothing plays by itself.

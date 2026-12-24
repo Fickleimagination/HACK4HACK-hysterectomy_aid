@@ -1,5 +1,14 @@
-// DRAFT wording in English, Hindi and Marathi. No speaker has checked it, and nobody has yet
+// DRAFT wording in English, Hindi and Marathi. Except where noted, no speaker has checked it, and nobody has yet
 // compared it with the medical sources by eye. Edit the words here only; the screens use the IDs.
+
+// Recorded sentences: content/audio/<language>/<id>.mp3. Only wording a speaker has checked is recorded.
+// Checked in Marathi on 24 Dec 2026: the seven questions and both urgent messages. The discharge
+// question was not clear to the speaker ("white water" could be sweat), so it has no recording yet.
+// If the words change, make the recording again.
+export const AUDIO = {
+  mr: ['soaking_pads', 'severe_pain', 'cannot_pass_urine', 'bleeding_after_menopause',
+    'bleeding_after_sex', 'possible_pregnancy', 'go_now', 'see_doctor_soon']
+};
 
 export const LANGS = ['en', 'hi', 'mr'];
 
@@ -54,6 +63,7 @@ export const LABELS = {
 };
 
 export const TEXT = {
+  hear: { en: 'Tap to hear', hi: 'सुनने के लिए दबाइए', mr: 'ऐकण्यासाठी दाबा' },
   yes: { en: 'Yes', hi: 'हाँ', mr: 'होय' },
   no: { en: 'No', hi: 'नहीं', mr: 'नाही' },
   not_sure: { en: 'Not sure', hi: 'पता नहीं', mr: 'माहीत नाही' },

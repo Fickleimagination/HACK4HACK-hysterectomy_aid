@@ -1,4 +1,5 @@
 import { LABELS } from '../content/listen.js';
+import { hearButton } from './hear.js';
 import { dangerSigns, stopLevel } from './rules.js';
 import { button, el, langOf, show, text } from './ui.js';
 
@@ -19,6 +20,7 @@ export function checkDanger(caseFile, next, onWrongButton) {
     el('div', level === 'go_now' ? '🏥' : '👩‍⚕️', { className: 'icon' }),
     el('h1', text(level + '_title', lang)),
     el('p', text(level + '_body', lang)),
+    ...hearButton(level, lang),
     el('p', text('why', lang) + ': ' + signs.map(label).join(', ')),
     el('p', text('take_papers', lang))
   ];

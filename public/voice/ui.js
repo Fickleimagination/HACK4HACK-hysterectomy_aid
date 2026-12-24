@@ -9,6 +9,7 @@ const CSS = `
 .listen .sample{background:#fff3c4;border-radius:8px;padding:8px;font-size:16px}
 .listen button,.listen a.call{display:block;box-sizing:border-box;width:100%;min-height:64px;margin:12px 0;padding:12px;border:0;border-radius:12px;font:bold 24px/1.3 sans-serif;color:#fff;background:#24527a;text-decoration:none}
 .listen button.plain{background:#fff;color:#24527a;border:2px solid #24527a}
+.listen button.hear{min-height:48px;padding:6px;font-size:20px}
 .listen button.link{min-height:48px;background:none;color:#24527a;font-size:18px;text-decoration:underline}
 .listen.go_now{background:#b3151b;color:#fff}
 .listen.go_now .small{color:#fff}
