@@ -38,12 +38,22 @@ CATEGORIES = ["white_discharge", "cervicitis", "pain", "prolapse_minor", "prolap
               "fibroid", "heavy_bleeding", "endometriosis", "simple_ovarian_cyst", "ovarian_cyst",
               "other"] + DANGER_REASONS
 # Backs up the sorter: discharge must always lead to "please get this checked".
-DISCHARGE = re.compile(r"discharge|leu[ck]orr?h|\bwd\b|(सफ\S*द|श्वेत)\s*(पानी|प्रदर)|(पांढर|पांढऱ)\S*\s*(पाणी|स्राव|पदर)")
+DISCHARGE = re.compile(r"discharge|leu[ck]orr?h|\bwd\b|safed\s*pa+ni|pandh\S*\s*pa+ni|(सफ\S*द|श्वेत)\s*(पानी|प्रदर)"
+                       r"|(पांढर|पांढऱ)\S*\s*(पाणी|स्राव|पदर|जा)")
 # Used only when Gemini can't answer. Read and Listen look for these danger signs too.
-BACKUP_DANGER = {
-    "possible_cancer": re.compile(r"cancer|carcinoma|malignan|\bcin\b|hyperplasia|कैंसर|कैन्सर|कॅन्सर|कर्करोग"),
-    "bleeding_after_menopause": re.compile(r"menopaus|\bpmb\b"),
-}
+# Each line is one way to say it, and every part of that line must be in the text.
+_BLEEDS = r"bleed|blood|spotting|khoon|khun|rakt|खून|ख़ून|रक्त|ब्लीडिंग"
+_AFTER = r"after|again|since|back|baad|nantar|phir|punha|बाद|नंतर|फिर|पुन्हा|परत"
+_PERIODS_STOPPED = (  # "her periods do not stop" must not match
+    r"(periods?|mahwari|mahavari|maahwari|paa?li|माहवारी|मासिक|पीरियड|पाळी)\S*\s+"
+    r"((?!not\b|never\b|\S*n['’]?t\b)\S+\s+){0,2}(stopped|ended|band|बंद)"
+    r"(?!\s+(ही |ho |hot |हो |होत )?(nahi|नहीं|नही|नाही))")
+_SEX = r"\bsex\b|intercourse|coital|sambandh|संबंध(?!ित)|सम्बन्ध(?!ित)|संभोग|सेक्स"
+BACKUP_DANGER = {sign: [[re.compile(part) for part in line] for line in lines] for sign, lines in {
+    "possible_cancer": [[r"cancer|carcinoma|malignan|\bcin\b|hyperplasia|कैंसर|कैन्सर|कॅन्सर|कर्करोग"]],
+    "bleeding_after_menopause": [[r"menopaus|\bpmb\b|रजोनिवृत्त"], [_PERIODS_STOPPED, _BLEEDS, _AFTER]],
+    "bleeding_after_sex": [[r"\bpcb\b"], [_SEX, _BLEEDS, _AFTER + "|post"]],
+}.items()}
 
 PROMPT = """You sort the reason a woman in rural India was given for an operation to remove her womb.
 You get up to two texts: "paper", from her medical paper, and "voice", from her own speech. They may
@@ -176,7 +186,8 @@ def combine(sorts, texts):
     for name, text in texts.items():
         found[name] = {category for category, phrases in PHRASES.items()
                        if _plain(text) in {_plain(phrase) for phrase in phrases}}
-        seen |= {sign for sign, words in BACKUP_DANGER.items() if words.search(text.casefold())}
+        seen |= {sign for sign, lines in BACKUP_DANGER.items()
+                 if any(all(part.search(text.casefold()) for part in line) for line in lines)}
     return found, seen, False
 
 
