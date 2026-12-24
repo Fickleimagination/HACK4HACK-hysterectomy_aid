@@ -91,10 +91,9 @@ First page under 50 KB. Photos start at about 40 KB; also test 80 and 120 KB. Vo
 
 Live link:
 Working:
-- Guide, on a laptop only: reason sorting, ICMR rules, three doctor questions, score with next steps, "Show this to my doctor". `/advice/why.html` shows judges how an answer was reached. Details in `public/advice/README.md`; tests in `content/README.md`.
+- Guide, connected as the last step of the app: reason sorting, ICMR rules, three doctor questions, score with next steps, "Show this to my doctor". `/advice/why.html` shows judges how an answer was reached. Details in `public/advice/README.md`; tests in `content/README.md`.
 
 Not done:
-- Guide is not connected. `main.py` needs the router from `api/advice.py`, and `public/index.html` still imports `./paper/sample-advice.js` instead of `./advice/advice.js`.
 - Guide's Hindi and Marathi wording is a draft. No speaker or doctor has checked it.
 - Guide has no recordings yet, so the phone's own voice reads it.
 - Guide has not been tried on a real phone or on 2G.
