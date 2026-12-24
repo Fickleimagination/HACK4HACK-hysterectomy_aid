@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try Read</title>
+  </head>
+  <body>
+    <!-- Team test page: runs only the photo and read-back, then shows what it wrote.
+         English, or add ?lang=hi or ?lang=mr. ?kb=40 or ?kb=120 changes the photo size. ?mock=1 uses the fake result. -->
+    <main id="app"></main>
+    <script type="module">
+      import { start as photo, readBack, lastRun } from './paper.js';
+
+      const lang = new URLSearchParams(location.search).get('lang') || 'en';
+      // A stand-in danger part, so the result shows when "discharge" is added to get_checked.
+      photo({ lang, danger: { done: true, signs: [], get_checked: [] } }, (caseFile, info) => {
+        const show = () => {
+          const result = document.createElement('pre');
+          result.textContent = 'photo KB: ' + (lastRun.kb ?? '-') + '\nseconds: ' + (lastRun.seconds ?? '-') + '\n' +
+            JSON.stringify(caseFile, null, 2);
+          document.getElementById('app').replaceChildren(result);
+        };
+        if (info.skipped) show(); else readBack(caseFile, show);
+      });
+    </script>
+  </body>
+</html>

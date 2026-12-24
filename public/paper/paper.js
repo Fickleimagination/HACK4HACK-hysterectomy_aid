@@ -2,11 +2,20 @@ import { LABELS } from '../content/listen.js';
 import { button, el, langOf, show } from '../voice/ui.js';
 import { t } from '../safety/wording.js';
 import { emptyPaper, fakePaper } from './fake-result.js';
+import { shrink } from './shrink.js';
+
+const WAIT_MS = 60000;
+// For the team test page: size of the photo sent and seconds the server took.
+export const lastRun = {};
+
+// The fake result is for ?mock=1 or ?paper=. Only fake mode shows SAMPLE labels.
+export const isFake = () => { const q = new URLSearchParams(location.search); return q.get('mock') === '1' || q.has('paper'); };
 
 const FIELDS = ['age', 'reason', 'symptoms', 'treatments_tried', 'size_cm', 'size_weeks', 'hb'];
 const KEY_FIELDS = ['age', 'reason', 'symptoms', 'hb'];
 
 const sampleNote = (lang, id) => el('p', t('sample_label', lang) + ': ' + t(id, lang), { className: 'sample' });
+const FILLED = ['age', 'reason', 'symptoms', 'treatments_tried', 'size_cm', 'size_weeks', 'hb', 'hospital'];
 
 // Keeps what she already confirmed, and never drops a danger sign.
 function merge(old, fresh) {
@@ -16,28 +25,90 @@ function merge(old, fresh) {
   return fresh;
 }
 
-// Opens the camera. The chosen photo is never read, sent or stored: any photo gives the FAKE result.
-// Calls done(caseFile, { skipped }). skipped is true when she has no paper.
+// Opens the camera. Fake mode: any photo gives the FAKE result and is never read.
+// Real mode: the photo is shrunk, sent to /api/paper and forgotten.
+// Calls done(caseFile, { skipped }). skipped is true when she has no paper, or the read failed and she went on.
 export function start(caseFile, done, again) {
   const lang = langOf(caseFile);
+  const fake = isFake();
   const camera = el('input', '', { type: 'file', accept: 'image/*', hidden: true });
   camera.setAttribute('capture', 'environment');
   camera.onchange = () => {
+    const file = camera.files[0];
     camera.value = '';
-    caseFile.paper = merge(caseFile.paper, fakePaper());
-    done(caseFile, { skipped: false });
+    if (fake) {
+      caseFile.paper = merge(caseFile.paper, fakePaper());
+      return done(caseFile, { skipped: false });
+    }
+    if (file) read(file);
   };
-  show(lang, '', [
-    sampleNote(lang, 'photo_note'),
-    el('div', '📷', { className: 'icon' }),
-    el('h1', t('photo_title', lang)),
-    camera,
-    button('📷 ' + t(again ? 'new_photo' : 'take_photo', lang), '', () => camera.click()),
-    button(t(again ? 'go_on' : 'no_paper', lang), 'plain', () => {
-      caseFile.paper = caseFile.paper || emptyPaper();
-      done(caseFile, { skipped: true });
-    })
-  ]);
+  ask();
+
+  function ask() {
+    show(lang, '', [
+      fake ? sampleNote(lang, 'photo_note') : el('p', t('photo_privacy', lang), { className: 'sample' }),
+      el('div', '📷', { className: 'icon' }),
+      el('h1', t('photo_title', lang)),
+      camera,
+      button('📷 ' + t(again ? 'new_photo' : 'take_photo', lang), '', () => camera.click()),
+      button(t(again ? 'go_on' : 'no_paper', lang), 'plain', skip)
+    ]);
+  }
+
+  function skip() {
+    caseFile.paper = caseFile.paper || emptyPaper();
+    done(caseFile, { skipped: true });
+  }
+
+  async function read(file) {
+    const here = show(lang, '', [el('div', '⏳', { className: 'icon' }), el('h1', t('paper_wait', lang))]);
+    const giveUp = new AbortController();
+    const timer = setTimeout(() => giveUp.abort(), WAIT_MS);
+    // If she exits or leaves the screen, the call is cancelled and the answer is ignored.
+    const watch = setInterval(() => { if (!here.isConnected) giveUp.abort(); }, 250);
+    try {
+      const photo = await shrink(file);
+      if (!here.isConnected) return;
+      const started = Date.now();
+      const response = await fetch('/api/paper', {
+        method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: photo, signal: giveUp.signal
+      });
+      if (!response.ok) throw new Error('paper ' + response.status);
+      const part = await response.json();
+      if (!here.isConnected) return;
+      lastRun.kb = Math.round(photo.size / 102.4) / 10;
+      lastRun.seconds = Math.round((Date.now() - started) / 100) / 10;
+      accept(part);
+    } catch (error) {
+      if (here.isConnected) failed();
+    } finally {
+      clearTimeout(timer);
+      clearInterval(watch);
+    }
+  }
+
+  // Anything that is not a whole paper part counts as a failure. Nothing is filled in.
+  function accept(part) {
+    if (!part || !FILLED.every(name => part[name] && typeof part[name] === 'object') || !Array.isArray(part.danger_signs)) {
+      return failed();
+    }
+    const seen = part.seen_discharge === true;
+    delete part.seen_discharge;
+    caseFile.paper = merge(caseFile.paper, part);
+    const checks = caseFile.danger && caseFile.danger.get_checked;
+    if (seen && checks && !checks.includes('discharge')) checks.push('discharge');
+    done(caseFile, { skipped: false });
+  }
+
+  function failed() {
+    show(lang, '', [
+      el('div', '⚠️', { className: 'icon' }),
+      el('h1', t('try_again', lang)),
+      camera,
+      button('📷 ' + t('new_photo', lang), '', () => camera.click()),
+      button(t('go_on', lang), 'plain', skip)
+    ]);
+  }
 }
 
 // One value per screen, for every value with status "read". Yes confirms it. No makes it unclear.
@@ -51,7 +122,7 @@ export function readBack(caseFile, done) {
     const item = caseFile.paper[name];
     if (item.status !== 'read' || item.confirmed) return next(i + 1);
     show(lang, '', [
-      sampleNote(lang, 'result_note'),
+      ...(isFake() ? [sampleNote(lang, 'result_note')] : []),
       el('p', t(name, lang)),
       el('h1', words(name, item.value)),
       el('p', t('is_right', lang)),

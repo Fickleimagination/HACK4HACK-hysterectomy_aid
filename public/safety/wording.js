@@ -31,6 +31,12 @@ export const W = {
     'Your photo is not read, sent or saved. Any photo shows the same made-up result.',
     'आपकी फ़ोटो पढ़ी, भेजी या सेव नहीं होती। किसी भी फ़ोटो पर वही बनावटी नतीजा दिखेगा।',
     'तुमचा फोटो वाचला, पाठवला किंवा साठवला जात नाही. कोणत्याही फोटोवर तोच बनावट निकाल दिसेल.'),
+  photo_privacy: w(
+    'Your photo is sent to Google to be read. Use made-up papers only. This app does not save it.',
+    'आपकी फ़ोटो पढ़ने के लिए Google को भेजी जाती है। सिर्फ़ बनावटी कागज़ इस्तेमाल कीजिए। यह ऐप इसे सेव नहीं करता।',
+    'तुमचा फोटो वाचण्यासाठी Google ला पाठवला जातो. फक्त बनावट कागद वापरा. हे अॅप तो साठवत नाही.'),
+  paper_wait: w('Please wait. Reading your paper…', 'रुकिए। आपका कागज़ पढ़ रहे हैं…', 'थांबा. तुमचा कागद वाचत आहोत…'),
+  try_again: w('That did not work. Please try again.', 'अभी नहीं हो पाया। फिर से कोशिश कीजिए।', 'आत्ता झालं नाही. पुन्हा प्रयत्न करा.'),
   take_photo: w('Take a photo', 'फ़ोटो लें', 'फोटो घ्या'),
   no_paper: w('I have no paper', 'मेरे पास कागज़ नहीं है', 'माझ्याकडे कागद नाही'),
   result_note: w('Made-up result, not from your photo.', 'बनावटी नतीजा, आपकी फ़ोटो से नहीं।', 'बनावट निकाल, तुमच्या फोटोतून नाही.'),
