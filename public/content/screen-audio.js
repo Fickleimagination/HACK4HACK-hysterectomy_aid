@@ -64,7 +64,7 @@ for (let n = 0; n <= 100; n++) VALUES.add('n' + n);
 const PIECES = { en: VALUES };
 
 // The helplines after "Is anyone forcing you?". The words are in safety/pressure.js.
-const HELP = ['en', 'hi'];
+const HELP = ['en', 'hi', 'mr'];
 
 // A language or a clip that is not here uses the phone's own voice.
 function isRecorded(id, lang) {
