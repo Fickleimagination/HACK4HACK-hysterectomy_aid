@@ -65,14 +65,12 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 
 ### Decisions behind the rules
 
-<!-- Manya: replace each "TO FILL" line, then delete this comment. -->
-
-- **Why these rules, and who checked them:** _TO FILL (Manya): how you chose the ICMR rules, and the name of the second person who compared them with the PDF._
-- **When a case falls between two rules:** _TO FILL (Manya): what the app says, and why. Example: a 3.5 cm fibroid with heavy bleeding._
-- **Few or no children, or age unknown:** unless she has confirmed that she is under 40, the app says, "If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must." _TO FILL (Manya): why you worded it this way._
-- **Childbearing completed:** unless there is a danger sign, every woman hears, "ICMR says this operation should be considered only when you have finished having children." _TO FILL (Manya): why everyone hears it._
-- **The score ("3 of 5 points are clear"):** _TO FILL (Manya): why you added it, how you chose the points, and what it must never be used for._
-- **Who checked the Hindi and Marathi advice:** _TO FILL (Manya): who read it and what changed, or "not checked yet"._
+- **Why these rules, and who checked them:** We used ICMR because it is India's national medical research body, and this page is about exactly this operation. It lists reasons for the operation and reasons against it, so the app can show both. Each rule sentence is stored next to the ICMR line it comes from, in [`content/icmr.json`](content/icmr.json), and we compared those lines with the PDF. A check by a second person and by a doctor is still to be done.
+- **When a case falls between two rules:** It says, "This app is not sure how the ICMR rule fits your case. A doctor needs to explain it." For example, a 3.5 cm fibroid with heavy bleeding is on both of ICMR's lists: small fibroids are a reason not to operate, and fibroids that cause problems are a possible reason to operate. Choosing one list would be a medical decision, so the app doesn't choose. She still gets her three questions.
+- **Few or no children, or age unknown:** unless she has confirmed that she is under 40, the app says, "If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must." ICMR's rule covers women under 40 "and/or" with few children. The app never asks how many children she has, and her age may be missing or misread. Saying "if" gives her the rule without guessing, and she can tell if it applies to her.
+- **Childbearing completed:** unless there is a danger sign, every woman hears, "ICMR says this operation should be considered only when you have finished having children." ICMR says this about the operation in general, not about one illness, and the app doesn't know if she wants more children. She does.
+- **The score ("3 of 5 points are clear"):** A yes or no would sound like medical advice. The score shows what is still not clear, so she knows what to ask. The points come from the health ministry's guidelines: the reason, whether it fits her problems, treatment so far, her age, and for some conditions the size or degree. The exact lines and pages are in [`content/guideline.json`](content/guideline.json). AI judges some points twice, and fixed code checks both answers and does the counting. It is our own count, not a validated medical score. It must never be used to decide if she needs the operation or how urgent it is, and a full score is not a "go ahead". There is no score if there is a danger sign.
+- **Who checked the Hindi and Marathi advice:** Not checked yet. The advice wording is still a draft. It needs a Hindi speaker, a Marathi speaker and a doctor to read it.
 
 ## Built for her phone and her situation
 
@@ -121,7 +119,14 @@ All 5 cases with a danger sign reached the right urgent level, one of them on th
 
 The papers were computer-made images, not real handwriting. We also tried six real Marathi recordings from Google FLEURS: four had no real word errors and two had small ones. Those were general sentences, not medical stories.
 
-**Advice step:** _TO FILL (Manya): your test results after the final rule changes, how many cases, and what it got wrong._
+**Advice step:** We tested this step separately with real Gemini, on made-up cases we wrote ourselves.
+
+| Test | Result |
+|---|---|
+| Sorting her reason, in English, Hindi and Marathi | 28 of 28 right, and no danger sign missed |
+| Points of the score | 28 of 28 right, in 14 cases |
+
+**These results look better than they should.** Earlier runs made mistakes: endometriosis was sorted as "other", and a lump in the womb was marked as not fitting her problems. We improved the AI's instructions using these same cases, so new cases may do worse. We have not yet scored the final advice on the 24 cases above. The fixed rules have their own automatic tests, which use no AI.
 
 ## Limits
 
@@ -132,7 +137,13 @@ The papers were computer-made images, not real handwriting. We also tried six re
 - It can't protect her from pressure, or make sure that another doctor is nearby.
 - She may only find it if a health worker or an NGO shares it with her.
 
-**What comes next:** _TO FILL (Manya): the next steps for the advice part. Ideas: review by a gynaecologist, nearby government hospitals, more languages._
+**What comes next:**
+
+1. A gynaecologist checks the rules, the wording and the "not sure" cases.
+2. Hindi and Marathi speakers check the advice, and women who cut cane tell us if it makes sense to them.
+3. We test the advice on new cases that we did not use to improve it.
+4. The app lists nearby government hospitals where she can ask for a second opinion.
+5. We move to a private, paid AI service before any real patient uses it.
 
 ## How to run it
 
