@@ -240,3 +240,20 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
+
+
+# TEMPORARY: makes the fixed Marathi audio once, then this is removed.
+_SAY = {'soaking_pads': 'दोन तासांपेक्षा जास्त वेळ, दर तासाला एक पॅड किंवा कापड रक्ताने पूर्ण भिजत आहे का?', 'severe_pain': 'ओटीपोटात खूप जोरात, सहन न होणारं दुखत आहे का?', 'cannot_pass_urine': 'लघवी लागली तरी लघवी होत नाही, असं होत आहे का?', 'bleeding_after_menopause': 'मासिक पाळी कायमची बंद झाल्यानंतर पुन्हा रक्त गेलं आहे का?', 'bleeding_after_sex': 'शारीरिक संबंधानंतर रक्त जातं का?', 'possible_pregnancy': 'तुम्ही गरोदर असण्याची शक्यता आहे का?', 'go_now': 'आत्ता लगेच दवाखान्यात जा. हे धोक्याचं लक्षण आहे. उशीर करू नका. सर्वात जवळच्या दवाखान्यात जा.', 'see_doctor_soon': 'शक्य तितक्या लवकर डॉक्टरांना दाखवा. याची डॉक्टरांकडून तपासणी गरजेची आहे. उशीर करू नका.'}
+
+
+@router.get("/api/voice/say")
+def say(id: str):
+    if id not in _SAY:
+        return JSONResponse({"error": "bad_request"}, 400)
+    try:
+        return _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
+            "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
+        }, json.dumps({"text": _SAY[id], "language_code": "mr-IN", "model": "bulbul:v3",
+                       "speaker": "ritu", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
+    except CallFailed as error:
+        return JSONResponse({"error": "try_again", "at": str(error)}, 502)
