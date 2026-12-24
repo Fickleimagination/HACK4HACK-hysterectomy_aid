@@ -247,20 +247,3 @@ async def voice(request: Request, lang: str = "en", show_text: bool = False):
         return JSONResponse({"error": "try_again", "at": str(error)}, 502)
     # Team tests only: sends the text back to the phone that spoke. Still never saved or logged.
     return {**part, "text": transcript} if show_text else part
-
-
-# TEMPORARY: makes the fixed English audio once, then this is removed.
-_SAY = {'soaking_pads': 'Has blood been soaking a full pad or cloth every hour, for more than two hours?', 'severe_pain': 'Do you have very strong pain in your lower belly that you cannot bear?', 'cannot_pass_urine': 'Do you need to pass urine, but it will not come out?', 'bleeding_after_menopause': 'Have you bled again after your periods had stopped for good?', 'bleeding_after_sex': 'Do you bleed after sex?', 'discharge': 'Do you have more white discharge than usual, or does it smell bad?', 'possible_pregnancy': 'Could you be pregnant?', 'go_now': 'Go to a hospital now. This is a danger sign. Do not delay. Go to the nearest hospital.', 'see_doctor_soon': 'See a doctor as soon as you can. A doctor needs to check this. Do not delay.'}
-
-
-@router.get("/api/voice/say")
-def say(id: str):
-    if id not in _SAY:
-        return JSONResponse({"error": "bad_request"}, 400)
-    try:
-        return _post("sarvam tts", "https://api.sarvam.ai/text-to-speech", {
-            "api-subscription-key": os.environ["SARVAM_API_KEY"], "Content-Type": "application/json",
-        }, json.dumps({"text": _SAY[id], "language_code": "en-IN", "model": "bulbul:v3",
-                       "speaker": "ritu", "pace": 0.9, "speech_sample_rate": 24000}).encode(), 40)
-    except CallFailed as error:
-        return JSONResponse({"error": "try_again", "at": str(error)}, 502)

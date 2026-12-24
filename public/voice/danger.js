@@ -1,4 +1,4 @@
-import './offline.js';
+import { saveSounds } from './offline.js';
 import { QUESTIONS } from '../content/listen.js';
 import { button, el, langOf, show, text } from './ui.js';
 import { hearButton } from './hear.js';
@@ -11,6 +11,7 @@ const MILD = ['discharge', 'possible_pregnancy'];
 export function start(caseFile, done) {
   const lang = langOf(caseFile);
   const answers = [];
+  saveSounds(lang);
   ask();
 
   function ask() {

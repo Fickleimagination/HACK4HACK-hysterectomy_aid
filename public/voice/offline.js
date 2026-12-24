@@ -6,11 +6,15 @@ import { audioPath } from './hear.js';
 let touched = false;
 ['pointerdown', 'keydown'].forEach(type => addEventListener(type, () => { touched = true; }, { capture: true }));
 
-async function save() {
-  await navigator.serviceWorker.register('/sw.js');
+async function send(message) {
   const worker = (await navigator.serviceWorker.ready).active;
-  const sounds = Object.keys(AUDIO).flatMap(lang => AUDIO[lang].map(id => audioPath(id, lang)));
-  worker.postMessage({ page: location.pathname, sounds });
+  worker.postMessage({ page: location.pathname, sounds: [], ...message });
+}
+
+// Recordings are about 150 KB a language, so only the one she picked is saved.
+export function saveSounds(lang) {
+  if (!('serviceWorker' in navigator)) return;
+  send({ sounds: (AUDIO[lang] || []).map(id => audioPath(id, lang)) }).catch(() => {});
 }
 
 if ('serviceWorker' in navigator) {
@@ -18,7 +22,8 @@ if ('serviceWorker' in navigator) {
     if (event.data === 'new-version' && !touched) location.reload();
   });
   navigator.serviceWorker.startMessages();
-  const start = () => save().catch(() => {}); // Offline is a bonus: a failure must not break the page.
+  // Offline is a bonus: a failure must not break the page.
+  const start = () => navigator.serviceWorker.register('/sw.js').then(() => send()).catch(() => {});
   if (document.readyState === 'complete') start();
   else addEventListener('load', start);
 }

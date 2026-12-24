@@ -55,7 +55,13 @@ async function update(event) {
   const version = await liveVersion();
   const name = 'app-' + version;
   const pages = new Set(['/', page]);
-  if (old) (await old.keys()).map(pathOf).filter(path => /(\/|\.html)$/.test(path)).forEach(path => pages.add(path));
+  const wanted = new Set(sounds);
+  if (old) {
+    for (const path of (await old.keys()).map(pathOf)) {
+      if (/(\/|\.html)$/.test(path)) pages.add(path);
+      if (path.endsWith('.mp3')) wanted.add(path);
+    }
+  }
 
   if (name !== oldName || !await old.match(page)) {
     const files = await collect(pages);
@@ -71,7 +77,7 @@ async function update(event) {
 
   // Recordings last and one at a time, so they don't hold up her own use on 2G.
   const set = await caches.open(name);
-  for (const path of sounds) {
+  for (const path of wanted) {
     if (!await set.match(path)) await set.add(path);
   }
 }
