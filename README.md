@@ -255,7 +255,7 @@ node --test content/test_plan.mjs
 | Job | What we use |
 |---|---|
 | Phone app | Plain HTML and JavaScript, with no framework and no build step |
-| Server | Python with FastAPI, hosted on Render's free plan. An older version on [Vercel](https://sahi-sawaal.vercel.app) is our backup |
+| Server | Python with FastAPI, hosted on Render's free plan. |
 | Reading papers, and sorting speech and reasons | Google Gemini (`gemini-3.5-flash-lite`, with `gemini-3.1-flash-lite` as backup) |
 | Speech to text | Sarvam `saaras:v4` |
 | Spoken voice | Sarvam `bulbul:v3`, Kavitha voice, mostly recorded in advance; the phone's own voice where there is no recording |
