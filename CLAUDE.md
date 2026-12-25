@@ -77,7 +77,7 @@ If paper and voice disagree on a value, treat it as `unclear`.
 - Say "do not delay" only for danger signs or possible cancer, never for a reason ICMR lists for surgery.
 - Never write new medical text or say "you're fine", "you don't need surgery" or "the doctor is wrong".
 - Every answer ends with "ask a doctor these questions".
-- No sound ever plays by itself. On the language and "Are you alone?" screens, "Tap to hear" reads only the choices on the screen, nothing about pressure or surgery. One tap leaves and clears the case.
+- No sound ever plays by itself. On the language and "Are you alone?" screens, "Tap to hear" reads only the choices on the screen and which button is which, nothing about pressure or surgery. One tap leaves and clears the case.
 - Never store or log photos, audio or answers.
 - Never put API keys in `public/` or in git.
 - Made-up papers and voices only. Never real patient papers, names, Aadhaar, bank details or OTPs. On the free tier, Google uses what we send to improve its products, and people may read it.

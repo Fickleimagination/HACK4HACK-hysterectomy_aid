@@ -37,14 +37,16 @@ export function stop() {
 const spoken = words => words.replace(/[?？؟]/g, ',').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
 
 // words is one text in her language, or a list of [language, text] on the screen where she picks one.
+// A third item names a language whose voice may read that line when the phone has none for its own.
 const linesOf = (lang, words) => Array.isArray(words) ? words : [[lang, words]];
 
 function say(lang, words) {
   stop(); // a quick second tap cancels the first, so only the last tap speaks
   const speak = () => {
     waiting = null;
-    linesOf(lang, words).forEach(([each, text]) => {
-      const voice = voiceFor(each);
+    linesOf(lang, words).forEach(([each, text, standIn]) => {
+      let voice = voiceFor(each);
+      if (voice === null && standIn) voice = voiceFor(standIn);
       if (voice === null) return; // never read in the wrong language
       const line = new SpeechSynthesisUtterance(spoken(text));
       line.lang = voice ? voice.lang : TAGS[each];
