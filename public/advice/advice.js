@@ -1,5 +1,6 @@
 import { LABELS, QUESTIONS as DANGER_QUESTIONS } from '../content/listen.js';
 import { adviceClips, OFFLINE_QUESTIONS } from '../content/advice-audio.js';
+import { screenClips } from '../content/screen-audio.js';
 import { button, el, langOf, show, steps as bar } from '../voice/ui.js';
 import { checkDanger } from '../voice/urgent.js';
 import { hearButton } from '../safety/speak.js';
@@ -10,6 +11,7 @@ import { SEND, showSend } from './send.js';
 import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from './sentences.js';
 
 const WAIT_MS = 45000;
+const RETRY_MS = [1500, 3000, 5000, 8000]; // pauses before each quiet retry
 const CHECK_STYLE = 'background:#ffe2b8;border-radius:12px;padding:12px;font-weight:bold';
 // The same words as DISCHARGE in api/advice.py.
 const DISCHARGE = /discharge|leu[ck]orr?h|\bwd\b|safed\s*pa+ni|pandh\S*\s*pa+ni|(सफ\S*द|श्वेत)\s*(पानी|प्रदर)|(पांढर|पांढऱ)\S*\s*(पाणी|स्राव|पदर|जा)/i;
@@ -35,12 +37,12 @@ export function start(caseFile, done) {
     const watch = setInterval(() => { if (!here.isConnected) giveUp.abort(); }, 250);
     try {
       const { danger, paper, voice } = caseFile;
-      const response = await fetch('/api/advice?score=1' + (isFake() ? '&mock=1' : ''), {
+      const response = await reach('/api/advice?score=1' + (isFake() ? '&mock=1' : ''), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lang, danger, paper, voice }),
         signal: giveUp.signal
-      }).catch(error => { error.noInternet = error.name !== 'AbortError'; throw error; });
+      });
       if (!response.ok) throw new Error('advice ' + response.status);
       const { score: points, ...advice } = await response.json();
       if (!here.isConnected) return;
@@ -50,19 +52,31 @@ export function start(caseFile, done) {
       if (advice.stop) urgent(advice);
       else answer(advice);
     } catch (error) {
-      if (here.isConnected) notReached(error.noInternet);
+      if (here.isConnected) notReached(!navigator.onLine);
     } finally {
       clearTimeout(timer);
       clearInterval(watch);
     }
   }
 
-  // No answer came, most often because there is no internet. Nothing here is about her case: these are
+  // A dropped connection or a server that is restarting: tries again by itself while she sees the
+  // waiting screen. A phone that says it is offline gets the no-internet screen at once.
+  async function reach(url, options) {
+    for (let i = 0; ; i++) {
+      const response = await fetch(url, options).catch(error => {
+        if (options.signal.aborted || !navigator.onLine || i === RETRY_MS.length) throw error;
+      });
+      if (response && (![502, 503, 504].includes(response.status) || i === RETRY_MS.length)) return response;
+      await new Promise(done => setTimeout(done, RETRY_MS[i]));
+    }
+  }
+
+  // No answer came. noInternet: the phone itself says it is offline. Nothing here is about her case: these are
   // the three questions the server itself gives when no reason is clear, and they fit every case.
   // What she must get checked still comes first. Her answers stay in memory, so "Try again" works.
   function notReached(noInternet) {
     const advice = { question_ids: OFFLINE_QUESTIONS, get_checked: thingsToCheck() };
-    const back = () => notReached(noInternet);
+    const back = () => (noInternet && navigator.onLine ? ask() : notReached(noInternet));
     const title = noInternet ? WORDS.no_internet[lang] : t('try_again', lang);
     const checks = checkList(advice);
     const lines = [
@@ -70,19 +84,22 @@ export function start(caseFile, done) {
       SENTENCES.s_ask_doctor[lang]
     ];
     // Read first once it has a recording: content/audio/<language>/advice/no_internet.mp3 and its mark in RECORDED.
-    const first = noInternet && adviceClips(['no_internet'], lang) ? ['no_internet'] : [];
-    const ids = [...first, ...(checks ? ['s_get_checked'] : []), 's_ask_doctor', ...OFFLINE_QUESTIONS];
-    show(lang, '', [
+    const intro = (noInternet ? adviceClips(['no_internet'], lang) : screenClips(['try_again'], lang)) || [];
+    const ids = [...(checks ? ['s_get_checked'] : []), 's_ask_doctor', ...OFFLINE_QUESTIONS];
+    const clips = adviceClips(withChecks(advice, ids, 's_get_checked'), lang);
+    const here = show(lang, '', [
       el('div', '⚠️', { className: 'icon' }),
       el('h1', title),
       button('🔄 ' + WORDS.retry[lang], '', ask),
       ...(checks ? [el('p', lines[0], { style: CHECK_STYLE })] : []),
       el('p', lines[lines.length - 1], { style: 'font-weight:bold;font-size:22px' }),
       questionList(advice, id => [QUESTIONS[id][lang]]),
-      ...hear(withChecks(advice, ids, 's_get_checked'), [title, ...lines].concat(OFFLINE_QUESTIONS.map(id => QUESTIONS[id][lang]))),
+      hearButton(lang, [title, ...lines, ...OFFLINE_QUESTIONS.map(id => QUESTIONS[id][lang])].join(' '), clips && intro.concat(clips)),
       button(WORDS.show_doctor[lang], 'plain', () => showDoctor(advice, back)),
       button(NEAR.open[lang], 'plain', () => showHospitals(lang, back))
     ]);
+    // The internet is back while she is on this screen: get her advice without a tap.
+    addEventListener('online', () => { if (here.isConnected) ask(); }, { once: true });
   }
 
   // The same rule as the server: discharge anywhere, confirmed or not, always gets checked.
