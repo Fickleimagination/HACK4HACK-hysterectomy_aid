@@ -16,8 +16,9 @@ export const W = {
   skip: w('Skip', 'छोड़ें', 'वगळा'),
   alone_no: w('No, someone is with me', 'नहीं, कोई मेरे साथ है', 'नाही, कोणी माझ्यासोबत आहे'),
 
-  // Spoken only, after the choices on "Are you alone?". Same words as the recorded button guide (content/audio/<language>/buttons.mp3).
-  alone_buttons: w('Press the yellow button for yes, the green button for no.', 'हाँ के लिए पीला बटन दबाइए। नहीं के लिए हरा बटन दबाइए।', 'होय असेल तर पिवळं बटण दाबा. नाही असेल तर हिरवं बटण दाबा.'),
+  // Spoken only, on "Are you alone?", each right after its answer. Same words as the recorded button guide (content/audio/<language>/buttons.mp3).
+  alone_yes_button: w('Press the yellow button for yes.', 'हाँ के लिए पीला बटन दबाइए।', 'होय असेल तर पिवळं बटण दाबा.'),
+  alone_no_button: w('The green button for no.', 'नहीं के लिए हरा बटन दबाइए।', 'नाही असेल तर हिरवं बटण दाबा.'),
 
   pressure_title: w('Is anyone forcing you?', 'क्या कोई आप पर ज़बरदस्ती कर रहा है?', 'कोणी तुमच्यावर जबरदस्ती करत आहे का?'),
   pressure_body: w('This is your decision. You can ask for time.', 'यह फ़ैसला आपका है। आप समय माँग सकती हैं।', 'हा निर्णय तुमचा आहे. तुम्ही वेळ मागू शकता.'),
