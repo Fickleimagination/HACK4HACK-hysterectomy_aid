@@ -154,7 +154,7 @@ The first try matched 18 of 24. It showed that we said nothing about a second op
 
 - It can only tell what is written on her paper, not whether the diagnosis is true.
 - ICMR's rules don't cover every case, and they are advisory. A doctor may have good reasons that aren't on the paper.
-- We have tried the live app only in a desktop browser at phone size, not on a real phone.
+- Real-phone testing is very limited: one team member did a short check in Marathi and found that Marathi was missing on the first page. We have changed the first page's sound to fix that, but have not checked the fix on a phone yet. On a phone with no Marathi voice, "Are you alone?" still has no sound button in Marathi. We tried Hindi and English only in a desktop browser at phone size, with made-up microphone answers.
 - No cane cutter has tested it. Rural Marathi, background noise and real handwriting need much more testing.
 - Two AI readings can make the same mistake, and she may not be able to read the paper herself to catch it.
 - It can't protect her from pressure, or make sure that another doctor is nearby.
