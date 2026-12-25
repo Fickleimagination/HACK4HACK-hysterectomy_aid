@@ -10,7 +10,11 @@ She shows the app her medical paper, or just talks to it. It tells her what her 
 
 ## Try it yourself
 
-This is one full made-up case, start to finish. It takes a few minutes, in any browser, on a phone or a laptop. We ran these exact steps on the live app on 25 December 2026. The AI reads the paper fresh each time, so small details may differ.
+There are two tests: **reading a paper**, and **[speaking to it](#test-2-speak-to-it-please-dont-skip-this-one)**. Please do both. They take a few minutes, in any browser, on a phone or a laptop.
+
+### Test 1: Show it a paper
+
+This is one full made-up case, start to finish. We ran these exact steps on the live app on 25 December 2026. The AI reads the paper fresh each time, so small details may differ.
 
 **The case:** a woman aged 34 has had white discharge for six months. A clinic has told her to have her womb removed.
 
@@ -49,12 +53,39 @@ It does not tell her whether to have the operation.
 - **Government hospitals near me**, then **Beed**, shows Civil Hospital Beed, Government Women's Hospital Neknoor (about 25 km) and Rural Hospital Raimoha (about 30 km), with phone numbers. These are real hospitals, so please don't call them as a test.
 - **Show this to my doctor** shows only the three questions, ready to show or send.
 
-**Two quick extras**
+### Test 2: Speak to it (please don't skip this one)
+
+The app is built for women who would rather talk than read, so this is the part we most want you to try. You don't need a paper. Your voice goes to Sarvam and the text to Google, so please use made-up details only.
+
+1. Open https://sahi-sawaal.onrender.com again, choose a language, and tap **Yes, I am alone**.
+2. Tap **No** to all seven danger questions, and **No** to "Is anyone forcing you?"
+3. Tap **Speak**. If the browser asks, allow the microphone.
+4. Say this, or tell it in your own words. Recording stops by itself after 20 seconds.
+
+   > **English:** I cut sugarcane and I am 38. My periods are very heavy and they come at odd times. The doctor said I have a fibroid, so my womb must come out. I took tablets for two months, but they did not help.
+
+5. Tap **Done**. The app then reads back what it understood, one detail at a time. You should see:
+
+   | Detail | What it should show |
+   |---|---|
+   | Age | 38 years |
+   | Reason for the operation | fibroid |
+   | Problems | heavy bleeding, bleeding at odd times |
+   | Treatment so far | tablets (did not help) |
+
+6. Tap **Yes** if a detail is right. If one is wrong, tap **No** or **Record again**. If something was unclear, the app asks you to say it again.
+7. On the photo page, tap **I have no paper**.
+
+**The answer you should get:** a second opinion is a must because she is under 40, and "ICMR lists a fibroid that causes problems as a possible reason for surgery, especially if medicines have not worked." One of the three doctor questions is "What is the size, and which test shows it?", because she never said the size. **What do I do next?** shows "4 of 5 points in the government guidelines are clear".
+
+This is a different answer from the paper test, because it is a different case. It still does not tell her whether to have the operation.
+
+**What we ran:** a team member tried this story once out loud on the live app on 25 December 2026, and it worked. The details and answer above come from a separate run where we put those details in by hand in place of the speech step. Speech can be heard differently each time, so your result may differ.
+
+### Two quick extras
 
 - **A danger sign:** start again and answer **Yes** to the first danger question. The app stops at once and shows "Go to a hospital now". Please don't tap "Call 112", because it is the real emergency number.
 - **No internet:** open the app, choose a language, answer "Are you alone right now?" and wait about 20 seconds. Then turn on airplane mode and reload. Go through the questions, then tap **I do not want to speak** and **I have no paper**. You still get three general questions for a doctor and the hospital list.
-
-**Optional, to try the microphone:** at step 7, tap **Speak** and say, in English, Hindi or Marathi: "I am 34. The doctor said to remove my womb because of white discharge. I have not had any treatment." We did not include this in the run above, so your result may differ from the one shown. Please use made-up details only.
 
 ## The story
 
@@ -118,11 +149,11 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 - **Few or no children, or age unknown:** unless she has confirmed that she is under 40, the app says, "If you are under 40, or have few or no children, ICMR says a second opinion from a qualified gynaecologist is a must." ICMR's rule covers women under 40 "and/or" with few children. The app never asks how many children she has, and her age may be missing or misread. Saying "if" gives her the rule without guessing, and she can tell if it applies to her.
 - **Childbearing completed:** unless there is a danger sign, every woman hears, "ICMR says this operation should be considered only when you have finished having children." ICMR says this about the operation in general, not about one illness, and the app doesn't know if she wants more children. She does.
 - **The score ("3 of 5 points are clear"):** A yes or no would sound like medical advice. The score shows what is still not clear, so she knows what to ask. The points come from the health ministry's guidelines: the reason, whether it fits her problems, treatment so far, her age, and for some conditions the size or degree. The exact lines and pages are in [`content/guideline.json`](content/guideline.json). AI judges some points twice, and fixed code checks both answers and does the counting. It is our own count, not a validated medical score. It must never be used to decide if she needs the operation or how urgent it is, and a full score is not a "go ahead". There is no score if there is a danger sign.
-- **Who checked the Hindi and Marathi advice:** Our team has confirmed the Hindi and Marathi wording of the advice and the hospital page. No doctor has read any of it yet.
+- **Who checked the Hindi and Marathi advice:** The team reviewed the wording of the advice and the hospital page, but we can't confirm that a Marathi speaker checked it. No doctor has read any of it yet.
 
 ## Built for her phone and her situation
 
-- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. We chose this voice, Sarvam's Kavitha, on purpose: of the voices we tried, we felt it best matched the natural rise and fall of Indian English, Hindi and Marathi. Where there is no recording and the phone has no voice for her language, the button is hidden.
+- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. We chose this voice, Sarvam's Kavitha, on purpose: of the voices we tried, we felt it best matched the natural rise and fall of Indian English and Indian languages. Where there is no recording and the phone has no voice for her language, the button is hidden.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
 - **No signal:** after one visit in which she picks her language and gets past "Are you alone?", the danger questions and their recordings work offline. The last page then shows three general questions for a doctor and the government hospital list. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
@@ -200,7 +231,7 @@ The first try matched 18 of 24. It showed that we said nothing about a second op
 
 - It can only tell what is written on her paper, not whether the diagnosis is true.
 - ICMR's rules don't cover every case, and they are advisory. A doctor may have good reasons that aren't on the paper.
-- Real-phone testing is very limited: one team member did a short check in Marathi and found that Marathi was missing on the first page. Both first pages now play recordings in all three languages, but we have not checked them on a phone yet. We tried Hindi and English only in a desktop browser at phone size, with made-up microphone answers.
+- Real-phone testing is very limited: one team member did a short check in Marathi and found that Marathi was missing on the first page. Both first pages now play recordings in all three languages, but we have not checked them on a phone yet. We tried Hindi and English only in a desktop browser at phone size, with made-up microphone answers. Since then, a team member has tried one spoken story on the live app, and it worked. That is one try, not a test score.
 - No cane cutter has tested it. Rural Marathi, background noise and real handwriting need much more testing.
 - Two AI readings can make the same mistake, and she may not be able to read the paper herself to catch it.
 - It can't protect her from pressure, or make sure that another doctor is nearby.
