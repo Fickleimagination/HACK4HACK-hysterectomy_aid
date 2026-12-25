@@ -8,6 +8,54 @@ She shows the app her medical paper, or just talks to it. It tells her what her 
 
 > This is a hackathon prototype. No doctor has reviewed it and no patient has used it. Please test it only with made-up papers and stories.
 
+## Try it yourself
+
+This is one full made-up case, start to finish. It takes a few minutes, in any browser, on a phone or a laptop. We ran these exact steps on the live app on 25 December 2026. The AI reads the paper fresh each time, so small details may differ.
+
+**The case:** a woman aged 34 has had white discharge for six months. A clinic has told her to have her womb removed.
+
+**Before you start,** save this made-up paper: [open it here](samples/cases/papers/01.jpg) and download it. On a phone, you can instead open it on another screen and photograph it.
+
+<img src="samples/cases/papers/01.jpg" alt="Made-up clinic paper: age 34, white discharge since 6 months, Hb 9.5, advised hysterectomy for white discharge" width="260">
+
+Now open **https://sahi-sawaal.onrender.com**. Tap "Tap to hear" on any page to have it read aloud.
+
+| | The app asks | You tap | You should see |
+|---|---|---|---|
+| 1 | Language | **English** (or Hindi or Marathi) | "Are you alone right now?" |
+| 2 | Are you alone right now? | **Yes, I am alone** | The first of seven danger questions |
+| 3 | Danger questions 1 to 5 (heavy bleeding, severe pain and so on) | **No** each time | The next question |
+| 4 | Question 6: more white discharge than usual? | **Yes** | Question 7 |
+| 5 | Question 7: could you be pregnant? | **No** | "Is anyone forcing you?" |
+| 6 | Is anyone forcing you? | **No** | The microphone page |
+| 7 | Say your age, reason, problems and treatment | **I do not want to speak** | The photo page |
+| 8 | Take a photo of your paper | **Take a photo**, choose the paper, then **Use this photo** | "Reading your paper…", then "Do you have another page?" |
+| 9 | Do you have another page? | **No** | What it read, one detail at a time |
+| 10 | Is this right? | **Yes** each time | Age 34 years. Reason: white discharge. Problems: white discharge. Hb 9.5 g/dL |
+
+**The answer you should get**
+
+- "Please get this checked by a doctor: white discharge".
+- "You are under 40. ICMR says a second opinion from a qualified gynaecologist is a must."
+- "ICMR lists white discharge among the reasons for which the womb should not be removed. Ask the doctor what else was found."
+- "ICMR says this operation should be considered only when you have finished having children."
+- Three questions for the doctor: "What other treatment can I have?", "Which test shows that I need this operation?" and "Where can I get a second opinion from another gynaecologist?"
+
+It does not tell her whether to have the operation.
+
+**Then try the buttons below the answer**
+
+- **What do I do next?** gives her steps, and shows "2 of 4 points in the government guidelines are clear". The paper does not mention any treatment so far, so the app marks that point with a question mark and does not guess.
+- **Government hospitals near me**, then **Beed**, shows Civil Hospital Beed, Government Women's Hospital Neknoor (about 25 km) and Rural Hospital Raimoha (about 30 km), with phone numbers. These are real hospitals, so please don't call them as a test.
+- **Show this to my doctor** shows only the three questions, ready to show or send.
+
+**Two quick extras**
+
+- **A danger sign:** start again and answer **Yes** to the first danger question. The app stops at once and shows "Go to a hospital now". Please don't tap "Call 112", because it is the real emergency number.
+- **No internet:** open the app once, wait about 15 seconds, turn on airplane mode and reload. Go through the questions, then tap **I do not want to speak** and **I have no paper**. You still get three general questions for a doctor and the hospital list.
+
+**Optional, to try the microphone:** at step 7, tap **Speak** and say, in English, Hindi or Marathi: "I am 34. The doctor said to remove my womb because of white discharge. I have not had any treatment." We did not include this in the run above, so your result may differ from the one shown. Please use made-up details only.
+
 ## The story
 
 Picture a made-up woman, 34, who cuts sugarcane for half the year. She sees a doctor about white discharge and comes home with a slip that says to remove her womb. She can't read the slip. She doesn't know that there is a national rule about this, or what to ask.
@@ -76,7 +124,7 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 
 - **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. Where there is no recording and the phone has no voice for her language, the button is hidden.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
-- **No signal:** after one visit, the danger questions and their recordings work offline. Reading a paper, understanding speech and the ICMR answer need internet.
+- **No signal:** after one visit, the danger questions and their recordings work offline. The last page then shows three general questions for a doctor and the government hospital list. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
 - **A second opinion nearby:** she taps her taluka in Beed and sees three government hospitals with phone numbers, and the road distance where we have it. If one of them told her to have the operation, she can swap it for another. The app tells her to call first and ask which day a gynaecologist is there.
 - **Pressure:** if she is alone, it asks, "Is anyone forcing you?" It can show the numbers for women's help (181), emergencies (112) and free legal aid (15100). Her answer is never saved or sent.
