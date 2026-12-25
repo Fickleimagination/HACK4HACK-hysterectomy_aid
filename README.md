@@ -52,7 +52,7 @@ It does not tell her whether to have the operation.
 **Two quick extras**
 
 - **A danger sign:** start again and answer **Yes** to the first danger question. The app stops at once and shows "Go to a hospital now". Please don't tap "Call 112", because it is the real emergency number.
-- **No internet:** open the app once, wait about 15 seconds, turn on airplane mode and reload. Go through the questions, then tap **I do not want to speak** and **I have no paper**. You still get three general questions for a doctor and the hospital list.
+- **No internet:** open the app, choose a language, answer "Are you alone right now?" and wait about 20 seconds. Then turn on airplane mode and reload. Go through the questions, then tap **I do not want to speak** and **I have no paper**. You still get three general questions for a doctor and the hospital list.
 
 **Optional, to try the microphone:** at step 7, tap **Speak** and say, in English, Hindi or Marathi: "I am 34. The doctor said to remove my womb because of white discharge. I have not had any treatment." We did not include this in the run above, so your result may differ from the one shown. Please use made-up details only.
 
@@ -124,7 +124,7 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 
 - **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. We chose this voice, Sarvam's Kavitha, on purpose: of the voices we tried, we felt it best matched the natural rise and fall of Indian English, Hindi and Marathi. Where there is no recording and the phone has no voice for her language, the button is hidden.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
-- **No signal:** after one visit, the danger questions and their recordings work offline. The last page then shows three general questions for a doctor and the government hospital list. Reading a paper, understanding speech and the ICMR answer need internet.
+- **No signal:** after one visit in which she picks her language and gets past "Are you alone?", the danger questions and their recordings work offline. The last page then shows three general questions for a doctor and the government hospital list. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
 - **A second opinion nearby:** she taps her taluka in Beed and sees three government hospitals with phone numbers, and the road distance where we have it. If one of them told her to have the operation, she can swap it for another. The app tells her to call first and ask which day a gynaecologist is there.
 - **Pressure:** if she is alone, it asks, "Is anyone forcing you?" It can show the numbers for women's help (181), emergencies (112) and free legal aid (15100). Her answer is never saved or sent.
