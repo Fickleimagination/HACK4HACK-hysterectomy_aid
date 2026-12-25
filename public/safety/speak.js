@@ -14,7 +14,8 @@ const norm = tag => String(tag).toLowerCase().replace('_', '-'); // some phones 
 function voiceFor(lang) {
   const voices = speechSynthesis.getVoices();
   if (!voices.length) return undefined;
-  const same = voices.filter(voice => norm(voice.lang).split('-')[0] === lang);
+  const same = voices.filter(voice => norm(voice.lang).split('-')[0] === lang
+    && (navigator.onLine || voice.localService !== false)); // some voices need the internet
   return same.find(voice => norm(voice.lang) === norm(TAGS[lang])) || same[0] || null;
 }
 

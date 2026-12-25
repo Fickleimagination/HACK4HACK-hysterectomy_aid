@@ -1,6 +1,6 @@
 # Advice (owner: Guide)
 
-`advice.js` exports `start(caseFile, done)`. It sends the case file to `/api/advice`, writes `caseFile.advice` and shows the answer. `done` is optional, because this is the last screen. If the reason itself is a danger sign, it shows Listen's urgent screen instead.
+`advice.js` exports `start(caseFile, done)`. It sends the case file to `/api/advice`, writes `caseFile.advice` and shows the answer. Without internet it shows three general questions for the doctor and the hospital list, and says to try again. `done` is optional, because this is the last screen. If the reason itself is a danger sign, it shows Listen's urgent screen instead.
 
 `sentences.js` holds the words for every `s_` and `q_` ID. DRAFT: no speaker or doctor has checked them.
 

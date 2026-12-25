@@ -1,7 +1,7 @@
 // Recordings for the advice, "Send these questions" and hospital screens: content/audio/<language>/advice/<id>.mp3,
 // or /hospitals/<id>.mp3 for the hospital lines (n_), taluka names (t_) and hospital names (h_).
-// Same voice as the danger questions. They are fetched when the screen opens, never saved ahead,
-// because one language is about 2 MB.
+// Same voice as the danger questions. They are fetched when the screen opens, because one language is
+// about 2 MB. Only the lines for the "no internet" screen are saved ahead (offlineClips).
 import { AUDIO, LABELS, QUESTIONS as DANGER_QUESTIONS } from './listen.js';
 import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from '../advice/sentences.js';
 
@@ -90,4 +90,14 @@ export function adviceClips(ids, lang, more = {}) {
     return words && (RECORDED[lang] || {})[id] === mark(words) ? '/content/audio/' + lang + (/^[nth]_/.test(id) ? '/hospitals/' : '/advice/') + id + '.mp3' : null;
   });
   return ids.length && paths.every(Boolean) ? paths : null;
+}
+
+// The three questions shown when the server can't be reached: the ones it gives when no reason is clear.
+export const OFFLINE_QUESTIONS = ['q_why', 'q_other_treatment', 'q_second_opinion'];
+
+// Recordings that screen may need, about 130 KB a language. Those without a recording are left out.
+export function offlineClips(lang) {
+  const ids = ['s_ask_doctor', ...OFFLINE_QUESTIONS, 's_get_checked', 'c_white_discharge',
+    ...DANGER_QUESTIONS.map(one => 'c_' + one.code)];
+  return [...new Set(ids.flatMap(id => adviceClips([id], lang) || []))];
 }

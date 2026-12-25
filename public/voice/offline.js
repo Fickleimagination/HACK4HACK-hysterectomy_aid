@@ -1,5 +1,6 @@
 import { AUDIO } from '../content/listen.js';
 import { languageClips, screenClips } from '../content/screen-audio.js';
+import { offlineClips } from '../content/advice-audio.js';
 import { audioPath } from './hear.js';
 
 // Asks sw.js to save this version of the app, so the next visit works in airplane mode.
@@ -12,11 +13,12 @@ async function send(message) {
   worker.postMessage({ page: location.pathname, sounds: [], ...message });
 }
 
-// Recordings are about 250 KB a language, so only the one she picked is saved.
+// Only the language she picked is saved, about 550 KB of recordings.
 // "Are you alone?" and the pressure screen work offline too, so their recordings are saved with them.
+// The last screen shows the questions for the doctor without internet, so those are saved too, last.
 export function saveSounds(lang) {
   if (!('serviceWorker' in navigator)) return;
-  send({ sounds: [...(AUDIO[lang] || []).map(id => audioPath(id, lang)), ...(screenClips(['alone'], lang) || []), ...(screenClips(['pressure'], lang) || []), ...(screenClips(['help'], lang) || [])] }).catch(() => {});
+  send({ sounds: [...(AUDIO[lang] || []).map(id => audioPath(id, lang)), ...(screenClips(['alone'], lang) || []), ...(screenClips(['pressure'], lang) || []), ...(screenClips(['help'], lang) || []), ...(screenClips(['try_again'], lang) || []), ...offlineClips(lang)] }).catch(() => {});
 }
 
 if ('serviceWorker' in navigator) {

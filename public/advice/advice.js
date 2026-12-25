@@ -1,5 +1,5 @@
 import { LABELS, QUESTIONS as DANGER_QUESTIONS } from '../content/listen.js';
-import { adviceClips } from '../content/advice-audio.js';
+import { adviceClips, OFFLINE_QUESTIONS } from '../content/advice-audio.js';
 import { button, el, langOf, show, steps as bar } from '../voice/ui.js';
 import { checkDanger } from '../voice/urgent.js';
 import { hearButton } from '../safety/speak.js';
@@ -10,6 +10,9 @@ import { SEND, showSend } from './send.js';
 import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from './sentences.js';
 
 const WAIT_MS = 45000;
+const CHECK_STYLE = 'background:#ffe2b8;border-radius:12px;padding:12px;font-weight:bold';
+// The same words as DISCHARGE in api/advice.py.
+const DISCHARGE = /discharge|leu[ck]orr?h|\bwd\b|safed\s*pa+ni|pandh\S*\s*pa+ni|(सफ\S*द|श्वेत)\s*(पानी|प्रदर)|(पांढर|पांढऱ)\S*\s*(पाणी|स्राव|पदर|जा)/i;
 
 // The same links that make Read or Listen fake make this fake too: the server then makes no AI call.
 function isFake() {
@@ -37,7 +40,7 @@ export function start(caseFile, done) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lang, danger, paper, voice }),
         signal: giveUp.signal
-      });
+      }).catch(error => { error.noInternet = error.name !== 'AbortError'; throw error; });
       if (!response.ok) throw new Error('advice ' + response.status);
       const { score: points, ...advice } = await response.json();
       if (!here.isConnected) return;
@@ -47,11 +50,48 @@ export function start(caseFile, done) {
       if (advice.stop) urgent(advice);
       else answer(advice);
     } catch (error) {
-      if (here.isConnected) failed();
+      if (here.isConnected) notReached(error.noInternet);
     } finally {
       clearTimeout(timer);
       clearInterval(watch);
     }
+  }
+
+  // No answer came, most often because there is no internet. Nothing here is about her case: these are
+  // the three questions the server itself gives when no reason is clear, and they fit every case.
+  // What she must get checked still comes first. Her answers stay in memory, so "Try again" works.
+  function notReached(noInternet) {
+    const advice = { question_ids: OFFLINE_QUESTIONS, get_checked: thingsToCheck() };
+    const back = () => notReached(noInternet);
+    const title = noInternet ? WORDS.no_internet[lang] : t('try_again', lang);
+    const checks = checkList(advice);
+    const lines = [
+      ...(checks ? [SENTENCES.s_get_checked[lang] + ' ' + checks] : []),
+      SENTENCES.s_ask_doctor[lang]
+    ];
+    const ids = [...(checks ? ['s_get_checked'] : []), 's_ask_doctor', ...OFFLINE_QUESTIONS];
+    show(lang, '', [
+      el('div', '⚠️', { className: 'icon' }),
+      el('h1', title),
+      button('🔄 ' + WORDS.retry[lang], '', ask),
+      ...(checks ? [el('p', lines[0], { style: CHECK_STYLE })] : []),
+      el('p', lines[lines.length - 1], { style: 'font-weight:bold;font-size:22px' }),
+      questionList(advice, id => [QUESTIONS[id][lang]]),
+      ...hear(withChecks(advice, ids, 's_get_checked'), lines.concat(OFFLINE_QUESTIONS.map(id => QUESTIONS[id][lang]))),
+      button(WORDS.show_doctor[lang], 'plain', () => showDoctor(advice, back)),
+      button(NEAR.open[lang], 'plain', () => showHospitals(lang, back))
+    ]);
+  }
+
+  // The same rule as the server: discharge anywhere, confirmed or not, always gets checked.
+  function thingsToCheck() {
+    const checks = [...((caseFile.danger || {}).get_checked || [])];
+    const said = JSON.stringify(['paper', 'voice'].map(part => {
+      const { reason, symptoms } = caseFile[part] || {};
+      return [reason, symptoms];
+    }));
+    if (DISCHARGE.test(said) && !checks.includes('white_discharge')) checks.push('white_discharge');
+    return checks;
   }
 
   function failed() {
@@ -83,7 +123,7 @@ export function start(caseFile, done) {
       ...(isFake() ? [el('p', t('sample_label', lang), { className: 'sample' })] : []),
       ...(reason ? [el('p', WORDS.your_reason[lang] + ': ' + reason)] : []),
       ...lines.map((words, i) => el('p', words, advice.sentence_ids[i] === 's_get_checked'
-        ? { style: 'background:#ffe2b8;border-radius:12px;padding:12px;font-weight:bold' } : {})),
+        ? { style: CHECK_STYLE } : {})),
       el('h1', last),
       questionList(advice, id => [QUESTIONS[id][lang]]),
       ...hear(withChecks(advice, advice.sentence_ids.concat(advice.question_ids), 's_get_checked'),
