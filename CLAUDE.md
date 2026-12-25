@@ -97,7 +97,7 @@ Working:
 
 Not done:
 - Bhavyaa confirmed Guide's Hindi and Marathi wording, including the hospital screens. No doctor has checked it.
-- Guide has recordings in Hindi and Marathi. The phone's own voice reads it in English. Hospital distances are shown, not read, in the recordings.
+- Guide has recordings in all three languages. Hospital distances are shown, not read, in the recordings.
 - Guide has not been tried on a real phone or on 2G.
 
 Broken:

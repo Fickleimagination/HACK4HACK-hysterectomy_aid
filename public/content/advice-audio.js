@@ -9,6 +9,31 @@ import { FACTS, QUESTIONS, SENTENCES, STEPS, WORDS } from '../advice/sentences.j
 // mark no longer fits and the phone's own voice reads the screen, so she never hears old words.
 // To add a language: record the lines, then add its marks here.
 const RECORDED = {
+  en: {
+    s_get_checked: 'gnii4d', s_rule_age: '6tef27', s_rule_age_if: '135m5s2', s_rule_children: 'eatal2',
+    s_rule_discharge: 'gygz5c', s_rule_cervicitis: 'fcgp40', s_rule_pain: 'jtfzkt', s_rule_prolapse: '1m06223',
+    s_rule_fibroid_small: '3nhx5y', s_rule_fibroid_large: '1qm3abb', s_rule_fibroid: 'vwxoly', s_rule_bleeding: '1yye6ca',
+    s_rule_endometriosis: '1tvksyw', s_rule_cyst: '8g0f0q', s_reason_missing: '194lux5', s_reason_unclear: '158z4r5',
+    s_reason_not_checked: 'w0cc6t', s_not_sure: '1lwvl17', s_ask_doctor: 'shvlr4', q_why: 'f1emj9',
+    q_other_treatment: '1435tn3', q_what_test: '1apt5tk', q_what_size: 'awkyt3', q_what_degree: '1jh5qwv',
+    q_second_opinion: 'sw9csq', p_check: '1q6l10z', p_second: '2ajwf1', p_write: '7w9v0s',
+    p_tell: 's4ibjx', p_questions: 'v5i7tg', f_reason: '1u9de2e', f_age: 'edufdj',
+    f_fit: '12al3yu', f_treatments_tried: 'x3shal', f_size: 'x57x26', f_degree: '8bvymv',
+    c_white_discharge: 'n70x8m', c_soaking_pads: '15lvflg', c_severe_pain: '2h4s6w', c_cannot_pass_urine: 'jjxl8o',
+    c_bleeding_after_menopause: 'q4na9g', c_bleeding_after_sex: '1vhru3p', score_0_4: '1p1zhf8', score_1_4: '1q6u5w5',
+    score_2_4: 'uawqeu', score_3_4: 'vfrevr', score_4_4: '1iymd80', score_0_5: '19bl6r9',
+    score_1_5: 'h4h1ec', score_2_5: '1bs1oon', score_3_5: 'jkxjbq', score_4_5: '13882k1',
+    score_5_5: 'b13x74', score_note: '76b2gq', no_score: 'pkff8w', send_title: '14glxo9',
+    send_body: 'm8iaxj', n_pick: '18paojp', n_only: '16fnebe', n_ask_asha: 'ewwihx',
+    n_call_first: 'z4p5qi', n_call_list: 'fjrr7x', t_ambajogai: 'bbcfvk', t_ashti: '3en9c2',
+    t_beed: 'yjm9z7', t_dharur: '1741p8d', t_georai: '16er66q', t_kaij: 'yjtdyk',
+    t_majalgaon: '1r62bop', t_parli: '3ubekj', t_patoda: '1jraz1m', t_shirur: '190it48',
+    t_wadwani: 'y05wiu', h_beed: '1qhayf6', h_georai: '1ig05go', h_majalgaon: '11d0b9l',
+    h_dharur: 'hdf0d9', h_kaij: 'gm4x7a', h_ambajogai: '1qv5vv0', h_parli: '1euyshl',
+    h_ashti: 'urk28y', h_patoda: 'u5zhqi', h_neknoor: '17fnobk', h_talkhed: '1maqapq',
+    h_raimoha: '1k6ccgk', h_dhanora: '51fwwq', h_nandurghat: '1isjkql', h_chinchwan: '13a3kmy',
+    h_lokhandi: '1b1qqtr'
+  },
   hi: {
     s_get_checked: 'bxsnk7', s_rule_age: 'ngu3k9', s_rule_age_if: 'mz93zw', s_rule_children: '160l4u6',
     s_rule_discharge: 'be01rz', s_rule_cervicitis: 'd683jr', s_rule_pain: '14e9ja9', s_rule_prolapse: '1gddnkk',

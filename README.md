@@ -74,7 +74,7 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 
 ## Built for her phone and her situation
 
-- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens use one recorded voice in all three languages. The advice and hospital pages are recorded in Hindi and Marathi; in English, the phone's own voice reads them. Where there is no recording and the phone has no voice for her language, the button is hidden.
+- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. Where there is no recording and the phone has no voice for her language, the button is hidden.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
 - **No signal:** after one visit, the danger questions and their recordings work offline. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
@@ -152,7 +152,7 @@ The first try matched 18 of 24. It showed that we said nothing about a second op
 
 - It can only tell what is written on her paper, not whether the diagnosis is true.
 - ICMR's rules don't cover every case, and they are advisory. A doctor may have good reasons that aren't on the paper.
-- Real-phone testing is very limited: one team member did a short check in Marathi and found that Marathi was missing on the first page. We have changed the first page's sound to fix that, but have not checked the fix on a phone yet. On a phone with no Marathi voice, "Are you alone?" still has no sound button in Marathi. We tried Hindi and English only in a desktop browser at phone size, with made-up microphone answers.
+- Real-phone testing is very limited: one team member did a short check in Marathi and found that Marathi was missing on the first page. Both first pages now play recordings in all three languages, but we have not checked them on a phone yet. We tried Hindi and English only in a desktop browser at phone size, with made-up microphone answers.
 - No cane cutter has tested it. Rural Marathi, background noise and real handwriting need much more testing.
 - Two AI readings can make the same mistake, and she may not be able to read the paper herself to catch it.
 - It can't protect her from pressure, or make sure that another doctor is nearby.

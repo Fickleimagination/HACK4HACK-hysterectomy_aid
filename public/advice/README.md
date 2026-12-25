@@ -33,4 +33,4 @@ Limits on the AI, all in `score_case` in `api/advice.py`:
 
 ## Recordings
 
-Hindi and Marathi have recordings for every line here, in `public/content/audio/<language>/advice/` and `/hospitals/`, listed in `public/content/advice-audio.js`. Distances on the hospital screen are not recorded, so they are only shown. English is read by the phone's own voice. Each recording is tied to its exact words: if you change a line, the phone's voice reads that whole screen until the line is recorded again. Bhavyaa confirmed the Hindi and Marathi wording on 24 December 2026.
+All three languages have recordings for every line here, in `public/content/audio/<language>/advice/` and `/hospitals/`, listed in `public/content/advice-audio.js`. Distances on the hospital screen are not recorded, so they are only shown. Each recording is tied to its exact words: if you change a line, the phone's voice reads that whole screen until the line is recorded again. Bhavyaa confirmed the Hindi and Marathi wording on 24 December 2026.
