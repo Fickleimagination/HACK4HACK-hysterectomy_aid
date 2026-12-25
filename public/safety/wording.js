@@ -20,6 +20,8 @@ export const W = {
   alone_yes_button: w('Press the yellow button for yes.', 'हाँ के लिए पीला बटन दबाइए।', 'होय असेल तर पिवळं बटण दाबा.'),
   alone_no_button: w('The green button for no.', 'नहीं के लिए हरा बटन दबाइए।', 'नाही असेल तर हिरवं बटण दाबा.'),
   not_sure_button: w('The question mark if you are not sure.', 'पता न हो, तो सवाल के निशान वाला बटन दबाइए।', 'माहीत नसेल तर प्रश्नचिन्ह असलेलं बटण दाबा.'),
+  // Spoken only, last on "Are you alone?".
+  alone_skip: w('Or press Skip if you don’t want to answer.', 'या अगर जवाब नहीं देना चाहतीं, तो छोड़ें दबाइए।', 'किंवा उत्तर द्यायचं नसेल, तर वगळा दाबा.'),
 
   pressure_title: w('Is anyone forcing you?', 'क्या कोई आप पर ज़बरदस्ती कर रहा है?', 'कोणी तुमच्यावर जबरदस्ती करत आहे का?'),
   pressure_body: w('This is your decision. You can ask for time.', 'यह फ़ैसला आपका है। आप समय माँग सकती हैं।', 'हा निर्णय तुमचा आहे. तुम्ही वेळ मागू शकता.'),

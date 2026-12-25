@@ -69,14 +69,14 @@ const PIECES = { en: VALUES };
 // The first two screens. The language page plays all three clips, one after the other.
 const LANGUAGE = { en: 'Language. English.', hi: 'भाषा। हिन्दी।', mr: 'भाषा. मराठी.' };
 const ALONE = {
-  en: 'Are you alone right now? Yes, I am alone. Press the yellow button for yes. No, someone is with me. The green button for no. Skip.',
-  hi: 'क्या आप अभी अकेली हैं? हाँ, मैं अकेली हूँ. हाँ के लिए पीला बटन दबाइए। नहीं, कोई मेरे साथ है. नहीं के लिए हरा बटन दबाइए। छोड़ें.',
-  mr: 'तुम्ही आत्ता एकट्या आहात का? होय, मी एकटी आहे. होय असेल तर पिवळं बटण दाबा. नाही, कोणी माझ्यासोबत आहे. नाही असेल तर हिरवं बटण दाबा. वगळा.'
+  en: 'Are you alone right now? Yes, I am alone. Press the yellow button for yes. No, someone is with me. The green button for no. Or press Skip if you don’t want to answer.',
+  hi: 'क्या आप अभी अकेली हैं? हाँ, मैं अकेली हूँ. हाँ के लिए पीला बटन दबाइए। नहीं, कोई मेरे साथ है. नहीं के लिए हरा बटन दबाइए। या अगर जवाब नहीं देना चाहतीं, तो छोड़ें दबाइए।',
+  mr: 'तुम्ही आत्ता एकट्या आहात का? होय, मी एकटी आहे. होय असेल तर पिवळं बटण दाबा. नाही, कोणी माझ्यासोबत आहे. नाही असेल तर हिरवं बटण दाबा. किंवा उत्तर द्यायचं नसेल, तर वगळा दाबा.'
 };
 export const LANGUAGE_LINES = Object.entries(LANGUAGE);
 
-// Everything read on "Are you alone?": the question, then each answer and the colour of its button.
-export const aloneWords = lang => `${W.alone_q[lang]} ${W.alone_yes[lang]}. ${W.alone_yes_button[lang]} ${W.alone_no[lang]}. ${W.alone_no_button[lang]} ${W.skip[lang]}.`;
+// Everything read on "Are you alone?": the question, each answer with the colour of its button, then Skip.
+export const aloneWords = lang => `${W.alone_q[lang]} ${W.alone_yes[lang]}. ${W.alone_yes_button[lang]} ${W.alone_no[lang]}. ${W.alone_no_button[lang]} ${W.alone_skip[lang]}`;
 
 // The helplines after "Is anyone forcing you?". The words are in safety/pressure.js.
 const HELP = ['en', 'hi', 'mr'];
