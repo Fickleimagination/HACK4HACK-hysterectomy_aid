@@ -32,7 +32,7 @@ const RECORDED = {
     h_dharur: 'hdf0d9', h_kaij: 'gm4x7a', h_ambajogai: '1qv5vv0', h_parli: '1euyshl',
     h_ashti: 'urk28y', h_patoda: 'u5zhqi', h_neknoor: '17fnobk', h_talkhed: '1maqapq',
     h_raimoha: '1k6ccgk', h_dhanora: '51fwwq', h_nandurghat: '1isjkql', h_chinchwan: '13a3kmy',
-    h_lokhandi: '1b1qqtr'
+    h_lokhandi: '1b1qqtr', no_internet: 'c2el0p'
   },
   hi: {
     s_get_checked: 'bxsnk7', s_rule_age: 'ngu3k9', s_rule_age_if: 'mz93zw', s_rule_children: '160l4u6',
@@ -57,7 +57,7 @@ const RECORDED = {
     h_dharur: '5vq8rd', h_kaij: '19idrxk', h_ambajogai: 'sy0qmt', h_parli: 'aa5sxa',
     h_ashti: '7nv21t', h_patoda: '1g81xh6', h_neknoor: 'vcjwzw', h_talkhed: '1hdwqm2',
     h_raimoha: 'doko69', h_dhanora: '1g0nwly', h_nandurghat: 'g6punv', h_chinchwan: '1fr22rt',
-    h_lokhandi: '16dd07l'
+    h_lokhandi: '16dd07l', no_internet: '6qkwo7'
   },
   mr: {
     s_get_checked: '1o4auf8', s_rule_age: 'mbtklv', s_rule_age_if: '1h2oob5', s_rule_children: 't1t23q',
@@ -82,7 +82,7 @@ const RECORDED = {
     h_dharur: '4o2rts', h_kaij: 'bwi4vo', h_ambajogai: '26mdg5', h_parli: '11qfdjn',
     h_ashti: '5bkq3c', h_patoda: 'y99lv', h_neknoor: 'ytblx1', h_talkhed: 'a3zcv7',
     h_raimoha: 'qaoo0o', h_dhanora: 'c0jhvz', h_nandurghat: 'nzite', h_chinchwan: '6lodqo',
-    h_lokhandi: '1yugkfc'
+    h_lokhandi: '1yugkfc', no_internet: '1lj6526'
   }
 };
 
