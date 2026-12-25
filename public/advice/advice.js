@@ -69,7 +69,9 @@ export function start(caseFile, done) {
       ...(checks ? [SENTENCES.s_get_checked[lang] + ' ' + checks] : []),
       SENTENCES.s_ask_doctor[lang]
     ];
-    const ids = [...(checks ? ['s_get_checked'] : []), 's_ask_doctor', ...OFFLINE_QUESTIONS];
+    // Read first once it has a recording: content/audio/<language>/advice/no_internet.mp3 and its mark in RECORDED.
+    const first = noInternet && adviceClips(['no_internet'], lang) ? ['no_internet'] : [];
+    const ids = [...first, ...(checks ? ['s_get_checked'] : []), 's_ask_doctor', ...OFFLINE_QUESTIONS];
     show(lang, '', [
       el('div', '⚠️', { className: 'icon' }),
       el('h1', title),
@@ -77,7 +79,7 @@ export function start(caseFile, done) {
       ...(checks ? [el('p', lines[0], { style: CHECK_STYLE })] : []),
       el('p', lines[lines.length - 1], { style: 'font-weight:bold;font-size:22px' }),
       questionList(advice, id => [QUESTIONS[id][lang]]),
-      ...hear(withChecks(advice, ids, 's_get_checked'), lines.concat(OFFLINE_QUESTIONS.map(id => QUESTIONS[id][lang]))),
+      ...hear(withChecks(advice, ids, 's_get_checked'), [title, ...lines].concat(OFFLINE_QUESTIONS.map(id => QUESTIONS[id][lang]))),
       button(WORDS.show_doctor[lang], 'plain', () => showDoctor(advice, back)),
       button(NEAR.open[lang], 'plain', () => showHospitals(lang, back))
     ]);

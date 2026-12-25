@@ -127,7 +127,7 @@ export const WORDS = {
   show_doctor: w('Show this to my doctor', 'यह डॉक्टर को दिखाएँ', 'हे डॉक्टरांना दाखवा'),
   doctor_title: w('I would like to ask', 'मैं यह पूछना चाहती हूँ', 'मला हे विचारायचं आहे'),
   back: w('Back', 'पीछे', 'मागे'),
-  no_internet: w('There is no internet. Try again when it is back.', 'इंटरनेट नहीं है। इंटरनेट आने पर फिर से कोशिश कीजिए।', 'इंटरनेट नाही. इंटरनेट आल्यावर पुन्हा प्रयत्न करा.'),
+  no_internet: w('For advice, please connect to the internet again.', 'सलाह पाने के लिए, इंटरनेट फिर से चालू कीजिए।', 'सल्ला मिळवण्यासाठी, इंटरनेट पुन्हा चालू करा.'),
   retry: w('Try again', 'फिर से कोशिश करें', 'पुन्हा प्रयत्न करा'),
   source: w('Source: ICMR, India’s medical research council, December 2025 (PDF)', 'स्रोत: ICMR, भारतीय आयुर्विज्ञान अनुसंधान परिषद, दिसंबर 2025 (PDF)', 'स्रोत: ICMR, भारतीय आयुर्विज्ञान संशोधन परिषद, डिसेंबर 2025 (PDF)')
 };

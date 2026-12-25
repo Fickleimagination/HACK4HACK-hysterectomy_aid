@@ -99,7 +99,7 @@ function wordsOf(id, lang) {
   if (kind) return kind[lang];
   const count = /^score_(\d)_(\d)$/.exec(id);
   if (count) return WORDS.score[lang].replace('{n}', count[1]).replace('{total}', count[2]);
-  return id === 'score_note' || id === 'no_score' ? WORDS[id][lang] : undefined;
+  return ['score_note', 'no_score', 'no_internet'].includes(id) ? WORDS[id][lang] : undefined;
 }
 
 // All or nothing: the files for these ids in order, or null if even one has no recording.
@@ -122,7 +122,7 @@ export const OFFLINE_QUESTIONS = ['q_why', 'q_other_treatment', 'q_second_opinio
 
 // Recordings that screen may need, about 130 KB a language. Those without a recording are left out.
 export function offlineClips(lang) {
-  const ids = ['s_ask_doctor', ...OFFLINE_QUESTIONS, 's_get_checked', 'c_white_discharge',
+  const ids = ['no_internet', 's_ask_doctor', ...OFFLINE_QUESTIONS, 's_get_checked', 'c_white_discharge',
     ...DANGER_QUESTIONS.map(one => 'c_' + one.code)];
   return [...new Set(ids.flatMap(id => adviceClips([id], lang) || []))];
 }
