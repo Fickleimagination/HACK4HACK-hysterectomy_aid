@@ -29,7 +29,8 @@ export function start(caseFile, done) {
     el('div', '🤝', { className: 'icon' }),
     el('h1', t('pressure_title', lang)),
     el('p', t('pressure_body', lang)),
-    hearButton(lang, t('pressure_title', lang) + ' ' + t('pressure_body', lang), ['pressure', 'buttons']),
+    // The question, then which button is which, then the rest. The recording has the same order.
+    hearButton(lang, ['pressure_title', 'alone_yes_button', 'alone_no_button', 'not_sure_button', 'pressure_body'].map(id => t(id, lang)).join(' '), ['pressure']),
     button('✅ ' + t('yes', lang), '', () => help(lang, goOn)),
     button('❌ ' + t('no', lang), '', goOn),
     button('❓ ' + text('not_sure', lang), 'plain', () => help(lang, goOn))
