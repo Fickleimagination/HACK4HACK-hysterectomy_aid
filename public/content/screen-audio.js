@@ -66,6 +66,18 @@ const VALUES = new Set([
 for (let n = 0; n <= 100; n++) VALUES.add('n' + n);
 const PIECES = { en: VALUES };
 
+// The first two screens. The language page plays all three clips, one after the other.
+const LANGUAGE = { en: 'Language. English.', hi: 'भाषा। हिन्दी।', mr: 'भाषा. मराठी.' };
+const ALONE = {
+  en: 'Are you alone right now? Yes, I am alone. No, someone is with me. Skip. Press the yellow button for yes, the green button for no.',
+  hi: 'क्या आप अभी अकेली हैं? हाँ, मैं अकेली हूँ. नहीं, कोई मेरे साथ है. छोड़ें. हाँ के लिए पीला बटन दबाइए। नहीं के लिए हरा बटन दबाइए।',
+  mr: 'तुम्ही आत्ता एकट्या आहात का? होय, मी एकटी आहे. नाही, कोणी माझ्यासोबत आहे. वगळा. होय असेल तर पिवळं बटण दाबा. नाही असेल तर हिरवं बटण दाबा.'
+};
+export const LANGUAGE_LINES = Object.entries(LANGUAGE);
+
+// Everything read on "Are you alone?": the question, its answers and which button is which.
+export const aloneWords = lang => W.alone_q[lang] + ' ' + ['alone_yes', 'alone_no', 'skip'].map(id => W[id][lang]).join('. ') + '. ' + W.alone_buttons[lang];
+
 // The helplines after "Is anyone forcing you?". The words are in safety/pressure.js.
 const HELP = ['en', 'hi', 'mr'];
 
@@ -74,6 +86,7 @@ function isRecorded(id, lang) {
   if (PIECES[lang] && PIECES[lang].has(id)) return true;
   const sentences = SENTENCES[lang] || {};
   const same = name => sentences[name] !== undefined && sentences[name] === (W[name] || TEXT[name])[lang];
+  if (id === 'alone') return ALONE[lang] === aloneWords(lang);
   if (id === 'help') return HELP.includes(lang);
   if (id === 'buttons') return AUDIO[lang].includes(id); // the button guide the danger questions use
   if (id !== 'pressure' && !W[id] && !TEXT[id]) return false;
@@ -81,6 +94,8 @@ function isRecorded(id, lang) {
 }
 
 export const screenAudioPath = (id, lang) => '/content/audio/' + lang + (id === 'buttons' ? '/' : '/screens/') + id + '.mp3';
+
+export const languageClips = () => Object.keys(LANGUAGE).map(lang => screenAudioPath('language', lang));
 
 // All or nothing: the files for these ids in order, or null if even one has no recording.
 // Ids that are already files, from advice-audio.js, stay as they are.
