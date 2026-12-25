@@ -122,7 +122,7 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 
 ## Built for her phone and her situation
 
-- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. Where there is no recording and the phone has no voice for her language, the button is hidden.
+- **Voice and pictures:** she can answer by talking or with large yes/no buttons. "Tap to hear" reads the screens aloud. The danger questions and most other fixed screens, including the advice and hospital pages, use one recorded voice in all three languages. We chose this voice, Sarvam's Kavitha, on purpose: of the voices we tried, we felt it best matched the natural rise and fall of Indian English, Hindi and Marathi. Where there is no recording and the phone has no voice for her language, the button is hidden.
 - **Slow internet:** a photo is shrunk to about 80 KB, and a 20-second recording is about 40 KB. We have not tested it on a real 2G connection yet.
 - **No signal:** after one visit, the danger questions and their recordings work offline. The last page then shows three general questions for a doctor and the government hospital list. Reading a paper, understanding speech and the ICMR answer need internet.
 - **Privacy at home:** it first asks if she is alone, and no sound plays until she taps. "Exit" clears her answers and opens a weather search.
@@ -258,7 +258,7 @@ node --test content/test_plan.mjs
 | Server | Python with FastAPI, hosted on Render's free plan. An older version on [Vercel](https://sahi-sawaal.vercel.app) is our backup |
 | Reading papers, and sorting speech and reasons | Google Gemini (`gemini-3.5-flash-lite`, with `gemini-3.1-flash-lite` as backup) |
 | Speech to text | Sarvam `saaras:v4` |
-| Spoken voice | Sarvam `bulbul:v3`, mostly recorded in advance; the phone's own voice where there is no recording |
+| Spoken voice | Sarvam `bulbul:v3`, Kavitha voice, mostly recorded in advance; the phone's own voice where there is no recording |
 | Database | None |
 
 ## Team
