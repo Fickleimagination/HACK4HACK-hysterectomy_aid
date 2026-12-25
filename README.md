@@ -89,8 +89,6 @@ The ICMR pages tell doctors when to refer a patient. "Go to a hospital now" is o
 - **Google Gemini** gets the photo and the text. We use the free tier, where Google may use what we send to improve its products and [people may read it](https://ai.google.dev/gemini-api/terms).
 - **Sarvam** gets the voice recording and may keep it for up to one day, the shortest setting its dashboard offers. It can also get details from her paper or her own answers. When she taps to hear one and we have no recording for it, that detail is sent as text, such as her age or the reason for the operation, so that Sarvam can speak it. Nothing is sent for this unless she taps.
 
-**So the app is not ready for real patients.** Google's terms also say its AI service may not be used in clinical practice or to provide medical advice. Before any real use, we would need a private, paid AI service whose terms allow it, and review by doctors.
-
 ## What is real and what is mocked
 
 | Part | Status |
